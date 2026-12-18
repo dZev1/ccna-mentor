@@ -1,0 +1,29 @@
+{
+  "name": "@ccna/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./backup": "./src/backup/index.ts",
+    "./content": "./src/content/index.ts",
+    "./labs": "./src/labs/index.ts",
+    "./plan": "./src/plan/index.ts",
+    "./quizgen": "./src/quizgen/index.ts",
+    "./show": "./src/show/index.ts",
+    "./subnet": "./src/subnet/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "ts-fsrs": "5.4.2",
+    "yaml": "2.9.1",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "vitest": "5.0.2"
+  }
+}

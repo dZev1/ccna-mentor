@@ -1,0 +1,137 @@
+import { eq } from 'drizzle-orm';
+import { Hono } from 'hono';
+import { LAB_CATALOG, findLab, } from '@ccna/shared';
+import { cards, labSessions } from "../db/schema.js";
+import { readJsonBody } from "./body.js";
+const STATUSES = [
+    'in-progress',
+    'downloaded',
+    'deployed',
+    'solved',
+    'gave-up',
+];
+function catalogEntry(lab) {
+    return {
+        id: lab.id,
+        title: lab.title,
+        kind: lab.kind,
+        difficulty: lab.difficulty,
+        domains: [...lab.domains],
+        topics: [...lab.topics],
+        summary: lab.summary,
+        deviceCount: lab.devices.length,
+    };
+}
+function sessionSummary(row) {
+    return { id: row.id, status: row.status, updatedAt: row.updatedAt };
+}
+function formatSolutionSummary(lab) {
+    const parts = [];
+    for (const [devId, cmds] of Object.entries(lab.solution)) {
+        if (cmds.length === 0)
+            continue;
+        const dev = lab.devices.find((d) => d.id === devId);
+        parts.push(`${dev?.hostname ?? devId}: ${cmds.join(' ; ')}`);
+    }
+    return parts.join('\n') || lab.summary;
+}
+export function labRoutes(db) {
+    const app = new Hono();
+    app.get('/', (c) => {
+        const byLab = new Map();
+        for (const row of db.select().from(labSessions).all()) {
+            byLab.set(row.labId, sessionSummary(row));
+        }
+        const labs = LAB_CATALOG.map((lab) => ({
+            ...catalogEntry(lab),
+            session: byLab.get(lab.id) ?? null,
+        }));
+        return c.json({ labs });
+    });
+    app.get('/:id', (c) => {
+        const id = c.req.param('id');
+        const lab = findLab(id);
+        if (lab === undefined) {
+            return c.json({ error: `lab "${id}" not found` }, 404);
+        }
+        const existing = db
+            .select()
+            .from(labSessions)
+            .where(eq(labSessions.labId, id))
+            .all()[0];
+        return c.json({
+            lab,
+            session: existing === undefined ? null : sessionSummary(existing),
+        });
+    });
+    app.post('/:id/sessions', (c) => {
+        const id = c.req.param('id');
+        if (findLab(id) === undefined) {
+            return c.json({ error: `lab "${id}" not found` }, 404);
+        }
+        const existing = db
+            .select()
+            .from(labSessions)
+            .where(eq(labSessions.labId, id))
+            .all()[0];
+        if (existing !== undefined) {
+            return c.json({ session: sessionSummary(existing) });
+        }
+        const now = new Date().toISOString();
+        const session = {
+            id: `lab-session-${Date.now().toString(36)}-${Math.floor(Math.random() * 0x100000000).toString(36)}`,
+            labId: id,
+            status: 'in-progress',
+            startedAt: now,
+            updatedAt: now,
+        };
+        db.insert(labSessions).values(session).run();
+        return c.json({ session: sessionSummary(session) });
+    });
+    app.post('/sessions/:id/status', async (c) => {
+        const sessionId = c.req.param('id');
+        const body = await readJsonBody(c);
+        const status = body?.status;
+        if (typeof status !== 'string' || !STATUSES.includes(status)) {
+            return c.json({ error: `status must be one of ${STATUSES.join(', ')}` }, 400);
+        }
+        const now = new Date().toISOString();
+        const result = db
+            .update(labSessions)
+            .set({ status: status, updatedAt: now })
+            .where(eq(labSessions.id, sessionId))
+            .run();
+        if (result.changes === 0) {
+            return c.json({ error: `session "${sessionId}" not found` }, 404);
+        }
+        const row = db.select().from(labSessions).where(eq(labSessions.id, sessionId)).get();
+        if (row !== undefined && (status === 'solved' || status === 'gave-up')) {
+            const lab = findLab(row.labId);
+            const topicId = lab?.topics[0];
+            if (lab !== undefined && lab.kind !== 'sandbox' && topicId !== undefined) {
+                db.insert(cards)
+                    .values({
+                    id: `lab-card-${row.labId}`,
+                    topicId,
+                    front: `[Lab ${lab.id}] ${lab.title}: ${lab.summary}`,
+                    back: formatSolutionSummary(lab),
+                    hint: lab.hints[0] ?? null,
+                    source: 'custom',
+                })
+                    .onConflictDoUpdate({
+                    target: cards.id,
+                    set: {
+                        topicId,
+                        front: `[Lab ${lab.id}] ${lab.title}: ${lab.summary}`,
+                        back: formatSolutionSummary(lab),
+                        hint: lab.hints[0] ?? null,
+                    },
+                })
+                    .run();
+            }
+        }
+        return c.json({ session: row === undefined ? null : sessionSummary(row) });
+    });
+    return app;
+}
+//# sourceMappingURL=labs.js.map

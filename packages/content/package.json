@@ -1,0 +1,23 @@
+{
+  "name": "@ccna/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate": "tsx src/cli/validate.ts",
+    "variety": "tsx src/cli/variety.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ccna/shared": "workspace:*",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "vitest": "5.0.2"
+  }
+}

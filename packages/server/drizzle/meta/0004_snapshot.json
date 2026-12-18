@@ -1,0 +1,1037 @@
+{
+    "version":  "6",
+    "dialect":  "sqlite",
+    "id":  "4f0004a1-9c7e-4b3a-8d2e-7b5e2e8a0004",
+    "prevId":  "8e230234-955d-458a-bdad-af4da635dc22",
+    "tables":  {
+                   "attempt_items":  {
+                                         "name":  "attempt_items",
+                                         "columns":  {
+                                                         "id":  {
+                                                                    "name":  "id",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  true,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                         "attempt_id":  {
+                                                                            "name":  "attempt_id",
+                                                                            "type":  "text",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "autoincrement":  false
+                                                                        },
+                                                         "item_index":  {
+                                                                            "name":  "item_index",
+                                                                            "type":  "integer",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "autoincrement":  false
+                                                                        },
+                                                         "source":  {
+                                                                        "name":  "source",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                         "question_id":  {
+                                                                             "name":  "question_id",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "autoincrement":  false
+                                                                         },
+                                                         "type":  {
+                                                                      "name":  "type",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                         "stem":  {
+                                                                      "name":  "stem",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                         "options":  {
+                                                                         "name":  "options",
+                                                                         "type":  "text",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                         "correct":  {
+                                                                         "name":  "correct",
+                                                                         "type":  "text",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                         "explanation":  {
+                                                                             "name":  "explanation",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "autoincrement":  false
+                                                                         },
+                                                         "difficulty":  {
+                                                                            "name":  "difficulty",
+                                                                            "type":  "integer",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "autoincrement":  false
+                                                                        },
+                                                         "domain_id":  {
+                                                                           "name":  "domain_id",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                         "topic_id":  {
+                                                                          "name":  "topic_id",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                         "tags":  {
+                                                                      "name":  "tags",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                         "chosen":  {
+                                                                        "name":  "chosen",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                         "correct_flag":  {
+                                                                              "name":  "correct_flag",
+                                                                              "type":  "integer",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  false,
+                                                                              "autoincrement":  false
+                                                                          },
+                                                         "time_ms":  {
+                                                                         "name":  "time_ms",
+                                                                         "type":  "integer",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                         "flagged":  {
+                                                                         "name":  "flagged",
+                                                                         "type":  "integer",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false,
+                                                                         "default":  0
+                                                                     }
+                                                     },
+                                         "indexes":  {
+
+                                                     },
+                                         "foreignKeys":  {
+                                                             "attempt_items_attempt_id_attempts_id_fk":  {
+                                                                                                             "name":  "attempt_items_attempt_id_attempts_id_fk",
+                                                                                                             "tableFrom":  "attempt_items",
+                                                                                                             "tableTo":  "attempts",
+                                                                                                             "columnsFrom":  [
+                                                                                                                                 "attempt_id"
+                                                                                                                             ],
+                                                                                                             "columnsTo":  [
+                                                                                                                               "id"
+                                                                                                                           ],
+                                                                                                             "onDelete":  "cascade",
+                                                                                                             "onUpdate":  "no action"
+                                                                                                         }
+                                                         },
+                                         "compositePrimaryKeys":  {
+
+                                                                  },
+                                         "uniqueConstraints":  {
+
+                                                               },
+                                         "checkConstraints":  {
+
+                                                              }
+                                     },
+                   "attempts":  {
+                                    "name":  "attempts",
+                                    "columns":  {
+                                                    "id":  {
+                                                               "name":  "id",
+                                                               "type":  "text",
+                                                               "primaryKey":  true,
+                                                               "notNull":  true,
+                                                               "autoincrement":  false
+                                                           },
+                                                    "kind":  {
+                                                                 "name":  "kind",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                    "seed":  {
+                                                                 "name":  "seed",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                    "count":  {
+                                                                  "name":  "count",
+                                                                  "type":  "integer",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                    "cutoff":  {
+                                                                   "name":  "cutoff",
+                                                                   "type":  "integer",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false
+                                                               },
+                                                    "started_at":  {
+                                                                       "name":  "started_at",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                    "finished_at":  {
+                                                                        "name":  "finished_at",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                    "duration_ms":  {
+                                                                        "name":  "duration_ms",
+                                                                        "type":  "integer",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                    "raw_score":  {
+                                                                      "name":  "raw_score",
+                                                                      "type":  "real",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                    "scaled_score":  {
+                                                                         "name":  "scaled_score",
+                                                                         "type":  "integer",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                    "passed":  {
+                                                                   "name":  "passed",
+                                                                   "type":  "integer",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  false,
+                                                                   "autoincrement":  false
+                                                               },
+                                                    "breakdown":  {
+                                                                      "name":  "breakdown",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false
+                                                                  }
+                                                },
+                                    "indexes":  {
+
+                                                },
+                                    "foreignKeys":  {
+
+                                                    },
+                                    "compositePrimaryKeys":  {
+
+                                                             },
+                                    "uniqueConstraints":  {
+
+                                                          },
+                                    "checkConstraints":  {
+
+                                                         }
+                                },
+                   "cards":  {
+                                 "name":  "cards",
+                                 "columns":  {
+                                                 "id":  {
+                                                            "name":  "id",
+                                                            "type":  "text",
+                                                            "primaryKey":  true,
+                                                            "notNull":  true,
+                                                            "autoincrement":  false
+                                                        },
+                                                 "topic_id":  {
+                                                                  "name":  "topic_id",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                 "front":  {
+                                                               "name":  "front",
+                                                               "type":  "text",
+                                                               "primaryKey":  false,
+                                                               "notNull":  true,
+                                                               "autoincrement":  false
+                                                           },
+                                                 "back":  {
+                                                              "name":  "back",
+                                                              "type":  "text",
+                                                              "primaryKey":  false,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                 "hint":  {
+                                                              "name":  "hint",
+                                                              "type":  "text",
+                                                              "primaryKey":  false,
+                                                              "notNull":  false,
+                                                              "autoincrement":  false
+                                                          },
+                                                 "source":  {
+                                                                "name":  "source",
+                                                                "type":  "text",
+                                                                "primaryKey":  false,
+                                                                "notNull":  true,
+                                                                "autoincrement":  false
+                                                            }
+                                             },
+                                 "indexes":  {
+
+                                             },
+                                 "foreignKeys":  {
+                                                     "cards_topic_id_topics_id_fk":  {
+                                                                                         "name":  "cards_topic_id_topics_id_fk",
+                                                                                         "tableFrom":  "cards",
+                                                                                         "tableTo":  "topics",
+                                                                                         "columnsFrom":  [
+                                                                                                             "topic_id"
+                                                                                                         ],
+                                                                                         "columnsTo":  [
+                                                                                                           "id"
+                                                                                                       ],
+                                                                                         "onDelete":  "cascade",
+                                                                                         "onUpdate":  "no action"
+                                                                                     }
+                                                 },
+                                 "compositePrimaryKeys":  {
+
+                                                          },
+                                 "uniqueConstraints":  {
+
+                                                       },
+                                 "checkConstraints":  {
+
+                                                      }
+                             },
+                   "content_meta":  {
+                                        "name":  "content_meta",
+                                        "columns":  {
+                                                        "key":  {
+                                                                    "name":  "key",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  true,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                        "value":  {
+                                                                      "name":  "value",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  }
+                                                    },
+                                        "indexes":  {
+
+                                                    },
+                                        "foreignKeys":  {
+
+                                                        },
+                                        "compositePrimaryKeys":  {
+
+                                                                 },
+                                        "uniqueConstraints":  {
+
+                                                              },
+                                        "checkConstraints":  {
+
+                                                             }
+                                    },
+                   "domains":  {
+                                   "name":  "domains",
+                                   "columns":  {
+                                                   "id":  {
+                                                              "name":  "id",
+                                                              "type":  "text",
+                                                              "primaryKey":  true,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                   "name":  {
+                                                                "name":  "name",
+                                                                "type":  "text",
+                                                                "primaryKey":  false,
+                                                                "notNull":  true,
+                                                                "autoincrement":  false
+                                                            },
+                                                   "weight":  {
+                                                                  "name":  "weight",
+                                                                  "type":  "integer",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                   "order":  {
+                                                                 "name":  "order",
+                                                                 "type":  "integer",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                   "objectives":  {
+                                                                      "name":  "objectives",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  }
+                                               },
+                                   "indexes":  {
+
+                                               },
+                                   "foreignKeys":  {
+
+                                                   },
+                                   "compositePrimaryKeys":  {
+
+                                                            },
+                                   "uniqueConstraints":  {
+
+                                                         },
+                                   "checkConstraints":  {
+
+                                                        }
+                               },
+                   "imports":  {
+                                   "name":  "imports",
+                                   "columns":  {
+                                                   "id":  {
+                                                              "name":  "id",
+                                                              "type":  "text",
+                                                              "primaryKey":  true,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                   "name":  {
+                                                                "name":  "name",
+                                                                "type":  "text",
+                                                                "primaryKey":  false,
+                                                                "notNull":  true,
+                                                                "autoincrement":  false
+                                                            },
+                                                   "format":  {
+                                                                  "name":  "format",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                   "imported_at":  {
+                                                                       "name":  "imported_at",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                   "item_count":  {
+                                                                      "name":  "item_count",
+                                                                      "type":  "integer",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  }
+                                               },
+                                   "indexes":  {
+
+                                               },
+                                   "foreignKeys":  {
+
+                                                   },
+                                   "compositePrimaryKeys":  {
+
+                                                            },
+                                   "uniqueConstraints":  {
+
+                                                         },
+                                   "checkConstraints":  {
+
+                                                        }
+                               },
+                   "lab_sessions":  {
+                                        "name":  "lab_sessions",
+                                        "columns":  {
+                                                        "id":  {
+                                                                   "name":  "id",
+                                                                   "type":  "text",
+                                                                   "primaryKey":  true,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false
+                                                               },
+                                                        "lab_id":  {
+                                                                       "name":  "lab_id",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                        "status":  {
+                                                                       "name":  "status",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                        "started_at":  {
+                                                                           "name":  "started_at",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                        "updated_at":  {
+                                                                           "name":  "updated_at",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true,
+                                                                           "autoincrement":  false
+                                                                       }
+                                                    },
+                                        "indexes":  {
+
+                                                    },
+                                        "foreignKeys":  {
+
+                                                        },
+                                        "compositePrimaryKeys":  {
+
+                                                                 },
+                                        "uniqueConstraints":  {
+
+                                                              },
+                                        "checkConstraints":  {
+
+                                                             }
+                                    },
+                   "questions":  {
+                                     "name":  "questions",
+                                     "columns":  {
+                                                     "id":  {
+                                                                "name":  "id",
+                                                                "type":  "text",
+                                                                "primaryKey":  true,
+                                                                "notNull":  true,
+                                                                "autoincrement":  false
+                                                            },
+                                                     "topic_id":  {
+                                                                      "name":  "topic_id",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                     "type":  {
+                                                                  "name":  "type",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                     "stem":  {
+                                                                  "name":  "stem",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                     "options":  {
+                                                                     "name":  "options",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                     "correct":  {
+                                                                     "name":  "correct",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                     "explanation":  {
+                                                                         "name":  "explanation",
+                                                                         "type":  "text",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                     "difficulty":  {
+                                                                        "name":  "difficulty",
+                                                                        "type":  "integer",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "tags":  {
+                                                                  "name":  "tags",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                     "source":  {
+                                                                    "name":  "source",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                }
+                                                 },
+                                     "indexes":  {
+
+                                                 },
+                                     "foreignKeys":  {
+                                                         "questions_topic_id_topics_id_fk":  {
+                                                                                                 "name":  "questions_topic_id_topics_id_fk",
+                                                                                                 "tableFrom":  "questions",
+                                                                                                 "tableTo":  "topics",
+                                                                                                 "columnsFrom":  [
+                                                                                                                     "topic_id"
+                                                                                                                 ],
+                                                                                                 "columnsTo":  [
+                                                                                                                   "id"
+                                                                                                               ],
+                                                                                                 "onDelete":  "cascade",
+                                                                                                 "onUpdate":  "no action"
+                                                                                             }
+                                                     },
+                                     "compositePrimaryKeys":  {
+
+                                                              },
+                                     "uniqueConstraints":  {
+
+                                                           },
+                                     "checkConstraints":  {
+
+                                                          }
+                                 },
+                   "review_log":  {
+                                      "name":  "review_log",
+                                      "columns":  {
+                                                      "id":  {
+                                                                 "name":  "id",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  true,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                      "card_id":  {
+                                                                      "name":  "card_id",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                      "ts":  {
+                                                                 "name":  "ts",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                      "grade":  {
+                                                                    "name":  "grade",
+                                                                    "type":  "integer",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                      "duration_ms":  {
+                                                                          "name":  "duration_ms",
+                                                                          "type":  "integer",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                      "mode":  {
+                                                                   "name":  "mode",
+                                                                   "type":  "text",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false,
+                                                                   "default":  "\u0027review\u0027"
+                                                               },
+                                                      "state":  {
+                                                                    "name":  "state",
+                                                                    "type":  "integer",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                      "scheduled_days":  {
+                                                                             "name":  "scheduled_days",
+                                                                             "type":  "integer",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true,
+                                                                             "autoincrement":  false
+                                                                         },
+                                                      "stability":  {
+                                                                        "name":  "stability",
+                                                                        "type":  "real",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                      "difficulty":  {
+                                                                         "name":  "difficulty",
+                                                                         "type":  "real",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false
+                                                                     }
+                                                  },
+                                      "indexes":  {
+
+                                                  },
+                                      "foreignKeys":  {
+                                                          "review_log_card_id_cards_id_fk":  {
+                                                                                                 "name":  "review_log_card_id_cards_id_fk",
+                                                                                                 "tableFrom":  "review_log",
+                                                                                                 "tableTo":  "cards",
+                                                                                                 "columnsFrom":  [
+                                                                                                                     "card_id"
+                                                                                                                 ],
+                                                                                                 "columnsTo":  [
+                                                                                                                   "id"
+                                                                                                               ],
+                                                                                                 "onDelete":  "cascade",
+                                                                                                 "onUpdate":  "no action"
+                                                                                             }
+                                                      },
+                                      "compositePrimaryKeys":  {
+
+                                                               },
+                                      "uniqueConstraints":  {
+
+                                                            },
+                                      "checkConstraints":  {
+
+                                                           }
+                                  },
+                   "settings":  {
+                                    "name":  "settings",
+                                    "columns":  {
+                                                    "key":  {
+                                                                "name":  "key",
+                                                                "type":  "text",
+                                                                "primaryKey":  true,
+                                                                "notNull":  true,
+                                                                "autoincrement":  false
+                                                            },
+                                                    "value":  {
+                                                                  "name":  "value",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              }
+                                                },
+                                    "indexes":  {
+
+                                                },
+                                    "foreignKeys":  {
+
+                                                    },
+                                    "compositePrimaryKeys":  {
+
+                                                             },
+                                    "uniqueConstraints":  {
+
+                                                          },
+                                    "checkConstraints":  {
+
+                                                         }
+                                },
+                   "srs_cards":  {
+                                     "name":  "srs_cards",
+                                     "columns":  {
+                                                     "card_id":  {
+                                                                     "name":  "card_id",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  true,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                     "fsrs_state":  {
+                                                                        "name":  "fsrs_state",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "due":  {
+                                                                 "name":  "due",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  false
+                                                             },
+                                                     "stability":  {
+                                                                       "name":  "stability",
+                                                                       "type":  "real",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                     "difficulty":  {
+                                                                        "name":  "difficulty",
+                                                                        "type":  "real",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "reps":  {
+                                                                  "name":  "reps",
+                                                                  "type":  "integer",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                     "lapses":  {
+                                                                    "name":  "lapses",
+                                                                    "type":  "integer",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                     "source":  {
+                                                                    "name":  "source",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "\u0027fsrs-6\u0027"
+                                                                }
+                                                 },
+                                     "indexes":  {
+
+                                                 },
+                                     "foreignKeys":  {
+                                                         "srs_cards_card_id_cards_id_fk":  {
+                                                                                               "name":  "srs_cards_card_id_cards_id_fk",
+                                                                                               "tableFrom":  "srs_cards",
+                                                                                               "tableTo":  "cards",
+                                                                                               "columnsFrom":  [
+                                                                                                                   "card_id"
+                                                                                                               ],
+                                                                                               "columnsTo":  [
+                                                                                                                 "id"
+                                                                                                             ],
+                                                                                               "onDelete":  "cascade",
+                                                                                               "onUpdate":  "no action"
+                                                                                           }
+                                                     },
+                                     "compositePrimaryKeys":  {
+
+                                                              },
+                                     "uniqueConstraints":  {
+
+                                                           },
+                                     "checkConstraints":  {
+
+                                                          }
+                                 },
+                   "topics":  {
+                                  "name":  "topics",
+                                  "columns":  {
+                                                  "id":  {
+                                                             "name":  "id",
+                                                             "type":  "text",
+                                                             "primaryKey":  true,
+                                                             "notNull":  true,
+                                                             "autoincrement":  false
+                                                         },
+                                                  "domain_id":  {
+                                                                    "name":  "domain_id",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                  "name":  {
+                                                               "name":  "name",
+                                                               "type":  "text",
+                                                               "primaryKey":  false,
+                                                               "notNull":  true,
+                                                               "autoincrement":  false
+                                                           },
+                                                  "objectives":  {
+                                                                     "name":  "objectives",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                  "note":  {
+                                                               "name":  "note",
+                                                               "type":  "text",
+                                                               "primaryKey":  false,
+                                                               "notNull":  true,
+                                                               "autoincrement":  false
+                                                           },
+                                                  "generator_ids":  {
+                                                                        "name":  "generator_ids",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    }
+                                              },
+                                  "indexes":  {
+
+                                              },
+                                  "foreignKeys":  {
+                                                      "topics_domain_id_domains_id_fk":  {
+                                                                                             "name":  "topics_domain_id_domains_id_fk",
+                                                                                             "tableFrom":  "topics",
+                                                                                             "tableTo":  "domains",
+                                                                                             "columnsFrom":  [
+                                                                                                                 "domain_id"
+                                                                                                             ],
+                                                                                             "columnsTo":  [
+                                                                                                               "id"
+                                                                                                           ],
+                                                                                             "onDelete":  "cascade",
+                                                                                             "onUpdate":  "no action"
+                                                                                         }
+                                                  },
+                                  "compositePrimaryKeys":  {
+
+                                                           },
+                                  "uniqueConstraints":  {
+
+                                                        },
+                                  "checkConstraints":  {
+
+                                                       }
+                              },
+                   "subnet_sessions":  {
+                                           "name":  "subnet_sessions",
+                                           "columns":  {
+                                                           "id":  {
+                                                                      "name":  "id",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  true,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                           "ts":  {
+                                                                      "name":  "ts",
+                                                                      "type":  "text",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  true,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                           "type":  {
+                                                                        "name":  "type",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                           "difficulty":  {
+                                                                              "name":  "difficulty",
+                                                                              "type":  "integer",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true,
+                                                                              "autoincrement":  false
+                                                                          },
+                                                           "seed":  {
+                                                                        "name":  "seed",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                           "score":  {
+                                                                         "name":  "score",
+                                                                         "type":  "integer",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                           "duration_ms":  {
+                                                                               "name":  "duration_ms",
+                                                                               "type":  "integer",
+                                                                               "primaryKey":  false,
+                                                                               "notNull":  true,
+                                                                               "autoincrement":  false
+                                                                           }
+                                                       },
+                                           "indexes":  {
+
+                                                       },
+                                           "foreignKeys":  {
+
+                                                           },
+                                           "compositePrimaryKeys":  {
+
+                                                                    },
+                                           "uniqueConstraints":  {
+
+                                                                 },
+                                           "checkConstraints":  {
+
+                                                                }
+                                       }
+               },
+    "views":  {
+
+              },
+    "enums":  {
+
+              },
+    "_meta":  {
+                  "schemas":  {
+
+                              },
+                  "tables":  {
+
+                             },
+                  "columns":  {
+
+                              }
+              },
+    "internal":  {
+                     "indexes":  {
+
+                                 }
+                 }
+}

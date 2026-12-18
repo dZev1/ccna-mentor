@@ -1,0 +1,35 @@
+services:
+  ccna-mentor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ccna-mentor:latest
+    container_name: ccna-mentor
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - '${CCNA_PORT:-8787}:8787'
+    environment:
+      NODE_ENV: production
+      TZ: '${TZ:-America/Argentina/Buenos_Aires}'
+      CCNA_HOST: 0.0.0.0
+      CCNA_PORT: 8787
+      CCNA_DB_URL: file:/data/ccna.sqlite
+      CCNA_DATA_DIR: /data
+      CCNA_WEB_DIST: /app/packages/web/dist
+    volumes:
+      # Volumen administrado por Docker (mantiene permisos del usuario node en /data).
+      # Si preferis carpeta local en la Pi, cambia por: ./data:/data
+      # y asegurate de darle permisos: sudo chown -R 1000:1000 ./data
+      - ccna_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  ccna_data:
