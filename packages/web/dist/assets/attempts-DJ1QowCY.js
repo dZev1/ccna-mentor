@@ -1,2 +1,0 @@
-import{b as e,y as t}from"./index-NwOaPFfT.js";function n(){return e(`/api/stats/errors`)}function r(n){return e(`/api/attempts`,t(`POST`,n))}function i(n,r,i,a,o=!1){return e(`/api/attempts/${encodeURIComponent(n)}/answer`,t(`POST`,{index:r,chosen:i,timeMs:a,flagged:o}))}function a(n){return e(`/api/attempts/${encodeURIComponent(n)}/finish`,t(`POST`,{}))}export{a as i,r as n,n as r,i as t};
-//# sourceMappingURL=attempts-DJ1QowCY.js.map

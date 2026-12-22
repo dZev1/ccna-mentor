@@ -1,2 +1,0 @@
-import{s as e}from"./index-NwOaPFfT.js";var t=e();function n({label:e,value:n,tone:r}){return(0,t.jsxs)(`span`,{className:`rounded-md bg-surface-raised px-3 py-1.5`,children:[(0,t.jsx)(`span`,{className:`text-xs tracking-wide text-ink-muted uppercase`,children:e}),(0,t.jsx)(`span`,{className:`ml-2 font-medium tabular-nums ${r}`,children:n})]})}export{n as t};
-//# sourceMappingURL=StatChip-3MoAxjUY.js.map
