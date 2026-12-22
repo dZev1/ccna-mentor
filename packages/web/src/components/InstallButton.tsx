@@ -17,7 +17,7 @@ export function InstallButton() {
         setBusy(true)
         void install().finally(() => setBusy(false))
       }}
-      className="rounded-md border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent hover:bg-accent/20 disabled:opacity-60"
+      className="rounded border border-[#b84417] bg-accent px-2 py-0.5 text-[11px] font-medium text-white shadow-xs hover:brightness-105 disabled:opacity-60"
     >
       {busy ? t('install.installing') : t('install.label')}
     </button>

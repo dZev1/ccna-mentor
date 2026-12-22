@@ -105,7 +105,7 @@ export function Settings() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <header>
         <h2 className="text-lg font-medium">{t('settings.title')}</h2>
         <p className="text-sm text-ink-muted">{t('settings.subtitle')}</p>

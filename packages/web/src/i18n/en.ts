@@ -17,7 +17,7 @@ export const EN_MESSAGES = {
 
   'app.subtitle': 'CCNA 200-301 · Local trainer',
   'app.footerLeft': 'CCNA Mentor · Local mode, no telemetry',
-  'app.footerRight': 'Windows Aero Edition',
+  'app.footerRight': 'Ubuntu Classic Edition',
 
   'nav.ariaLabel': 'Main navigation',
   'nav.dashboard': 'Dashboard',
@@ -351,6 +351,24 @@ export const EN_MESSAGES = {
   'settings.confirmDeleteImport': 'Delete import record "{name}"?',
   'settings.deleteImport': 'delete',
   'settings.fileReadError': 'could not read file',
+
+  'desktop.menu.applications': 'Applications',
+  'desktop.menu.places': 'Places',
+  'desktop.menu.system': 'System',
+  'desktop.menu.ariaLabel': 'Desktop main menu',
+  'desktop.group.study': 'Study',
+  'desktop.group.practice': 'Practice',
+  'desktop.group.system': 'System',
+  'desktop.places.home': 'Home Folder',
+  'desktop.system.language': 'Language',
+  'desktop.window.title': 'CCNA Mentor',
+  'desktop.breadcrumb.ariaLabel': 'Location path bar',
+  'desktop.breadcrumb.root': 'ccna-mentor',
+  'desktop.panel.topAria': 'GNOME top desktop panel',
+  'desktop.panel.bottomAria': 'Window list and workspace switcher',
+  'desktop.taskbar.terminal': 'ccna-mentor@ios',
+  'desktop.workspace.ariaLabel': 'Workspace switcher',
+  'desktop.workspace.itemAria': 'Workspace {n}: {label}',
 
   'backup.title': 'Backup',
   'backup.description':

@@ -1,11 +1,13 @@
 import type { HealthBody } from '@ccna/shared'
 import { useI18n } from '../i18n/index.ts'
 
+export type HealthBadgeState =
+  | { readonly status: 'loading' }
+  | { readonly status: 'ready'; readonly data: HealthBody }
+  | { readonly status: 'error'; readonly error: string }
+
 interface Props {
-  health:
-    | { status: 'loading' }
-    | { status: 'ready'; data: HealthBody }
-    | { status: 'error'; error: string }
+  readonly health: HealthBadgeState
 }
 
 export function HealthBadge({ health }: Props) {
@@ -13,7 +15,8 @@ export function HealthBadge({ health }: Props) {
 
   if (health.status === 'loading') {
     return (
-      <span className="rounded-full border border-white/70 bg-white/65 px-3 py-0.5 text-xs text-ink-muted backdrop-blur-xs">
+      <span className="inline-flex items-center gap-1.5 rounded border border-[#b6b2a9] bg-[#ebe9e3] px-2 py-0.5 text-[11px] text-ink-muted">
+        <span className="h-2 w-2 rounded-full bg-[#9a968e]" aria-hidden="true" />
         {t('health.checking')}
       </span>
     )
@@ -21,24 +24,27 @@ export function HealthBadge({ health }: Props) {
 
   if (health.status === 'error') {
     return (
-      <span className="rounded-full border border-warn/50 bg-white/80 px-3 py-0.5 text-xs font-medium text-warn backdrop-blur-xs">
+      <span className="inline-flex items-center gap-1.5 rounded border border-warn/45 bg-[#faeaea] px-2 py-0.5 text-[11px] font-medium text-warn">
+        <span className="h-2 w-2 rounded-full bg-warn" aria-hidden="true" />
         {t('health.unavailable')}
       </span>
     )
   }
 
   const { status, version, content } = health.data
-  const tone =
-    status === 'ok'
-      ? 'border-ok/45 bg-white/80 text-ok'
-      : 'border-warn/50 bg-white/80 text-warn'
+  const isOk = status === 'ok'
+  const tone = isOk
+    ? 'border-ok/40 bg-[#eef6ee] text-ok'
+    : 'border-warn/45 bg-[#faeaea] text-warn'
+  const dot = isOk ? 'bg-ok' : 'bg-warn'
 
   return (
     <span
-      className={`rounded-full border px-3 py-0.5 text-xs font-medium backdrop-blur-xs ${tone}`}
+      className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium ${tone}`}
     >
+      <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
       {t('health.summary', {
-        status: status === 'ok' ? t('health.ready') : t('health.degraded'),
+        status: isOk ? t('health.ready') : t('health.degraded'),
         version,
         count: content.questions,
       })}

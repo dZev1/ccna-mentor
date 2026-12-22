@@ -34,19 +34,22 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-2xl rounded-lg bg-surface-raised p-5"
+        className="ubuntu-window w-full max-w-2xl overflow-hidden"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-medium">{title}</h3>
+        <div className="ubuntu-titlebar flex items-center justify-between px-3 py-1.5">
+          <h3 className="text-sm font-semibold text-ink">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="text-sm text-ink-muted hover:text-ink"
+            className="flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"
           >
-            {t('modal.close')}
+            <span>{t('modal.close')}</span>
+            <span aria-hidden="true" className="ubuntu-winbtn ubuntu-winbtn-close">
+              ×
+            </span>
           </button>
         </div>
-        {children}
+        <div className="bg-surface-raised p-5">{children}</div>
       </div>
     </div>
   )

@@ -8,7 +8,7 @@ export function Review() {
   const errors = useApi(fetchErrors)
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <header>
         <h2 className="text-lg font-medium">{t('review.title')}</h2>
         <p className="text-sm text-ink-muted">{t('review.subtitle')}</p>

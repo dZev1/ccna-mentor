@@ -143,7 +143,7 @@ export function Subnetting() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <header>
         <h2 className="text-lg font-medium">{t('subnet.title')}</h2>
         <p className="text-sm text-ink-muted">{t('subnet.subtitle')}</p>

@@ -240,9 +240,9 @@ export function IosTerminal({
   }
 
   return (
-    <div className="aero-terminal flex flex-col overflow-hidden rounded-lg border border-[#5f8db8] bg-[#081322] shadow-md">
+    <div className="ubuntu-terminal flex flex-col overflow-hidden rounded-md border border-[#8c877d] bg-[#300a24] shadow-sm">
       {/* Device tabs */}
-      <div className="aero-commandbar flex flex-wrap items-center justify-between gap-2 px-2 py-1.5">
+      <div className="ubuntu-toolbar flex flex-wrap items-center justify-between gap-2 px-2 py-1.5">
         <div className="flex flex-wrap gap-1">
           {deviceIds.map((id) => {
             const dev = network.devices[id]!
@@ -253,10 +253,10 @@ export function IosTerminal({
                 type="button"
                 onClick={() => onSelectDevice(id)}
                 className={`flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-xs transition-colors ${
-                  active ? 'aero-nav-tab-active' : 'aero-nav-tab'
+                  active ? 'ubuntu-nav-tab-active' : 'ubuntu-nav-tab'
                 }`}
               >
-                <span className="rounded bg-white/80 px-1 text-[10px] font-semibold text-ink-muted">
+                <span className="rounded bg-white/85 px-1 text-[10px] font-semibold text-ink-muted">
                   {ROLE_TAG[dev.role] ?? dev.role}
                 </span>
                 {dev.hostname}
@@ -267,7 +267,7 @@ export function IosTerminal({
         <button
           type="button"
           onClick={() => appendLines(selectedDeviceId, [], undefined, true)}
-          className="aero-nav-tab rounded px-2 py-0.5 text-xs"
+          className="ubuntu-nav-tab rounded px-2 py-0.5 text-xs"
         >
           {t('terminal.clear')}
         </button>
@@ -277,7 +277,7 @@ export function IosTerminal({
       <div
         ref={scrollRef}
         onClick={() => inputRef.current?.focus()}
-        className="h-96 cursor-text overflow-y-auto bg-[#081322] p-3 font-mono text-xs leading-relaxed text-slate-100 sm:text-[13px]"
+        className="h-96 cursor-text overflow-y-auto bg-[#300a24] p-3 font-mono text-xs leading-relaxed text-[#f7f4f6] sm:text-[13px]"
       >
         {currentBuffer.lines.map((line) => (
           <div
@@ -314,20 +314,20 @@ export function IosTerminal({
         </div>
       </div>
 
-      <div className="aero-statusbar flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-[11px] text-ink-muted">
+      <div className="ubuntu-statusbar flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-[11px] text-ink-muted">
         <span>
           {t('terminal.shortcutsLabel')}{' '}
-          <kbd className="rounded border border-[#9ab8d4] bg-white px-1 text-ink">
+          <kbd className="rounded border border-[#c4bfb6] bg-white px-1 text-ink">
             Tab
           </kbd>{' '}
           {t('terminal.shortcutAutocomplete')} ·{' '}
-          <kbd className="rounded border border-[#9ab8d4] bg-white px-1 text-ink">?</kbd>{' '}
+          <kbd className="rounded border border-[#c4bfb6] bg-white px-1 text-ink">?</kbd>{' '}
           {t('terminal.shortcutHelp')} ·{' '}
-          <kbd className="rounded border border-[#9ab8d4] bg-white px-1 text-ink">
+          <kbd className="rounded border border-[#c4bfb6] bg-white px-1 text-ink">
             ↑/↓
           </kbd>{' '}
           {t('terminal.shortcutHistory')} ·{' '}
-          <kbd className="rounded border border-[#9ab8d4] bg-white px-1 text-ink">
+          <kbd className="rounded border border-[#c4bfb6] bg-white px-1 text-ink">
             Ctrl+Z
           </kbd>{' '}
           {t('terminal.shortcutExit')}

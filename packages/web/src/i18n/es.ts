@@ -15,7 +15,7 @@ export const ES_MESSAGES = {
 
   'app.subtitle': 'CCNA 200-301 · Entrenador local',
   'app.footerLeft': 'CCNA Mentor · Modo local, sin telemetría',
-  'app.footerRight': 'Windows Aero Edition',
+  'app.footerRight': 'Edición Ubuntu Classic',
 
   'nav.ariaLabel': 'Navegación principal',
   'nav.dashboard': 'Inicio',
@@ -350,6 +350,24 @@ export const ES_MESSAGES = {
   'settings.confirmDeleteImport': '¿Eliminar el registro de importación "{name}"?',
   'settings.deleteImport': 'eliminar',
   'settings.fileReadError': 'no se pudo leer el archivo',
+
+  'desktop.menu.applications': 'Aplicaciones',
+  'desktop.menu.places': 'Lugares',
+  'desktop.menu.system': 'Sistema',
+  'desktop.menu.ariaLabel': 'Menú principal del escritorio',
+  'desktop.group.study': 'Estudio',
+  'desktop.group.practice': 'Práctica',
+  'desktop.group.system': 'Sistema',
+  'desktop.places.home': 'Carpeta personal',
+  'desktop.system.language': 'Idioma',
+  'desktop.window.title': 'CCNA Mentor',
+  'desktop.breadcrumb.ariaLabel': 'Ruta de ubicación',
+  'desktop.breadcrumb.root': 'ccna-mentor',
+  'desktop.panel.topAria': 'Panel superior de escritorio GNOME',
+  'desktop.panel.bottomAria': 'Lista de ventanas y áreas de trabajo',
+  'desktop.taskbar.terminal': 'ccna-mentor@ios',
+  'desktop.workspace.ariaLabel': 'Selector de áreas de trabajo',
+  'desktop.workspace.itemAria': 'Área de trabajo {n}: {label}',
 
   'backup.title': 'Backup',
   'backup.description':

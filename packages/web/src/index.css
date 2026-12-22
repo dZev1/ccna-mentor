@@ -1,22 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-surface: #e8f2fc;
+  --color-surface: #f2f1f0;
   --color-surface-raised: #ffffff;
-  --color-ink: #0f2238;
-  --color-ink-muted: #4b6584;
-  --color-accent: #0c6fc7;
-  --color-ok: #137e3c;
-  --color-warn: #b85d00;
+  --color-ink: #2c2c2c;
+  --color-ink-muted: #5e5c58;
+  --color-accent: #dd4814;
+  --color-ok: #2e7d32;
+  --color-warn: #c62828;
 }
 
 /* ==========================================================================
-   Windows Vista / 7 Aero (Frutiger Aero) Theme
+   Ubuntu 10.04 / 10.10 GNOME 2 Classic Desktop (Radiance + Aubergine)
    ========================================================================== */
 
 html,
 body,
 #root {
+  height: 100%;
   min-height: 100%;
 }
 
@@ -24,271 +25,320 @@ body {
   margin: 0;
   color: var(--color-ink);
   font-family:
-    'Segoe UI',
+    Ubuntu,
+    'Ubuntu Sans',
+    'DejaVu Sans',
+    'Liberation Sans',
     system-ui,
     -apple-system,
-    ui-sans-serif,
     sans-serif;
   -webkit-font-smoothing: antialiased;
-  /* Classic Windows 7 Harmony / Vista Aurora wallpaper (100% offline CSS) */
-  background-color: #0e4a86;
+  background-color: #2c001e;
+}
+
+/* Authentic offline Ubuntu 10.04/10.10 Aubergine-to-Orange wallpaper */
+.ubuntu-wallpaper {
+  background-color: #2c001e;
   background-image:
+    radial-gradient(ellipse 68% 58% at 14% 88%, rgba(221, 72, 20, 0.55), transparent 64%),
     radial-gradient(
-      ellipse 75% 55% at 15% 10%,
-      rgba(128, 229, 255, 0.72),
+      ellipse 56% 48% at 88% 82%,
+      rgba(240, 119, 70, 0.34),
       transparent 62%
     ),
+    radial-gradient(ellipse 72% 55% at 72% 20%, rgba(158, 51, 88, 0.62), transparent 66%),
     radial-gradient(
-      ellipse 65% 50% at 86% 18%,
-      rgba(86, 224, 198, 0.45),
-      transparent 58%
+      ellipse 65% 55% at 24% 28%,
+      rgba(119, 33, 111, 0.72),
+      transparent 68%
     ),
-    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(7, 47, 99, 0.85), transparent 70%),
-    linear-gradient(
-      145deg,
-      #0a366b 0%,
-      #1464ad 34%,
-      #2795d8 64%,
-      #1673b8 82%,
-      #0a3c74 100%
-    );
-  background-attachment: fixed;
+    linear-gradient(155deg, #2c001e 0%, #5e2750 38%, #77216f 68%, #47143a 100%);
 }
 
-/* Outer Windows 7 Aero Glass window frame */
-.aero-window {
-  position: relative;
-  border-radius: 10px;
-  background: linear-gradient(
-    180deg,
-    rgba(210, 236, 255, 0.66) 0%,
-    rgba(164, 212, 246, 0.48) 38%,
-    rgba(196, 228, 252, 0.56) 100%
-  );
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border: 1px solid rgba(11, 44, 79, 0.65);
+/* Top & bottom GNOME 2 Panels (Radiance warm light bar) */
+.ubuntu-panel-top {
+  background: linear-gradient(180deg, #f4f3f0 0%, #e7e5e0 52%, #dcdad5 100%);
+  border-bottom: 1px solid #a09c94;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 1px 0 0 rgba(255, 255, 255, 0.55),
-    inset -1px 0 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 22px 55px rgba(3, 22, 48, 0.52),
-    0 4px 14px rgba(5, 32, 68, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 4px rgba(20, 4, 16, 0.32);
 }
 
-/* Subtle diagonal glass reflection across the title bar */
-.aero-titlebar {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.46) 0%,
-    rgba(255, 255, 255, 0.14) 36%,
-    rgba(255, 255, 255, 0) 37%,
-    rgba(255, 255, 255, 0.18) 62%,
-    rgba(255, 255, 255, 0.02) 63%
-  );
-}
-
-.aero-title-glow {
-  color: #081d34;
-  text-shadow:
-    0 0 12px rgba(255, 255, 255, 0.98),
-    0 0 4px rgba(255, 255, 255, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-/* Glossy Windows 7 Start-orb-inspired badge */
-.aero-orb {
-  background: radial-gradient(
-    circle at 35% 24%,
-    #e2f8ff 0%,
-    #63c8ff 28%,
-    #117ad4 62%,
-    #083b75 100%
-  );
-  border: 1px solid rgba(7, 45, 92, 0.75);
+.ubuntu-panel-bottom {
+  background: linear-gradient(180deg, #f4f3f0 0%, #e7e5e0 52%, #dcdad5 100%);
+  border-top: 1px solid #a09c94;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    0 2px 6px rgba(6, 40, 82, 0.45),
-    0 0 10px rgba(84, 199, 255, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 -1px 4px rgba(20, 4, 16, 0.28);
 }
 
-/* Classic Vista/7 window caption buttons (-, [], X) */
-.aero-caption-group {
-  display: inline-flex;
-  overflow: hidden;
-  border-radius: 0 0 5px 5px;
-  border: 1px solid rgba(18, 52, 86, 0.55);
-  border-top: 0;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+.ubuntu-panel-menubtn {
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: var(--color-ink);
 }
 
-.aero-caption-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 20px;
-  font-size: 11px;
-  line-height: 1;
-  color: #102a46;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(218, 238, 255, 0.45) 49%,
-    rgba(166, 206, 238, 0.48) 51%,
-    rgba(196, 226, 250, 0.52) 100%
-  );
-  border-right: 1px solid rgba(18, 52, 86, 0.35);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-  user-select: none;
-}
-
-.aero-caption-close {
-  width: 42px;
+.ubuntu-panel-menubtn:hover,
+.ubuntu-panel-menubtn-open {
   color: #ffffff;
-  border-right: 0;
-  text-shadow: 0 1px 2px rgba(70, 8, 8, 0.85);
-  background: linear-gradient(180deg, #f0a49b 0%, #e06d5e 48%, #c63b2b 52%, #df5c4b 100%);
+  border-color: #b84417;
+  background: linear-gradient(180deg, #f38859 0%, #dd4814 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.5);
 }
 
-/* Inner window client surface */
-.aero-client {
-  border-radius: 6px;
-  background: linear-gradient(
-    180deg,
-    rgba(250, 253, 255, 0.96) 0%,
-    rgba(238, 246, 254, 0.95) 100%
-  );
-  border: 1px solid rgba(25, 72, 118, 0.48);
+/* GNOME 2 Radiance dropdown menus */
+.ubuntu-menu {
+  border-radius: 4px;
+  background: #f5f4f1;
+  border: 1px solid #969188;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 16px rgba(20, 6, 18, 0.36);
 }
 
-/* Windows 7 Explorer Command Bar navigation */
-.aero-commandbar {
-  background: linear-gradient(180deg, #f7fbff 0%, #e5f2fd 48%, #d2e7fa 52%, #e7f3fd 100%);
-  border-bottom: 1px solid #a8c7e4;
+.ubuntu-menu-item {
+  color: var(--color-ink);
+  transition:
+    background 90ms ease,
+    color 90ms ease;
+}
+
+.ubuntu-menu-item:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #f38859 0%, #dd4814 100%);
+}
+
+/* Maximized Radiance Window frame */
+.ubuntu-window {
+  border-radius: 6px 6px 3px 3px;
+  background: var(--color-surface);
+  border: 1px solid #7c776e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 26px rgba(18, 2, 14, 0.52);
+}
+
+/* Radiance Window Title Bar */
+.ubuntu-titlebar {
+  background: linear-gradient(180deg, #f2f1ee 0%, #e5e2dc 55%, #d8d5ce 100%);
+  border-bottom: 1px solid #b5b0a6;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.aero-nav-tab {
-  border-radius: 4px;
-  border: 1px solid transparent;
-  color: #1c3b5e;
-  transition:
-    background 120ms ease,
-    border-color 120ms ease,
-    box-shadow 120ms ease,
-    color 120ms ease;
-}
-
-.aero-nav-tab:hover {
-  color: #0b2c50;
-  border-color: rgba(60, 127, 177, 0.65);
-  background: linear-gradient(180deg, #ffffff 0%, #e7f4ff 48%, #cde7fd 52%, #dff1ff 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 0 6px rgba(64, 174, 255, 0.35);
-}
-
-.aero-nav-tab-active {
-  color: #073361;
-  font-weight: 600;
-  border: 1px solid #3c7fb1;
-  background: linear-gradient(180deg, #eef8ff 0%, #cbe7fe 48%, #a5d4fb 52%, #cce8ff 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 0 8px rgba(45, 165, 255, 0.38);
-}
-
-/* Status bar at bottom of Aero window */
-.aero-statusbar {
-  background: linear-gradient(180deg, #eef5fc 0%, #dfecf9 100%);
-  border-top: 1px solid #b6cfe6;
+/* Classic Ubuntu Radiance circular window control buttons */
+.ubuntu-winbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #46433e;
+  border: 1px solid #a6a197;
+  background: linear-gradient(180deg, #faf9f7 0%, #d8d4cc 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* Aero polish for raised cards, buttons, and inputs across all pages */
-.aero-client .bg-surface-raised {
-  background: linear-gradient(180deg, #ffffff 0%, #f3f8fe 100%);
-  border: 1px solid rgba(114, 158, 198, 0.42);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 3px rgba(14, 54, 96, 0.08);
+.ubuntu-winbtn-close {
+  color: #ffffff;
+  border-color: #a9360c;
+  background: linear-gradient(180deg, #f4865c 0%, #dd4814 60%, #c63d0e 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.55);
 }
 
-/* Glossy Aero primary buttons (bg-accent) */
+/* Nautilus Location / Path Toolbar */
+.ubuntu-toolbar {
+  background: linear-gradient(180deg, #eeece7 0%, #e2dfd9 100%);
+  border-bottom: 1px solid #beb9af;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.ubuntu-pathbtn {
+  border-radius: 3px;
+  border: 1px solid #bab5ab;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #fcfbfa 0%, #e6e3dd 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ubuntu-pathbtn:hover {
+  border-color: #9e998e;
+  background: linear-gradient(180deg, #ffffff 0%, #edeae4 100%);
+}
+
+.ubuntu-pathbtn-active {
+  font-weight: 600;
+  border-color: #a29c92;
+  background: linear-gradient(180deg, #dcd8d0 0%, #e7e4dd 100%);
+  box-shadow: inset 0 1px 2px rgba(40, 35, 30, 0.14);
+}
+
+/* Nautilus Places Left Sidebar */
+.ubuntu-sidebar {
+  background: #f0eee9;
+  border-right: 1px solid #c6c1b7;
+}
+
+.ubuntu-sidebar-item {
+  color: var(--color-ink);
+  border-left: 3px solid transparent;
+  transition: background 90ms ease;
+}
+
+.ubuntu-sidebar-item:hover {
+  background: #e3e0d9;
+}
+
+.ubuntu-sidebar-item-active {
+  color: #ffffff;
+  font-weight: 600;
+  border-left: 3px solid #9d3008;
+  background: linear-gradient(180deg, #f38859 0%, #dd4814 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.45);
+}
+
+/* Window / Terminal Status Bar */
+.ubuntu-statusbar {
+  background: linear-gradient(180deg, #eae8e2 0%, #dedbd4 100%);
+  border-top: 1px solid #c2bdb3;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Bottom Panel Taskbar Window Buttons */
+.ubuntu-taskbtn {
+  max-width: 260px;
+  color: var(--color-ink);
+  border: 1px solid #b1aca2;
+  background: linear-gradient(180deg, #faf9f7 0%, #e2dfd8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ubuntu-taskbtn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #eae7e0 100%);
+}
+
+.ubuntu-taskbtn-active {
+  max-width: 280px;
+  color: var(--color-ink);
+  font-weight: 600;
+  border: 1px solid #969086;
+  background: linear-gradient(180deg, #cac6bd 0%, #dedbd3 100%);
+  box-shadow: inset 0 1px 2px rgba(32, 28, 24, 0.22);
+}
+
+/* Workspace Switcher Cells */
+.ubuntu-workspace-cell {
+  color: #55524d;
+  border: 1px solid #a29d93;
+  background: #e6e3dc;
+}
+
+.ubuntu-workspace-cell:hover {
+  background: #f2efe9;
+}
+
+.ubuntu-workspace-cell-active {
+  color: #ffffff;
+  border: 1px solid #b84417;
+  background: linear-gradient(180deg, #f38859 0%, #e97d50 50%, #dd4814 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.45);
+}
+
+/* Terminal tabs inside IosTerminal */
+.ubuntu-nav-tab {
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: var(--color-ink);
+  transition:
+    background 100ms ease,
+    border-color 100ms ease;
+}
+
+.ubuntu-nav-tab:hover {
+  border-color: #b5b0a6;
+  background: linear-gradient(180deg, #ffffff 0%, #e7e4dd 100%);
+}
+
+.ubuntu-nav-tab-active {
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid #b84417;
+  background: linear-gradient(180deg, #f38859 0%, #dd4814 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.45);
+}
+
+/* Radiance cards, buttons, and inputs inside windows */
+.ubuntu-window .bg-surface-raised {
+  background: #ffffff;
+  border: 1px solid #d4d0c8;
+  box-shadow: 0 1px 2px rgba(36, 32, 28, 0.06);
+}
+
 button.bg-accent,
 a.bg-accent {
   color: #ffffff;
-  border: 1px solid #1c5f9b;
-  background: linear-gradient(180deg, #62b8f9 0%, #2d8fe0 48%, #0c6fc7 52%, #1c82d8 100%);
-  text-shadow: 0 -1px 0 rgba(6, 40, 78, 0.55);
+  border: 1px solid #b84417;
+  background: linear-gradient(180deg, #f38859 0%, #dd4814 100%);
+  text-shadow: 0 -1px 0 rgba(95, 24, 5, 0.5);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 1px 2px rgba(8, 42, 82, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(36, 20, 12, 0.2);
   transition:
-    filter 120ms ease,
-    box-shadow 120ms ease;
+    filter 100ms ease,
+    box-shadow 100ms ease;
 }
 
 button.bg-accent:hover:not(:disabled),
 a.bg-accent:hover {
   filter: brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 10px rgba(49, 168, 255, 0.55);
 }
 
-/* Glossy Aero secondary silver-blue buttons */
-.aero-client button[class*='border-ink']:not(.bg-accent) {
-  background: linear-gradient(180deg, #ffffff 0%, #edf3fa 48%, #dae6f2 52%, #e8f0f8 100%);
-  border-color: #849fb9;
-  color: #142c47;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.aero-client button[class*='border-ink']:not(.bg-accent):hover:not(:disabled) {
-  border-color: #3c7fb1;
-  background: linear-gradient(180deg, #f2f9ff 0%, #dceeff 48%, #bfe0fd 52%, #d8ecfe 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 0 6px rgba(56, 165, 255, 0.35);
-}
-
-/* Crisp Windows 7 form inputs & selects */
-.aero-client input[type='text'],
-.aero-client input[type='number'],
-.aero-client input[type='date'],
-.aero-client input[type='search'],
-.aero-client select,
-.aero-client textarea {
-  background-color: #ffffff;
-  border-color: #8ea9c4;
+.ubuntu-window button[class*='border-ink']:not(.bg-accent) {
+  background: linear-gradient(180deg, #fdfdfc 0%, #e6e4df 100%);
+  border-color: #b8b4ac;
   color: var(--color-ink);
-  box-shadow: inset 0 1px 2px rgba(15, 42, 74, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.aero-client input:focus,
-.aero-client select:focus,
-.aero-client textarea:focus {
+.ubuntu-window button[class*='border-ink']:not(.bg-accent):hover:not(:disabled) {
+  border-color: #9c978d;
+  background: linear-gradient(180deg, #ffffff 0%, #edeae4 100%);
+}
+
+.ubuntu-window input[type='text'],
+.ubuntu-window input[type='number'],
+.ubuntu-window input[type='date'],
+.ubuntu-window input[type='search'],
+.ubuntu-window select,
+.ubuntu-window textarea {
+  background-color: #ffffff;
+  border-color: #b8b4ac;
+  color: var(--color-ink);
+  box-shadow: inset 0 1px 2px rgba(36, 32, 28, 0.08);
+}
+
+.ubuntu-window input:focus,
+.ubuntu-window select:focus,
+.ubuntu-window textarea:focus {
   outline: none;
-  border-color: #3c7fb1;
-  box-shadow: 0 0 0 2px rgba(60, 159, 240, 0.3);
+  border-color: #dd4814;
+  box-shadow: 0 0 0 2px rgba(221, 72, 20, 0.24);
 }
 
-/* Keep the IOS terminal input transparent & borderless */
-.aero-terminal input[type='text'],
-.aero-terminal input[type='text']:focus {
+/* Ubuntu GNOME Terminal (aubergine screen, transparent borderless input) */
+.ubuntu-terminal {
+  border-color: #8c877d;
+  background-color: #300a24;
+}
+
+.ubuntu-terminal input[type='text'],
+.ubuntu-terminal input[type='text']:focus {
   background-color: transparent;
   border-color: transparent;
-  color: #eef6ff;
+  color: #ffffff;
   box-shadow: none;
 }
 
@@ -296,14 +346,14 @@ a.bg-accent:hover {
 .md h1 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #0b335c;
+  color: #2c2c2c;
 }
 
 .md h2 {
   margin-top: 0.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #1b4f82;
+  color: #b84417;
 }
 
 .md p,
@@ -324,20 +374,20 @@ a.bg-accent:hover {
 
 .md code {
   border-radius: 0.25rem;
-  background: #dcebfa;
-  border: 1px solid rgba(102, 149, 194, 0.35);
+  background: #f5f1ec;
+  border: 1px solid #ded7ce;
   padding: 0.1rem 0.3rem;
   font-size: 0.85em;
-  color: #0b335c;
+  color: #77216f;
 }
 
 .md pre {
   overflow-x: auto;
-  border-radius: 0.5rem;
-  background: #0b1626;
-  color: #e6f2ff;
+  border-radius: 0.375rem;
+  background: #300a24;
+  color: #f7f4f6;
   padding: 0.75rem;
-  border: 1px solid #2b4c6f;
+  border: 1px solid #5e2750;
 }
 
 .md pre code {

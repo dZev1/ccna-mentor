@@ -1,33 +1,27 @@
-import { NavLink, Outlet } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import type { HealthBody } from '@ccna/shared'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { fetchHealth } from '../api.ts'
-import { HealthBadge } from '../components/HealthBadge.tsx'
-import { InstallButton } from '../components/InstallButton.tsx'
+import type { HealthBadgeState } from '../components/HealthBadge.tsx'
 import { OfflineBanner } from '../components/OfflineBanner.tsx'
-import { LOCALES, useI18n, type MessageKey } from '../i18n/index.ts'
+import { useI18n, type MessageKey } from '../i18n/index.ts'
+import { BottomPanel } from './BottomPanel.tsx'
+import { DesktopIcon } from './DesktopIcons.tsx'
+import { DESKTOP_NAV_ITEMS, findNavItem, type NavGroupId } from './desktopNav.ts'
+import { TopPanel } from './TopPanel.tsx'
 
-const NAV_ITEMS: readonly { readonly to: string; readonly labelKey: MessageKey }[] = [
-  { to: '/', labelKey: 'nav.dashboard' },
-  { to: '/show-outputs', labelKey: 'nav.showOutputs' },
-  { to: '/subnetting', labelKey: 'nav.subnetting' },
-  { to: '/quiz', labelKey: 'nav.quiz' },
-  { to: '/exam', labelKey: 'nav.exam' },
-  { to: '/review', labelKey: 'nav.review' },
-  { to: '/plan', labelKey: 'nav.plan' },
-  { to: '/content', labelKey: 'nav.content' },
-  { to: '/labs', labelKey: 'nav.labs' },
-  { to: '/settings', labelKey: 'nav.settings' },
+const SIDEBAR_GROUPS: readonly {
+  readonly id: NavGroupId
+  readonly labelKey: MessageKey
+}[] = [
+  { id: 'study', labelKey: 'desktop.group.study' },
+  { id: 'practice', labelKey: 'desktop.group.practice' },
+  { id: 'system', labelKey: 'desktop.group.system' },
 ]
 
-type BadgeState =
-  | { readonly status: 'loading' }
-  | { readonly status: 'ready'; readonly data: HealthBody }
-  | { readonly status: 'error'; readonly error: string }
-
 export function AppShell() {
-  const { locale, setLocale, t } = useI18n()
-  const [health, setHealth] = useState<BadgeState>({ status: 'loading' })
+  const { t } = useI18n()
+  const location = useLocation()
+  const [health, setHealth] = useState<HealthBadgeState>({ status: 'loading' })
 
   useEffect(() => {
     let alive = true
@@ -44,103 +38,111 @@ export function AppShell() {
     }
   }, [])
 
+  const currentItem = findNavItem(location.pathname)
+  const currentPageLabel = currentItem ? t(currentItem.labelKey) : t('notFound.title')
+  const currentIcon = currentItem?.icon ?? 'folder'
+
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
-      <div className="aero-window flex flex-1 flex-col p-2 sm:p-2.5">
-        {/* Aero Glass Title Bar */}
-        <header className="aero-titlebar flex flex-wrap items-center justify-between gap-3 rounded-t-md px-2 pb-2 pt-0.5">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="aero-orb flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
-            >
-              IOS
-            </span>
-            <div className="leading-tight">
-              <h1 className="aero-title-glow text-sm font-semibold tracking-tight sm:text-base">
-                CCNA Mentor
-              </h1>
-              <p className="aero-title-glow text-[11px] opacity-85">
-                {t('app.subtitle')}
-              </p>
+    <div className="ubuntu-wallpaper flex h-screen w-screen flex-col overflow-hidden">
+      <TopPanel health={health} />
+
+      {/* Desktop workspace area framing the maximized Radiance window */}
+      <div className="flex min-h-0 flex-1 flex-col p-1.5">
+        <div className="ubuntu-window flex min-h-0 flex-1 flex-col overflow-hidden">
+          {/* Ubuntu Radiance Window Title Bar */}
+          <div className="ubuntu-titlebar flex shrink-0 items-center justify-between gap-3 px-3 py-1.5 select-none">
+            <div className="flex min-w-0 items-center gap-2">
+              <DesktopIcon name={currentIcon} size={16} />
+              <div className="flex min-w-0 items-baseline gap-2">
+                <h1 className="truncate text-sm font-semibold text-ink">
+                  {t('desktop.window.title')} — {currentPageLabel}
+                </h1>
+                <span className="truncate text-[11px] text-ink-muted">
+                  {t('app.subtitle')}
+                </span>
+              </div>
+            </div>
+
+            <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
+              <span className="ubuntu-winbtn">−</span>
+              <span className="ubuntu-winbtn">□</span>
+              <span className="ubuntu-winbtn ubuntu-winbtn-close">×</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <InstallButton />
-            <div
-              role="group"
-              aria-label={t('lang.ariaLabel')}
-              className="inline-flex overflow-hidden rounded-full border border-white/70 bg-white/65 text-xs backdrop-blur-xs"
+          {/* Nautilus Location / Path Toolbar */}
+          <div
+            aria-label={t('desktop.breadcrumb.ariaLabel')}
+            className="ubuntu-toolbar flex shrink-0 items-center gap-1 px-2.5 py-1 text-xs"
+          >
+            <Link to="/" className="ubuntu-pathbtn flex items-center gap-1.5 px-2 py-0.5">
+              <DesktopIcon name="home" size={14} />
+              <span>{t('desktop.places.home')}</span>
+            </Link>
+            <Link to="/" className="ubuntu-pathbtn flex items-center gap-1 px-2 py-0.5">
+              <DesktopIcon name="folder" size={14} />
+              <span>{t('desktop.breadcrumb.root')}</span>
+            </Link>
+            <span className="ubuntu-pathbtn ubuntu-pathbtn-active flex items-center gap-1.5 px-2 py-0.5">
+              <DesktopIcon name={currentIcon} size={14} />
+              <span>{currentItem?.breadcrumbSlug ?? currentPageLabel}</span>
+            </span>
+          </div>
+
+          {/* Two-Pane Nautilus Body */}
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <nav
+              aria-label={t('nav.ariaLabel')}
+              className="ubuntu-sidebar flex w-56 shrink-0 flex-col gap-3 overflow-y-auto py-2"
             >
-              {LOCALES.map((code) => {
-                const active = locale === code
+              {SIDEBAR_GROUPS.map((group) => {
+                const items = DESKTOP_NAV_ITEMS.filter((item) => item.group === group.id)
                 return (
-                  <button
-                    key={code}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setLocale(code)}
-                    className={`px-2 py-0.5 font-medium uppercase transition-colors ${
-                      active
-                        ? 'bg-accent text-white'
-                        : 'text-ink-muted hover:bg-white/80 hover:text-ink'
-                    }`}
-                  >
-                    {code}
-                  </button>
+                  <div key={group.id} className="flex flex-col gap-0.5">
+                    <div className="px-3 pb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+                      {t(group.labelKey)}
+                    </div>
+                    {items.map((item) => (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        end={item.to === '/'}
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 px-3 py-1.5 text-sm ${
+                            isActive
+                              ? 'ubuntu-sidebar-item-active'
+                              : 'ubuntu-sidebar-item'
+                          }`
+                        }
+                      >
+                        <DesktopIcon name={item.icon} size={15} />
+                        <span className="truncate">{t(item.labelKey)}</span>
+                      </NavLink>
+                    ))}
+                  </div>
                 )
               })}
-            </div>
-            <HealthBadge health={health} />
-            <div
-              aria-hidden="true"
-              className="aero-caption-group -mt-2.5 ml-1 hidden sm:inline-flex"
-            >
-              <span className="aero-caption-btn">─</span>
-              <span className="aero-caption-btn">□</span>
-              <span className="aero-caption-btn aero-caption-close">✕</span>
+            </nav>
+
+            <div className="min-w-0 flex-1 overflow-y-auto bg-white p-6">
+              <div className="flex flex-col gap-5">
+                <OfflineBanner />
+                <main className="flex flex-col gap-5">
+                  <Outlet />
+                </main>
+              </div>
             </div>
           </div>
-        </header>
 
-        {/* Inner Aero Window Client Area */}
-        <div className="aero-client flex flex-1 flex-col overflow-hidden">
-          {/* Windows 7 Explorer-style Command Bar Navigation */}
-          <nav
-            aria-label={t('nav.ariaLabel')}
-            className="aero-commandbar flex flex-wrap items-center gap-1 px-3 py-1.5"
-          >
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  isActive
-                    ? 'aero-nav-tab-active rounded px-3 py-1 text-sm'
-                    : 'aero-nav-tab px-3 py-1 text-sm'
-                }
-              >
-                {t(item.labelKey)}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex flex-1 flex-col gap-5 p-4 sm:p-6">
-            <OfflineBanner />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-          </div>
-
-          {/* Windows 7 Status Bar */}
-          <footer className="aero-statusbar flex flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs text-ink-muted">
+          {/* Window Status Bar */}
+          <div className="ubuntu-statusbar flex shrink-0 items-center justify-between px-3 py-1 text-xs text-ink-muted">
             <span>{t('app.footerLeft')}</span>
             <span>{t('app.footerRight')}</span>
-          </footer>
+          </div>
         </div>
       </div>
+
+      <BottomPanel currentItem={currentItem} />
     </div>
   )
 }
