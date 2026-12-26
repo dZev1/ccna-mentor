@@ -9,9 +9,9 @@ export const CTF_LABS: readonly NetSimLabSpec[] = [
     domains: ["2.0", "3.0"],
     topics: ["d2-vlans", "d3-static-routing"],
     summary:
-      "A remote branch went dark after a switchover. Diagnose L2/L3 faults blind and restore reachability to HQ.",
+      "A remote branch went dark after a switchover. Restore L2/L3 connectivity to HQ.",
     scenario:
-      "INCIDENT SQ-01 — Branch workstations PC1 and PC2 lost access to each other and to the HQ core service at 10.99.0.1. No addressing table or change notes were left behind. Inspect SW1, BRANCH-R1, and HQ-R1 via CLI, fix every fault blocking end-to-end reachability, and verify to capture the flag.",
+      "INCIDENT SQ-01 — Branch workstations PC1 and PC2 lost access to each other and to the HQ core service at 10.99.0.1. Inspect SW1, BRANCH-R1, and HQ-R1 to restore end-to-end reachability.",
     ctf: {
       incidentCode: "SQ-01",
       flag: "CTF{trunk_and_return_route_restored}",
@@ -193,7 +193,7 @@ export const CTF_LABS: readonly NetSimLabSpec[] = [
     summary:
       "A three-router OSPF backbone failed to converge after a maintenance window. Restore FULL adjacencies and reachability.",
     scenario:
-      "INCIDENT SQ-02 — Following an unscheduled router refresh, workstation PC1 cannot reach the datacenter service at 10.200.0.1 on DC-R1. OSPF across DC-R1, CORE-R2, and EDGE-R3 is broken, and no addressing documentation is available. Diagnose all three routers blind, bring every OSPF adjacency to FULL, and restore reachability from PC1 to 10.200.0.1.",
+      "INCIDENT SQ-02 — Following an unscheduled router refresh, workstation PC1 cannot reach the datacenter service at 10.200.0.1 on DC-R1. OSPF across DC-R1, CORE-R2, and EDGE-R3 failed to converge. Bring every OSPF adjacency to FULL and restore reachability from PC1 to 10.200.0.1.",
     ctf: {
       incidentCode: "SQ-02",
       flag: "CTF{ospf_three_way_full_convergence}",
@@ -355,7 +355,7 @@ export const CTF_LABS: readonly NetSimLabSpec[] = [
     summary:
       "A perimeter hardening change broke NAT overload and blocked all external traffic. Restore access while keeping Telnet denied.",
     scenario:
-      "INCIDENT SQ-03 — After an emergency security hardening push on FW-R1, corporate workstation PC1 lost all external connectivity to public server 198.51.100.50. Policy mandates that Telnet (TCP 23) from the corporate LAN to 198.51.100.50 MUST remain blocked, while ICMP and other traffic must reach 198.51.100.50 via NAT overload (PAT). Investigate FW-R1 and ISP blind and restore compliant access.",
+      "INCIDENT SQ-03 — After an emergency security hardening push on FW-R1, corporate workstation PC1 lost external connectivity to public server 198.51.100.50. Policy mandates that Telnet (TCP 23) from the corporate LAN to 198.51.100.50 stay blocked, while ICMP and other traffic reach 198.51.100.50 via NAT overload (PAT). Restore compliant access across FW-R1 and ISP.",
     ctf: {
       incidentCode: "SQ-03",
       flag: "CTF{nat_pat_and_acl_surgical_fix}",
@@ -477,9 +477,9 @@ export const CTF_LABS: readonly NetSimLabSpec[] = [
     domains: ["1.0", "3.0"],
     topics: ["d1-ipv4-addressing", "d3-ospf"],
     summary:
-      "An IPv6-only segment stopped forwarding after a handover. Troubleshoot IPv6 routing and OSPFv3 with zero hints.",
+      "An IPv6-only branch stopped forwarding after a handover. Restore OSPFv3 convergence and IPv6 reachability.",
     scenario:
-      "INCIDENT SQ-04 — Hosts on the IPv6-only branch (PC1) cannot reach the IPv6 core application at 2001:db8:cafe::1 on V6-CORE. No addressing notes survived the handover. Inspect V6-CORE, V6-BRANCH, and PC1 using show ipv6 and ipconfig commands, resolve every fault, and restore FULL OSPFv3 convergence and IPv6 reachability.",
+      "INCIDENT SQ-04 — Workstation PC1 on the IPv6-only branch cannot reach the core application at 2001:db8:cafe::1 on V6-CORE. Restore FULL OSPFv3 convergence between V6-CORE and V6-BRANCH and end-to-end IPv6 reachability from PC1.",
     ctf: {
       incidentCode: "SQ-04",
       flag: "CTF{ipv6_ospfv3_blackhole_cleared}",
@@ -604,7 +604,7 @@ export const CTF_LABS: readonly NetSimLabSpec[] = [
     summary:
       "Total campus-to-cloud meltdown spanning L2 VLANs, DHCP relay, OSPF, NAT overload, and ACL policy.",
     scenario:
-      "INCIDENT SQ-05 — P0 Midnight Outage. Campus host PC1 lost its DHCP lease and cannot reach the external cloud API at 203.0.113.100. Security requires that Telnet (TCP 23) to 203.0.113.100 stay blocked while all other outbound traffic is NAT-translated on EDGE-R1. With zero hints and zero addressing documentation, triage SW1, DIST-R1, EDGE-R1, and ISP to restore full service.",
+      "INCIDENT SQ-05 — P0 Midnight Outage. Campus host PC1 lost its DHCP lease and cannot reach the external cloud API at 203.0.113.100. Security requires Telnet (TCP 23) to 203.0.113.100 to stay blocked while all other outbound traffic is NAT-translated on EDGE-R1. Restore full service across SW1, DIST-R1, EDGE-R1, and ISP.",
     ctf: {
       incidentCode: "SQ-05",
       flag: "CTF{midnight_outage_all_layers_green}",

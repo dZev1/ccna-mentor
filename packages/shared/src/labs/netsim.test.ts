@@ -1290,5 +1290,26 @@ describe("CTF blind incident labs", () => {
         i.path.endsWith(".ctf.flag"),
       ),
     ).toBe(true);
+
+    const withRedundantSummary = {
+      ...validCtf,
+      summary: "Troubleshoot IPv6 routing and OSPFv3 with zero hints.",
+    };
+    expect(
+      checkLabsCatalog([withRedundantSummary], refs).some((i) =>
+        i.path.endsWith(".summary"),
+      ),
+    ).toBe(true);
+
+    const withRedundantScenario = {
+      ...validCtf,
+      scenario:
+        "PC1 cannot reach HQ. No addressing table or change notes were left behind.",
+    };
+    expect(
+      checkLabsCatalog([withRedundantScenario], refs).some((i) =>
+        i.path.endsWith(".scenario"),
+      ),
+    ).toBe(true);
   });
 });

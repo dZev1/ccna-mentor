@@ -10,6 +10,12 @@ import { DOMAIN5_LABS } from "./domain5.ts";
 import { SANDBOX_LABS } from "./sandboxes.ts";
 
 const CTF_FLAG_PATTERN = /^CTF\{[a-z0-9_]+\}$/;
+const CTF_REDUNDANT_COPY_PATTERNS: readonly RegExp[] = [
+  /\b(?:no|zero|without)\s+(?:hints?|clues?|addressing\s+(?:table|docs?|documentation|notes?))\b/i,
+  /\b(?:diagnose|investigate|troubleshoot|solve|triage)\b[^.?!]*\bblind(?:ly)?\b/i,
+  /\bblind\s+(?:incident|mode|troubleshooting)\b/i,
+  /\bcapture\s+the\s+flag\b/i,
+];
 
 export const LAB_CATALOG: readonly NetSimLabSpec[] = [
   ...DOMAIN1_LABS,
@@ -124,6 +130,21 @@ export function checkLabsCatalog(
           path: `labs.${lab.id}.checks`,
           message: "CTF lab must define at least one functional check",
         });
+      }
+      for (const [field, text] of [
+        ["summary", lab.summary],
+        ["scenario", lab.scenario],
+      ] as const) {
+        for (const pattern of CTF_REDUNDANT_COPY_PATTERNS) {
+          const match = text.match(pattern);
+          if (match !== null) {
+            issues.push({
+              path: `labs.${lab.id}.${field}`,
+              message: `CTF lab ${field} repeats blind-mode boilerplate ("${match[0]}"); the CTF badge already conveys no hints or addressing table, so describe only the incident symptom and goal`,
+            });
+            break;
+          }
+        }
       }
     }
   }
