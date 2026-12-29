@@ -1,0 +1,989 @@
+{
+  "domains": [
+    {
+      "id": "1.0",
+      "name": "Network Fundamentals",
+      "weight": 20,
+      "order": 1,
+      "objectives": [
+        "Describe the role of network components in a network",
+        "Describe the characteristics of the OSI and TCP/IP layers",
+        "Compare and contrast IPv4 and IPv6 addressing and subnetting",
+        "Describe how a Layer 2 switch forwards frames using MAC addresses",
+        "Explain the difference between TCP and UDP"
+      ]
+    },
+    {
+      "id": "2.0",
+      "name": "Network Access",
+      "weight": 20,
+      "order": 2,
+      "objectives": [
+        "Describe VLANs and their role in segmenting a network",
+        "Configure and verify 802.1Q trunking between switches",
+        "Describe how STP prevents Layer 2 loops and elects a root bridge",
+        "Describe how EtherChannel bundles physical links into one logical link",
+        "Describe the components of a wireless LAN and the roles of WLC and AP"
+      ]
+    },
+    {
+      "id": "3.0",
+      "name": "IP Connectivity",
+      "weight": 25,
+      "order": 3,
+      "objectives": [
+        "Describe how a router builds and forwards packets using an IP routing table",
+        "Configure and verify static routes and a default route",
+        "Describe the OSPF neighbor adjacency and area concepts for a single area",
+        "Describe how OSPF cost is calculated from interface bandwidth",
+        "Compare router-on-a-stick with a Layer 3 switch for inter-VLAN routing"
+      ]
+    },
+    {
+      "id": "4.0",
+      "name": "IP Services",
+      "weight": 10,
+      "order": 4,
+      "objectives": [
+        "Describe how NAT translates addresses, including dynamic and overload",
+        "Describe the DORA sequence of DHCP",
+        "Describe how DNS resolves names to addresses",
+        "Describe the purpose of NTP, SNMP and syslog",
+        "Describe how QoS classifies and marks traffic for treatment"
+      ]
+    },
+    {
+      "id": "5.0",
+      "name": "Security Fundamentals",
+      "weight": 15,
+      "order": 5,
+      "objectives": [
+        "Describe how access control lists filter traffic by source or destination",
+        "Describe how port security limits which MAC addresses a port accepts",
+        "Describe how DHCP snooping and dynamic ARP inspection mitigate Layer 2 attacks",
+        "Describe the purpose and types of VPN",
+        "Describe the role of AAA in controlling access to network devices"
+      ]
+    },
+    {
+      "id": "6.0",
+      "name": "Automation and Programmability",
+      "weight": 10,
+      "order": 6,
+      "objectives": [
+        "Describe how traditional networks differ from software defined networks",
+        "Describe the function of a network controller and of Cisco DNA Center",
+        "Describe how a REST API represents a request and a response",
+        "Describe the structure and use of JSON data",
+        "Describe the roles of configuration management tools such as Ansible, Puppet and Chef"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "d1-osi-tcpip",
+      "domainId": "1.0",
+      "name": "OSI and TCP/IP Models",
+      "objectives": [
+        "Identify the layer of a protocol or device",
+        "Map OSI layers to TCP/IP layers"
+      ],
+      "note": "# Modelos OSI y TCP/IP\n\nEl examen usa los 7 capas OSI, pero el mundo real habla de 4 capas TCP/IP:\n\n| OSI | TCP/IP | Protocolos tipicos | Dispositivo |\n|---|---|---|---|\n| 7 Aplicacion | 4 Aplicacion | HTTP, HTTPS, DNS, DHCP, SSH | PC, servidor |\n| 6 Presentacion | 4 Aplicacion | TLS, JPEG, ASCII | PC, servidor |\n| 5 Sesion | 4 Aplicacion | RPC, NetBIOS | PC, servidor |\n| 4 Transporte | 3 Transporte | TCP, UDP | Host |\n| 3 Red | 2 Internet | IP, ICMP, OSPF, ARP | Router, L3 switch |\n| 2 Enlace de datos | 1 Acceso a red | Ethernet, 802.1Q, PPP | Switch |\n| 1 Fisica | 1 Acceso a red | Cobre, fibra, radio | Cable, antena |\n\n## Trampas de examen\n\n- **ARP trabaja entre capa 2 y capa 3, pero va encapsulado directo en Ethernet (EtherType 0x0806).** No viaja dentro de un paquete IPv4 y nunca cruza un router: resuelve la MAC de un vecino IPv4 en el mismo segmento local.\n- **ICMP no es transporte.** No es TCP ni UDP; va directo sobre IP.\n- **DHCP usa UDP 67 y 68.** DNS usa UDP 53. HTTP usa TCP 80. Memorizar los puertos\n  incorrectos es la causa mas comun de puntos perdidos en el dominio 4.\n- **El switch opera en capa 2, el router en capa 3.** Un switch de capa 3 existe, pero\n  la distincion por defecto es esa.\n\n## Truco de encapsulation\n\nCuando un paquete pasa por cada capa se le agrega una cabecera: PDU, SDU,_segmento_,\n_paquete_, _trama_. De abajo hacia arriba los nombres son: bits, trama, paquete,\nsegmento, datos.\n",
+      "generatorIds": [
+        "gen-osi-layer"
+      ]
+    },
+    {
+      "id": "d1-ipv4-addressing",
+      "domainId": "1.0",
+      "name": "IPv4 Addressing",
+      "objectives": [
+        "Convert between binary, decimal and hexadecimal",
+        "Identify the network and host portions of an address"
+      ],
+      "note": "# Direccionamiento IPv4\n\nUna direccion IPv4 son 32 bits, escrita en 4 octetos decimales separados por puntos.\nCada octeto va de 0 a 255 porque son 8 bits.\n\n## Binario, no decimal\n\nEl numero decimal que ves **no** es la posicion real del octeto. El bit de mayor peso\nes el de la izquierda:\n\n- 128 (2^7) es el bit mas alto de un octeto\n- 1 (2^0) es el bit mas bajo\n\nPor eso 192 no es \"ciento noventa y dos en binario\", es 11000000. Los bits que valen\n128, 64, 32, 16, 8, 4, 2, 1 se encienden por separado.\n\n## Mascara de subred\n\nLa mascara tambien son 32 bits. Los bits 1 son la parte red, los 0 la parte host.\nUna mascara valida es **siempre contigua**: una vez que aparece un 0, todos los\nsiguientes son 0. Si te aparece algo como 255.0.255.0, es invalido y el examen lo usa\ncomo distractor.\n\n| Mascara | Prefijo | Hosts utiles |\n|---|---|---|\n| 255.0.0.0 | /8 | 16777214 |\n| 255.255.0.0 | /16 | 65534 |\n| 255.255.255.0 | /24 | 254 |\n| 255.255.255.248 | /29 | 6 |\n| 255.255.255.252 | /30 | 2 |\n\n## Casos especiales\n\n- **/31** es RFC 3021: dos direcciones, sin red ni broadcast. Se usa en enlaces\n  punto a punto.\n- **/32** es una sola direccion: es como una ruta de host, no una subred.\n- **/0** es la ruta por defecto: 0.0.0.0/0.\n- La **direccion de red** y la de **broadcast** no se asignan a ningun host, por eso\n  un /24 tiene 254 hosts utiles y no 256.\n\n## Rangos que hay que reconocer de memoria\n\n| Rango | Nombre |\n|---|---|\n| 0.0.0.0/0 | cualquiera, incluye \"sin ruta\" |\n| 10.0.0.0/8 | privado clase A |\n| 127.0.0.0/8 | loopback |\n| 169.254.0.0/16 | link local, aparece cuando el DHCP falla |\n| 172.16.0.0/12 | privado clase B |\n| 192.168.0.0/16 | privado clase C |\n| 100.64.0.0/10 | carrier grade NAT |\n",
+      "generatorIds": [
+        "gen-private-range",
+        "gen-private-range-size",
+        "gen-binary-decimal"
+      ]
+    },
+    {
+      "id": "d1-tcp-udp",
+      "domainId": "1.0",
+      "name": "TCP and UDP",
+      "objectives": [
+        "Compare the reliability and overhead of TCP and UDP",
+        "Match common protocols to their transport protocol"
+      ],
+      "note": "# TCP vs UDP\n\n| | TCP | UDP |\n|---|---|---|\n| Conexion | handshake de 3 vias | sin handshake |\n| Fiabilidad | ACKs y retransmision | sin ACK, puede perderse |\n| Orden | garantizado | puede llegar desordenado |\n| Control de flujo | si, con ventana deslizante | no |\n| Velocidad | mas lento por el overhead | mas rapido |\n| Encabezado | 20 bytes minimo | 8 bytes |\n| Uso | web, email, archivos, SSH | streaming, DNS, DHCP, VoIP |\n\n## Handshake de 3 vias\n\n1. SYN: \"quiero conectarme\"\n2. SYN-ACK: \"aceptado, te confirmo\"\n3. ACK: \"confirmado\"\n\n## Cuando elegir UDP\n\nUDP gana cuando la latencia importa mas que la perdida de un paquete: voz, video\nen vivo, streaming. Perder un fotograma de video es mejor que esperar el retransmitido.\nDNS y DHCP usan UDP por eso, no por descuido.\n\n## Puertos que hay que saber\n\n| Protocolo | Puerto | Transporte |\n|---|---|---|\n| FTP control | 21 | TCP |\n| SSH | 22 | TCP |\n| Telnet | 23 | TCP |\n| SMTP | 25 | TCP |\n| DNS | 53 | UDP |\n| DHCP servidor | 67 | UDP |\n| DHCP cliente | 68 | UDP |\n| TFTP | 69 | UDP |\n| HTTP | 80 | TCP |\n| NTP | 123 | UDP |\n| SNMP | 161 | UDP |\n| HTTPS | 443 | TCP |\n| SMB | 445 | TCP |\n\n## 179 es BGP\n\nBGP usa TCP 179. No es opcional: BGP corre sobre TCP porque necesita fiabilidad para\nsus rutas. EIGRP usa 88 (protocolo IP) y OSPF usa 89 (IP protocol, no puerto).\n",
+      "generatorIds": [
+        "gen-protocol-port",
+        "gen-protocol-transport"
+      ]
+    },
+    {
+      "id": "d2-vlans",
+      "domainId": "2.0",
+      "name": "VLANs and Trunking",
+      "objectives": [
+        "Create VLANs and assign switchports",
+        "Configure 802.1Q trunking and native VLAN"
+      ],
+      "note": "# VLANs y trunking\n\nUna VLAN es un dominio de broadcast. Un switch crea una tabla MAC separada por VLAN,\nasi que un host en la VLAN 10 no puede resolver la MAC de uno en la VLAN 20 aunque\nesten en el mismo switch.\n\n## Por que segmentar\n\n- Seguridad: un broadcast storm no cruza VLANs\n- Rendimiento: menos trafico compartido en cada segmento\n- Organizacion: separar por departamento, por piso, por tipo de trafico\n\n## Acceso vs trunk\n\n- **Access port**: pertenece a **una** sola VLAN. Es lo que usa un PC.\n- **Trunk**: transporta **varias** VLANs. Es lo que hay entre switches, o entre switch\n  y router para router-on-a-stick.\n\n## 802.1Q\n\nEl tag 802.1Q son **4 bytes** agregados a la trama Ethernet:\n\n| Campo | Bits |\n|---|---|\n| TPID (0x8100) | 16 |\n| Priority ( PCP ) | 3 |\n| DEI | 1 |\n| VLAN ID ( VID ) | 12 |\n\nEl VID tiene 12 bits (0–4095): el 0 y el 4095 estan reservados, asi que las VLANs\nutilizables van de 1 a 4094.\n\n## Native VLAN\n\nLa VLAN nativa es la que viaja **sin tag** por el trunk. Por defecto es la VLAN 1.\nSi los dos extremos del trunk tienen native VLAN distintas, el trafico sin tag termina\nen la VLAN equivocada; **PVST+** detecta la inconsistencia (PVID inconsistent) y\nbloquea las VLANs afectadas hasta que ambos lados coincidan.\n\n## show commands\n\n- `show vlan brief` — lista VLANs y puertos asignados\n- `show interfaces trunk` — que VLANs pasan por el trunk\n- `show vlan id 20` — detalle de una VLAN\n",
+      "generatorIds": [
+        "gen-vlan-length"
+      ]
+    },
+    {
+      "id": "d2-stp",
+      "domainId": "2.0",
+      "name": "Spanning Tree Protocol",
+      "objectives": [
+        "Describe how STP prevents Layer 2 loops",
+        "Identify root bridge, port roles and blocked ports"
+      ],
+      "note": "# STP\n\n## El problema que resuelve\n\nUn switch reenvia tramas de broadcast o unknown unicast por todos los puertos excepto\nel de entrada (flooding). Si hay un camino redundante, la misma trama vuelve al switch\npor otro puerto y se multiplica sin fin: es un **broadcast storm**. STP evita estos\nbucles eligiendo un **root bridge** como referencia y bloqueando enlaces redundantes.\n\n## Como lo evita\n\nSTP bloquea puertos redundantes. Entre dos switches hay **exactamente un camino\nactivo**.\n\n## El algoritmo, resumido\n\n1. Todos los bridges manda BPDU con su **Bridge ID**: prioridad (base 32768, en\n   pasos de 4096) + MAC address.\n2. El de **menor Bridge ID** se convierte en **root bridge**.\n3. En cada switch no-root, el puerto que recibe el mejor BPDU es el **root port**.\n4. Cada segmento elige un puerto **designated** (el de menor Bridge ID en el\n   segmento).\n5. Los puertos que pierden los dos papeles van a **blocking** o **alternate**.\n\n## Los estados\n\nBlocking, Learning, Forwarding. Esos son los que importan. Cuando converge, queda en\n**forwarding** el camino principal y en **blocking** la redundancia.\n\nLos otros nombres son deSTP **extendido**: RSTP (802.1w) tiene discarding en vez de\nblocking, y estados intermedios de propuesta y acuerdo que hacen la convergencia en\nsegundos en vez de ~30-50.\n\n## Eleccion manual del root\n\nEl root por defecto es el switch con el menor MAC, que es arbitrario. En un entorno\nreal se elige a mano:\n\n```text\nspanning-tree mode rapid-pvst\nspanning-tree vlan 1 priority 24576\n```\n\n## BPDU Guard\n\nSe aplica en un **portfast** de borde. Si llega un BPDU, el puerto se bloquea. Es\ndefensa contra un switch no autorizado conectado a un puerto de usuario.\n",
+      "generatorIds": [
+        "gen-stp-cost"
+      ]
+    },
+    {
+      "id": "d2-etherchannel",
+      "domainId": "2.0",
+      "name": "EtherChannel and Layer 2 Switching",
+      "objectives": [
+        "Configure EtherChannel with LACP or PAgP",
+        "Describe how a switch learns MAC addresses and floods unknown unicast"
+      ],
+      "note": "# EtherChannel\n\n## Por que agrupar enlaces\n\nSi tenes 4 enlaces de 1 Gbps entre dos switches, STP bloquea 3 y te queda 1 Gbps.\nEtherChannel los agrupa en **un enlace logico de 4 Gbps**, y STP ve un solo puerto.\n\n## Los dos protocolos de negociacion\n\n| | PAgP | LACP |\n|---|---|---|\n| Protocolo | Cisco | IEEE 802.3ad |\n| Identificador | SNAP PID 0x0104 (`01:00:0C:CC:CC:CC`) | EtherType 0x8809 (`01:80:C2:00:00:02`) |\n| Puertos por grupo | hasta 8 activos | hasta 16 (max 8 activos + 8 standby) |\n| Canonico | `channel-group 1 mode desirable` | `channel-group 1 mode active` |\n\nModo **on** no negocia nada: funciona pero es peligroso, porque si el otro lado no lo\ntiene se produce un loop de capa 2.\n\n## Reparto de carga\n\nEtherChannel balancea **por flujo**, no paquete a paquete, usando un hash XOR sobre los\ncampos elegidos con `port-channel load-balance <metodo>` (en muchos Catalyst clasicos el\ndefault es `src-mac`, y en otras plataformas `src-dst-ip` o `src-dst-mac`):\n\n- `src-mac` / `dst-mac` / `src-dst-mac` (Capa 2)\n- `src-ip` / `dst-ip` / `src-dst-ip` (Capa 3)\n- Con puertos de Capa 4 (`src-dst-port`, segun plataforma)\n\nEl hash toma bits de esos campos y aplica XOR para indexar un bucket del Port-channel.\nSi el metodo configurado es `src-mac` y todo el trafico sale de un unico router o\nservidor, todas las tramas caen en el mismo enlace fisico; conviene elegir un metodo acorde\nal patron de trafico (como `src-dst-ip`).\n\n## Como aprende un switch\n\n1. Recibe una trama en un puerto\n2. Lee la MAC origen\n3. Busca en la tabla MAC\n4. Si no esta, **flood**a todos los puertos del mismo VLAN menos el de entrada\n5. Si esta, unicast solo a ese puerto\n6. Las tramas de broadcast, multicast y el unknown unicast siempre se floodan\n7. Las entradas expiran por aging (default 300 s)\n",
+      "generatorIds": [
+        "gen-etherchannel-protocol",
+        "gen-etherchannel-hash",
+        "gen-switch-mac-learning"
+      ]
+    },
+    {
+      "id": "d3-static-routing",
+      "domainId": "3.0",
+      "name": "Static Routing",
+      "objectives": [
+        "Configure and verify static routes and default routes",
+        "Describe longest prefix match in the routing table"
+      ],
+      "note": "# Ruteo estatico\n\n## La tabla de ruteo\n\nEl router decide con **longest prefix match**: gana la ruta con el prefijo mas largo\nque coincida. Un /32 siempre gana sobre un /24, sin importar el orden en la tabla.\n\nPara la misma longitud de prefijo se desempata por **distancia administrativa**:\n\n| Distancia | Origen |\n|---|---|\n| 0 | connected |\n| 1 | static |\n| 5 | EIGRP summary |\n| 20 | eBGP |\n| 90 | EIGRP interno |\n| 110 | OSPF |\n| 115 | IS-IS |\n| 120 | RIP |\n| 170 | EIGRP externo |\n| 200 | iBGP |\n| 255 | no confiable, no se instala |\n\nOjo: la distancia administrativa compara rutas de **distinto protocolo**, no dos\nrutas del mismo protocolo. Dos rutas estaticas con distinta distancia administrativa\nsi se pueden comparar, porque el valor es parte de la ruta.\n\n## Comandos\n\n```text\nip route 192.168.20.0 255.255.255.0 10.0.0.2\nip route 0.0.0.0 0.0.0.0 203.0.113.1\n```\n\nLa forma de **next hop a mano** y la **interfaz de salida** no son equivalentes en\nEthernet. Si configuras solo la **interfaz de salida** en un enlace multiacceso\n(Ethernet), el router trata la red destino como directamente conectada y envia un ARP\npor **cada IP destino** (dependiendo de que el vecino tenga **Proxy ARP** habilitado).\nCon una IP de **next hop**, el router solo resuelve por ARP la MAC de ese siguiente\nsalto, una sola vez.\n\n## Verificar\n\n- `show ip route` — tabla completa\n- `show ip route static` — solo estaticas\n- `show ip route 192.168.20.5` — que ruta se usaria para ese destino\n- `show ip arp` — tabla ARP\n\n## Sumarizacion\n\nUna sola ruta que cubre varias redes adyacentes. 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24\ny 10.1.3.0/24 se resumen en 10.1.0.0/22. Sirve para reducir la tabla y es tema de\nexamen.\n",
+      "generatorIds": [
+        "gen-subnet-network",
+        "gen-subnet-broadcast",
+        "gen-subnet-host-count",
+        "gen-subnet-mask-from-prefix",
+        "gen-subnet-wildcard",
+        "gen-subnet-flsm",
+        "gen-routing-summarize",
+        "gen-routing-lp-match"
+      ]
+    },
+    {
+      "id": "d3-ospf",
+      "domainId": "3.0",
+      "name": "OSPF",
+      "objectives": [
+        "Describe the OSPF neighbor states in a single area",
+        "Calculate OSPF cost and describe router ID election"
+      ],
+      "note": "# OSPF\n\nEs un protocolo de **estado de enlace** (link state) dentro de la misma area. Todos\nlos routers de un area tienen la misma LSDB, y con SPF construyen la misma tabla.\nSe destaca en un area: si tenes que calcular SPF tenesArea 0 backbone.\n\n## La maquina de estados\n\n| Estado | Significado |\n|---|---|\n| Down | no recibe hello |\n| Init | recibe un hello, pero no se ha anunciado |\n| 2-Way | ambos se ven, el vecino esta en la lista de vecinos del hello |\n| ExStart | negotiating master/slave |\n| Exchange | exchanging database descriptions |\n| Loading | requesting and receiving LSAs |\n| Full | LSDB sincronizada |\n\n**Full** es el unico estado estable entre dos routers. En una red broadcast con tres\no mas routers, todos los enlaces punto a punto llegan a Full pero los de la LAN no:\nsolo el DR y el BDR llegan a Full con los demas, para evitar el truhan de LSA.\n\n## Router ID\n\nSe elige asi, en orden:\n\n1. Router ID manual (lo mejor, para tener control)\n2. IP de la loopback mas alta\n3. IP de la interfaz fisica mas alta\n\nEs un numero de 32 bits, escrito como direccion IPv4. Los IDs tienen que ser unicos\nen el area.\n\n## Costo\n\n```text\ncosto = referencia / ancho de banda en Mbps\n```\n\nCon la referencia default de 100 Mbps (el costo OSPF es siempre entero con **minimo 1**):\n\n| Enlace | Costo |\n|---|---|\n| 10 Mbps | 10 |\n| 100 Mbps FastEthernet | 1 |\n| 1 Gbps GigabitEthernet | 1 |\n| 10 Gbps | 1 |\n\nComo cualquier resultado menor a 1 se redondea a **1**, por defecto OSPF no distingue\nentre FastEthernet, Gigabit y 10 Gbps: por eso en redes modernas se sube\n`auto-cost reference-bandwidth`.\n\n## DR y BDR\n\nEn una red broadcast, se elige un **Designated Router** y un **Backup Designated\nRouter** para evitar que todos se conviertan en vecinos full entre si. El criterio es:\n\n1. La interfaz con mayor **prioridad OSPF** (default 1; prioridad 0 no participa)\n2. En caso de empate, el de mayor **router ID** gana\n\nPor eso con prioridades por defecto, el DR es el router con router ID mas alto, el BDR\nel segundo mas alto, y los DROTHER quedan en 2-Way entre si.\n",
+      "generatorIds": [
+        "gen-ospf-cost"
+      ]
+    },
+    {
+      "id": "d4-nat",
+      "domainId": "4.0",
+      "name": "NAT",
+      "objectives": [
+        "Distinguish static, dynamic and overload NAT",
+        "Read a NAT translation table"
+      ],
+      "note": "# NAT\n\nNAT traduce direcciones. Es la razon por la que un router de casa puede dar 192.168.0.x\na la LAN y aun asi \"salir\" a internet, que no tiene idea de que existe 192.168.0.0.\n\n## Los tres modos\n\n| Modo | Traduccion | Cantidad de publicas | Uso |\n|---|---|---|---|\n| Static | una privada fija a una publica fija | 1 por host | servidores publicados |\n| Dynamic | un pool, asignado segun disponibilidad | pool |ISP chico |\n| Overload (PAT) | many-to-one (o many-to-few con pool overload), multiplexando por puerto | 1 (o un pool chico) para todos | el caso tipico de casa |\n\n**Overload** es el que todos llaman \"PAT\" y es el que hace posible que 300 dispositivos\nsalgan con una sola IP publica: cada conexion saliente usa un **puerto de origen\ndistinto** como identificador.\n\n## Traduccion real de un ejemplo\n\nHost 192.168.1.10:50000 hacia 8.8.8.8:80, traducido a la publica 203.0.113.5:50001:\n\n```text\ninside  192.168.1.10:50000  ->  outside  203.0.113.5:50001   8.8.8.8:80\n```\n\nEl router intenta conservar el puerto origen si esta libre y, si otro host de la LAN\nya lo usa, asigna otro puerto efimero disponible (`>= 1024`, por ejemplo `50001`) para\ndistinguir ambos flujos al volver el trafico.\n\n## inside vs outside\n\n- **inside**: la interfaz que mira hacia la LAN, red privada\n- **outside**: la que mira hacia internet\n\nDefinir mal cual es cual es la causa mas comun de NAT que \"no funciona\": las ACLs de\nla configuracion se evaluan en la direccion de salida de la interfaz.\n\n## Verificar\n\n`show ip nat translations` muestra la tabla viva. Si no hay entradas, el problema\nesta antes: ACL, ruta de regreso, o la interfaz no es la correcta.\n",
+      "generatorIds": [
+        "gen-nat-pat"
+      ]
+    },
+    {
+      "id": "d4-dhcp-dns",
+      "domainId": "4.0",
+      "name": "DHCP, DNS, NTP and SNMP",
+      "objectives": [
+        "Describe the DORA sequence of DHCP",
+        "Describe how DNS, NTP and SNMP work"
+      ],
+      "note": "# DHCP, DNS, NTP y SNMP\n\n## DORA\n\nEl DHCP reparte IPs en 4 mensajes, y el acronimo es el orden exacto:\n\n1. **Discover** — el cliente grita en broadcast: hay algun servidor?\n2. **Offer** — el servidor ofrece una direccion\n3. **Request** — el cliente pide formalmente esa direccion\n4. **Ack** — el servidor la confirma\n\nEl Discover y el Request inicial tras el Offer van en broadcast a **255.255.255.255**\n(UDP 68 como origen y 67 como destino) para avisar a todos los servidores cual oferta se\nacepto. En cambio, al renovar la concesion en T1 (50% del lease), el cliente envia el\nRequest por **unicast** directo al servidor, sin Discover ni Offer previos.\n\nSi no hay respuesta, el cliente se autoasigna una direccion **169.254.x.x**, que es\nlink local. Es la senal clasica de que el DHCP fallo. El paso siguiente seria\n`ipconfig /release` y `/renew`.\n\n## DHCP relay\n\nEl DHCP usa broadcast, y los routers no reenvianan broadcast. Un servidor en otra\nsubred no va a escuchar. Por eso se configura un **ip helper-address** en la interfaz\ndel router que da al segmento, y el router reenvía el Discover como unicast.\n\n## DNS\n\nPuerto 53, UDP (y TCP para respuestas grandes o transferencias de zona). Resuelve\nnombre a direccion. En Cisco IOS, la tabla local de hosts resueltos se limpia con\n`clear host *`. El TTL es el tiempo que el registro se considera valido en cache, y de\nahi sale \"TTL bajo = cambia mucho\".\n\n## NTP\n\nPuerto 123, UDP. Sincroniza el reloj. El **stratum** es la distancia a la fuente: un\nservidor stratum 0 es un reloj atomico o GPS, y un stratum 1 se sincroniza contra un\n0. Un cliente en stratum 16 no puede sincronizarse. Si un router no muestra fecha\ncorrecta en los logs, casi siempre es NTP.\n\n## SNMP\n\nPuerto 161 para polling, 162 para traps. **SNMPv3** es el que hay que elegir: usa\nautenticacion y cifrado. SNMPv1 y v2c manda la community string en texto plano, que\nes solo \"seguridad de adorno\".\n",
+      "generatorIds": [
+        "gen-dhcp-dora"
+      ]
+    },
+    {
+      "id": "d5-acls",
+      "domainId": "5.0",
+      "name": "Access Control Lists",
+      "objectives": [
+        "Distinguish standard and extended ACLs",
+        "Read ACL evaluation order and wildcards"
+      ],
+      "note": "# ACLs\n\n## Estandar vs extendida\n\n| | Estandar | Extendida |\n|---|---|---|\n| Filtra por | IP origen | origen, destino, puerto, protocolo |\n| Prefijo del comando | access-list | access-list / ip access-list |\n| Velocidad | mas rapida | mas lenta |\n| Sintaxis | `access-list 10 permit 10.0.0.0 0.255.255.255` | `permit tcp 10.0.0.0 0.255.255.255 any eq 80` |\n\n## Wildcard mask, no subnet mask\n\nEsta es la trampa mas importante del tema. En una subnet mask, un **1 es red** y un\n**0 es host**. En un wildcard, un **0 es lo que tiene que coincidir** y un **1 es\n\"me da igual\"**.\n\n| Tipo | 255.255.255.0 | Wildcard equivalente |\n|---|---|---|\n| /24 completo | 255.255.255.0 | 0.0.0.255 |\n| un solo host | 255.255.255.255 | 0.0.0.0 |\n\nO sea: para un host unico el wildcard es **0.0.0.0**, y para una red /24 es\n**0.0.0.255**. Esta confusion cuesta puntos.\n\n## Orden de evaluacion\n\nSe evalua **de arriba hacia abajo**, y **gana la primera coincidencia**. Al final hay\nun deny implicito.\n\nPor eso el orden importa: si pones un `permit ip any any` al principio, las lineas de\ndetras nunca se evaluan.\n\n## Wildcard no tiene que ser contiguo\n\n`0.0.0.5` matchea las direcciones que difieren en bits cuya mascara vale 5 = 101.\nNo es un prefijo: matchea 1, 4, 5, 0... Es lo que se llama \"noncontiguous wildcard\nmask\" y Cisco lo acepta a proposito.\n\n## Donde aplicarla\n\n- `ip access-group <id> {in | out}` en una interfaz, filtra trafico **entrante o saliente**\n- `access-class` en una linea VTY, filtra quien se conecta\n- Un ACL sin ningun `permit` **niega todo** en esa interfaz\n\n## Comandos de verificacion\n\n- `show access-lists` — el ACL y los contadores de match\n- `show ip interface` — que ACL esta aplicado en cada interfaz\n\nUn contador de match en 0 sobre una regla deny significa que el paquete no llego a\nesa linea, no que la regla este bien.\n",
+      "generatorIds": [
+        "gen-acl-evaluation",
+        "gen-port-security",
+        "gen-vlan-hopping"
+      ]
+    },
+    {
+      "id": "d6-sdn-automation",
+      "domainId": "6.0",
+      "name": "SDN and Automation",
+      "objectives": [
+        "Compare traditional and software defined networking",
+        "Describe REST APIs, JSON and configuration management tools"
+      ],
+      "note": "# SDN y automatizacion\n\n## Tradicional vs SDN\n\n| | Tradicional | SDN |\n|---|---|---|\n| Donde corre la logica | cada equipo | plano de control centralizado |\n| Configuracion | por equipo | desde el controller |\n| Cambio de politica | tocar N equipos | tocar 1 controller |\n| Consistencia | manual | garantizada por el controller |\n\nLa idea de SDN no es \"usar un BOX nuevo\" sino **separar el plano de control del plano\nde datos**. El controller calcula la tabla y la empuja a los equipos.\n\n## Cisco DNA Center\n\nEs un **controller** de red. Son las piezas del dominio 6:\n\n- **Controller**: calcula y decide\n- **DNA Center**: el controller de Cisco, con Assurance, Inventory y Automation\n- **WLC**: el controller de la LAN inalambrica\n- **WAE/WAN**: el de la WAN\n- **AP**: solo ejecutan, no deciden\n\n## REST API\n\nUna API es una interfaz programable. En REST:\n\n- El **recurso** es la URL: `/api/v1/network-device`\n- El **metodo** es la intencion: GET leer, POST crear, PUT/PATCH actualizar, DELETE borrar\n- El cuerpo suele ser JSON\n- Las respuestas usan **codigos HTTP**: 200 ok, 201 creado, 400 peticion invalida,\n  401 no autenticado, 403 sin permiso, 404 no encontrado, 500 error del servidor\n\nUn PUT **reemplaza** el recurso entero; un PATCH lo modifica parcialmente. Esa\ndiferencia es pregunta de examen.\n\n## JSON\n\nClaves con comillas dobles, sin comentarios, sin coma al final. Un objeto empieza con\n`{` y termina con `}`. Es case sensitive: `DeviceId` y `deviceid` son cosas\ndistintas.\n\n## Herramientas de gestion de configuracion\n\nTodas siguen **configuracion como codigo**: el estado deseado esta escrito en un\narchivo, y la herramienta lo aplica.\n\n| | Ansible | Puppet | Chef |\n|---|---|---|---|\n| Lenguaje | YAML, Python | su propio DSL | Ruby |\n| Modelo | agentless (SSH) | agente instalado | agente instalado |\n| Modelo mental | playbooks y tasks | manifests y classes | recipes y cookbooks |\n| Nodo gestionado | se ejecuta en el nodo | el agente corre en el nodo | el agente corre en el nodo |\n\nAnsible es agentless: no instala nada en el equipo destino, usa SSH. Puppet y Chef\ninstalan agente.\n",
+      "generatorIds": [
+        "gen-json-parse",
+        "gen-rest-method",
+        "gen-automation-roles"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-arp-layer",
+      "topicId": "d1-osi-tcpip",
+      "type": "single",
+      "stem": "Which protocol resolves a local IPv4 address to its MAC address, and how is it encapsulated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ARP, directly inside an Ethernet (Layer 2) frame"
+        },
+        {
+          "id": "b",
+          "text": "ARP, inside an IPv4 packet (Layer 3)"
+        },
+        {
+          "id": "c",
+          "text": "ICMP, inside a UDP datagram (Layer 4)"
+        },
+        {
+          "id": "d",
+          "text": "DNS, inside a TCP segment (Layer 4)"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "ARP maps a local IPv4 address to a MAC address and is encapsulated directly inside a Layer 2 Ethernet frame (EtherType 0x0806), not inside an IPv4 packet. Because it relies on Layer 2 broadcast, it never crosses a router; remote destinations use the MAC of the default gateway instead.",
+      "difficulty": 2,
+      "tags": [
+        "osi",
+        "arp"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-tcp-handshake",
+      "topicId": "d1-tcp-udp",
+      "type": "ordered",
+      "stem": "Put the TCP three way handshake messages in the correct order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "SYN"
+        },
+        {
+          "id": "b",
+          "text": "SYN-ACK"
+        },
+        {
+          "id": "c",
+          "text": "ACK"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Only then is the connection established and data can flow. UDP performs no handshake at all.",
+      "difficulty": 2,
+      "tags": [
+        "tcp",
+        "handshake"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-udp-protocols",
+      "topicId": "d1-tcp-udp",
+      "type": "multi",
+      "stem": "Which of the following protocols use UDP by default? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS"
+        },
+        {
+          "id": "b",
+          "text": "SSH"
+        },
+        {
+          "id": "c",
+          "text": "TFTP"
+        },
+        {
+          "id": "d",
+          "text": "HTTPS"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "DNS uses UDP port 53 and TFTP uses UDP port 69. SSH and HTTPS are TCP based, port 22 and 443 respectively, because both need reliable ordered delivery.",
+      "difficulty": 2,
+      "tags": [
+        "udp",
+        "tcp",
+        "protocols"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-subnet-mask-invalid",
+      "topicId": "d1-ipv4-addressing",
+      "type": "single",
+      "stem": "Which of the following is a valid IPv4 subnet mask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "255.0.255.0"
+        },
+        {
+          "id": "b",
+          "text": "255.255.255.254"
+        },
+        {
+          "id": "c",
+          "text": "255.255.0.255"
+        },
+        {
+          "id": "d",
+          "text": "0.255.255.255"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "A valid mask is always contiguous: once a 0 bit appears, every following bit is also 0. 255.255.255.254 is 11111111.11111111.11111111.11111110, so it is valid. The other three all have a 1 bit after a 0 bit.",
+      "difficulty": 3,
+      "tags": [
+        "subnetting",
+        "mask"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-apipa-failure",
+      "topicId": "d4-dhcp-dns",
+      "type": "single",
+      "stem": "A client PC is configured to obtain its address automatically and it ends up with 169.254.10.20. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The DHCP server is unreachable, so the client self assigned a link local address"
+        },
+        {
+          "id": "b",
+          "text": "The client is using the wrong default gateway"
+        },
+        {
+          "id": "c",
+          "text": "The subnet mask on the client is wrong"
+        },
+        {
+          "id": "d",
+          "text": "The DNS server is down"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "169.254.0.0/16 is the IPv4 link local range, and a host falls back to it when the DHCP DORA exchange fails. The fix is to check reachability to the DHCP server, including the ip helper-address on the router, and then release and renew the lease.",
+      "difficulty": 2,
+      "tags": [
+        "dhcp",
+        "troubleshooting"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-dora-order",
+      "topicId": "d4-dhcp-dns",
+      "type": "ordered",
+      "stem": "Order the DHCP message exchange.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Discover"
+        },
+        {
+          "id": "b",
+          "text": "Offer"
+        },
+        {
+          "id": "c",
+          "text": "Request"
+        },
+        {
+          "id": "d",
+          "text": "Ack"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "DORA: the client broadcasts Discover, the server Offers an address, the client formally Requests it, and the server Acks. A broadcast is needed because the client does not yet know where the server is.",
+      "difficulty": 1,
+      "tags": [
+        "dhcp",
+        "dora"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-native-vlan",
+      "topicId": "d2-vlans",
+      "type": "single",
+      "stem": "Two switches are connected by a trunk. The native VLAN is 10 on one side and 20 on the other. What happens to untagged traffic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On plain 802.1Q it leaks from VLAN 10 into VLAN 20 on the receiving switch; PVST+ blocks the mismatched VLANs and CDP logs a warning"
+        },
+        {
+          "id": "b",
+          "text": "It is tagged as VLAN 1 by both switches"
+        },
+        {
+          "id": "c",
+          "text": "It is flooded into every VLAN on both switches"
+        },
+        {
+          "id": "d",
+          "text": "Both switches automatically renegotiate the native VLAN over CDP so they match"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Because native VLAN frames cross an 802.1Q trunk untagged, plain 802.1Q places frames sent from VLAN 10 into the receiving switch’s native VLAN 20 (a cross-VLAN leak). On Cisco switches, CDP logs native VLAN mismatch warnings and PVST+ detects a PVID inconsistency, blocking the affected VLANs on the trunk.",
+      "difficulty": 3,
+      "tags": [
+        "vlan",
+        "trunk",
+        "native"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-stp-root-choice",
+      "topicId": "d2-stp",
+      "type": "single",
+      "stem": "On a switched network with no manual configuration, which switch becomes the STP root bridge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The switch with the lowest MAC address"
+        },
+        {
+          "id": "b",
+          "text": "The switch with the highest MAC address"
+        },
+        {
+          "id": "c",
+          "text": "The switch with the most configured VLANs"
+        },
+        {
+          "id": "d",
+          "text": "The switch with the lowest IP address"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Each bridge advertises a Bridge ID made of a priority value and a MAC address. The lowest Bridge ID wins, and with all priorities at the default 32768 the tie is broken by the lowest MAC address. That is arbitrary, which is why production networks set the priority by hand.",
+      "difficulty": 2,
+      "tags": [
+        "stp",
+        "root"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-ospf-cost",
+      "topicId": "d3-ospf",
+      "type": "single",
+      "stem": "With the default reference bandwidth of 100 Mbps, what is the OSPF cost of a 1 Gbps interface?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.1"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "OSPF cost is floor(reference bandwidth / interface bandwidth) with a minimum integer value of 1. With the default 100 Mbps reference, 100 / 1000 is clamped to 1, giving FastEthernet (100 Mbps), GigabitEthernet (1 Gbps) and 10 Gbps the same cost unless you raise auto-cost reference-bandwidth.",
+      "difficulty": 3,
+      "tags": [
+        "ospf",
+        "cost"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-ospf-dr-bdr",
+      "topicId": "d3-ospf",
+      "type": "single",
+      "stem": "Four routers share one broadcast segment in an OSPF area. How does router selection determine the DR and BDR?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Highest router ID becomes DR, next highest becomes BDR"
+        },
+        {
+          "id": "b",
+          "text": "Lowest router ID becomes DR, next lowest becomes BDR"
+        },
+        {
+          "id": "c",
+          "text": "Lowest interface IP becomes DR, next lowest becomes BDR"
+        },
+        {
+          "id": "d",
+          "text": "Highest priority becomes DR, and if all are equal the lowest router ID becomes BDR"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "With all interfaces at the default priority of 1, election is by highest router ID, and the next highest becomes BDR. The rest settle at 2-Way with the DR rather than reaching Full, which is what keeps the number of adjacencies low on a multi access network.",
+      "difficulty": 3,
+      "tags": [
+        "ospf",
+        "dr",
+        "bdr"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-longest-prefix",
+      "topicId": "d3-static-routing",
+      "type": "single",
+      "stem": "A routing table contains 10.0.0.0/8 via 192.168.1.1, 10.1.0.0/16 via 192.168.2.1, and 10.1.2.0/24 via 192.168.3.1. Which next hop is used for traffic to 10.1.2.50?",
+      "options": [
+        {
+          "id": "a",
+          "text": "192.168.1.1"
+        },
+        {
+          "id": "b",
+          "text": "192.168.2.1"
+        },
+        {
+          "id": "c",
+          "text": "192.168.3.1"
+        },
+        {
+          "id": "d",
+          "text": "The packet is dropped because three routes match"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "The router uses longest prefix match, and 10.1.2.0/24 is the most specific match, so 192.168.3.1 wins regardless of the order the routes appear in the table.",
+      "difficulty": 3,
+      "tags": [
+        "routing",
+        "lpm"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-ad-values",
+      "topicId": "d3-static-routing",
+      "type": "multi",
+      "stem": "Which administrative distance values are correct? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "170, which is external EIGRP"
+        },
+        {
+          "id": "b",
+          "text": "90, which is internal EIGRP"
+        },
+        {
+          "id": "c",
+          "text": "200, which is RIP"
+        },
+        {
+          "id": "d",
+          "text": "110, which is OSPF"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Internal EIGRP is 90, external EIGRP is 170 (5 is an EIGRP summary route), and OSPF is 110. RIP is 120, not 200; 200 is internal BGP (iBGP), while external BGP (eBGP) is 20.",
+      "difficulty": 4,
+      "tags": [
+        "routing",
+        "eigrp",
+        "ad"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-wildcard-host",
+      "topicId": "d5-acls",
+      "type": "single",
+      "stem": "Which wildcard mask matches exactly one host, 192.168.10.5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.0.0.0"
+        },
+        {
+          "id": "b",
+          "text": "0.0.0.255"
+        },
+        {
+          "id": "c",
+          "text": "255.255.255.255"
+        },
+        {
+          "id": "d",
+          "text": "0.0.0.5"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "In a wildcard mask a 0 bit means the corresponding bit must match and a 1 means it is ignored. To match a single host, every bit must match, so the wildcard is 0.0.0.0. This is the opposite convention from a subnet mask and it is the most tested trap in the ACL topic.",
+      "difficulty": 3,
+      "tags": [
+        "acl",
+        "wildcard"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-acl-order",
+      "topicId": "d5-acls",
+      "type": "single",
+      "stem": "What happens when a packet matches no entry in an applied ACL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is dropped, because there is an implicit deny at the end"
+        },
+        {
+          "id": "b",
+          "text": "It is permitted, because the ACL has no explicit deny"
+        },
+        {
+          "id": "c",
+          "text": "It is routed normally"
+        },
+        {
+          "id": "d",
+          "text": "It is flooded out every port in the VLAN"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "ACLs are evaluated top to bottom and the first match wins, with an implicit deny at the end. So an ACL that contains only permit statements still drops anything that does not match them.",
+      "difficulty": 2,
+      "tags": [
+        "acl",
+        "implicit-deny"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-put-vs-patch",
+      "topicId": "d6-sdn-automation",
+      "type": "multi",
+      "stem": "Which HTTP methods can be used to modify an existing resource through a REST API? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "PUT"
+        },
+        {
+          "id": "b",
+          "text": "PATCH"
+        },
+        {
+          "id": "c",
+          "text": "POST"
+        },
+        {
+          "id": "d",
+          "text": "TRACE"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "PUT replaces the resource entirely and PATCH modifies part of it. POST creates a new resource or triggers an action, and TRACE echoes the request back for diagnostics, so neither is the right verb for updating an existing resource.",
+      "difficulty": 3,
+      "tags": [
+        "rest",
+        "api",
+        "http"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-ansible-model",
+      "topicId": "d6-sdn-automation",
+      "type": "multi",
+      "stem": "Which statements about configuration management tools are true? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ansible is agentless and connects to devices over SSH"
+        },
+        {
+          "id": "b",
+          "text": "Puppet requires an agent installed on the managed node"
+        },
+        {
+          "id": "c",
+          "text": "Chef is written in Ruby"
+        },
+        {
+          "id": "d",
+          "text": "All three tools require an agent installed on the managed node"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Ansible is agentless, while Puppet and Chef both install an agent on the node they manage. That makes the fourth statement false, and it is the classic distractor in this topic.",
+      "difficulty": 3,
+      "tags": [
+        "automation",
+        "ansible",
+        "puppet",
+        "chef"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q-pat-practical",
+      "topicId": "d4-nat",
+      "type": "single",
+      "stem": "How does NAT overload let many internal hosts share a single public IP address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It assigns a different public address to each internal host from a pool"
+        },
+        {
+          "id": "b",
+          "text": "It multiplexes sessions by using a different source port per connection"
+        },
+        {
+          "id": "c",
+          "text": "It translates every host to the same address and relies on MAC addresses"
+        },
+        {
+          "id": "d",
+          "text": "It assigns a distinct public address to each host as the sessions are created"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Overload NAT is also called PAT. Each outbound session is distinguished by the combination of protocol, public address and translated source port, so a single public address can serve many simultaneous sessions. Option A describes dynamic NAT, and option D describes 1 to 1 NAT.",
+      "difficulty": 3,
+      "tags": [
+        "nat",
+        "pat",
+        "overload"
+      ],
+      "source": "original"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-osi-functional-layers",
+      "topicId": "d1-osi-tcpip",
+      "front": "¿Cuál es la principal diferencia entre el modelo OSI y el modelo TCP/IP?",
+      "back": "OSI es un modelo de referencia de 7 capas (no implementado), mientras que TCP/IP es el modelo *implementado* en internet, que integra varias capas OSI en 4 capas concretas.",
+      "hint": "Piensa en cuántas capas tiene cada uno y cuál se usa realmente en la práctica.",
+      "source": "original"
+    },
+    {
+      "id": "card-pdu-name-by-layer",
+      "topicId": "d1-osi-tcpip",
+      "front": "¿Cómo se llama la Unidad de Datos de Protocolo (PDU) en cada capa?",
+      "back": "Capa de aplicación: datos; transporte: segmento (TCP) o datagrama (UDP); red: paquete; enlace: trama; física: bits.",
+      "hint": "El nombre cambia según la capa: D-S-P-T-B (de arriba hacia abajo).",
+      "source": "original"
+    },
+    {
+      "id": "card-private-ipv4-ranges",
+      "topicId": "d1-ipv4-addressing",
+      "front": "Nombra los tres rangos de direcciones IPv4 privadas. ¿Por qué no pueden enrutarse en internet?",
+      "back": "10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. No se enrutan en internet porque no son globalmente únicas: solo son válidas dentro de una red privada, y la salida se traduce mediante NAT.",
+      "hint": "RFC 1918 define tres bloques: uno clase A, uno clase B y uno clase C.",
+      "source": "original"
+    },
+    {
+      "id": "card-subnet-host-count",
+      "topicId": "d1-ipv4-addressing",
+      "front": "¿Cuántos hosts utilizables hay en una subred /26?",
+      "back": "32 - 26 = 6 bits de host → 2^6 = 64 direcciones totales, menos 2 (red y broadcast) = 62 hosts utilizables.",
+      "hint": "Fórmula: 2^(32-prefijo) - 2.",
+      "source": "original"
+    },
+    {
+      "id": "card-tcp-three-way-handshake",
+      "topicId": "d1-tcp-udp",
+      "front": "¿Cuáles son los tres pasos del handshake TCP?",
+      "back": "1) SYN, 2) SYN-ACK, 3) ACK. Así se sincronizan los números de secuencia y se establece la conexión de forma confiable.",
+      "hint": "Cada uno de los tres mensajes: SYN, luego SYN+ACK, luego ACK.",
+      "source": "original"
+    },
+    {
+      "id": "card-udp-vs-tcp-features",
+      "topicId": "d1-tcp-udp",
+      "front": "¿Qué funcionalidades tiene TCP de las que UDP carece?",
+      "back": "TCP ofrece conexión orientada, reordenación de segmentos, entrega confirmada (ACK), control de flujo y control de congestión; UDP es no orientado a conexión y entrega sin garantías, con menor overhead y latencia.",
+      "hint": "Piensa en \"confiable, ordenado, pesado\" frente a \"rápido, ligero, sin garantías\".",
+      "source": "original"
+    },
+    {
+      "id": "card-etherchannel-purpose",
+      "topicId": "d2-etherchannel",
+      "front": "¿Qué es EtherChannel y cómo agrega ancho de banda entre switches?",
+      "back": "EtherChannel agrupa varios enlaces físicos en un solo enlace lógico, sumando su ancho de banda, aportando redundancia y usando el algoritmo de balanceo de carga (hash) para distribuir tráfico entre los miembros.",
+      "hint": "Los miembros deben compartir mismas velocidades, VLANs y modo de troncal.",
+      "source": "original"
+    },
+    {
+      "id": "card-stp-bpdu-purpose",
+      "topicId": "d2-stp",
+      "front": "¿Para qué sirven los BPDU en STP y quién los envía?",
+      "back": "Los BPDUs (Bridge Protocol Data Units) transportan la información de prioridad y costos entre switches, elegir el puente raíz y los puertos designados/raíz, y detectar bucles de capa 2. Solo el puente raíz los origina por defecto.",
+      "hint": "Root bridge ⇒ origina BPDUs; los demás los reenvían con su costo acumulado.",
+      "source": "original"
+    },
+    {
+      "id": "card-vlan-trunk-tag",
+      "topicId": "d2-vlans",
+      "front": "¿Qué es un puerto troncal y cómo identifica a cada VLAN?",
+      "back": "Un troncal transporta tráfico de múltiples VLANs entre switches. En 802.1Q añade una etiqueta de 4 bytes con el VLAN ID a cada trama; la VLAN nativa (por defecto VLAN 1) viaja sin etiqueta.",
+      "hint": "Etiqueta 802.1Q = VLAN ID; la nativa no se etiqueta.",
+      "source": "original"
+    },
+    {
+      "id": "card-static-route-next-hop",
+      "topicId": "d3-static-routing",
+      "front": "¿Qué indican el \"destination network\" y el \"next hop\" en una ruta estática?",
+      "back": "La red de destino es el prefijo que se quiere alcanzar; el next hop es la dirección del siguiente router (o interfaz de salida) hacia donde se envía el paquete. En rutas estáticas ambos se configuran manualmente.",
+      "hint": "Una ruta dice: para llegar a X, envía a Y.",
+      "source": "original"
+    },
+    {
+      "id": "card-ospf-lsa-types",
+      "topicId": "d3-ospf",
+      "front": "¿Qué es una LSA en OSPF y qué información lleva el tipo 1?",
+      "back": "Una LSA (Link-State Advertisement) describe el estado de los enlaces del router. La LSA de tipo 1 (Router LSA) lista las interfaces del propio router, sus costos y sus vecinos, y solo es válida dentro de su área.",
+      "hint": "Tipo 1 = información del propio router, confinada a su área.",
+      "source": "original"
+    },
+    {
+      "id": "card-nat-overload",
+      "topicId": "d4-nat",
+      "front": "¿Qué es NAT overloading (PAT) y cómo permite compartir una IP pública?",
+      "back": "PAT (Port Address Translation) traduce IP+puerto: muchos hosts privados comparten una única IP pública y se distinguen por el puerto de origen, permitiendo que toda una red salga a internet con una sola dirección pública.",
+      "hint": "Clave: la tabla NAT no guarda solo IPs, sino puertos.",
+      "source": "original"
+    },
+    {
+      "id": "card-dhcp-dora",
+      "topicId": "d4-dhcp-dns",
+      "front": "¿Cuáles son los cuatro mensajes del proceso DHCP?",
+      "back": "D-O-R-A: Discover (el cliente busca servidores), Offer (el servidor ofrece una IP), Request (el cliente pide esa IP) y Ack (el servidor confirma la concesión).",
+      "hint": "Acta: Discover → Offer → Request → Acknowledgment.",
+      "source": "original"
+    },
+    {
+      "id": "card-acl-evaluation-order",
+      "topicId": "d5-acls",
+      "front": "¿En qué orden evalúa un ACL estándar de Cisco las entradas?",
+      "back": "De arriba hacia abajo: se evalúa la primera ACE que coincida y se aplica su acción (permit o deny), ignorando el resto. Por eso se colocan las reglas más específicas primero y siempre hay un deny implícito al final.",
+      "hint": "Primera coincidencia gana; no hay \"mejor\" coincidencia como en routing.",
+      "source": "original"
+    },
+    {
+      "id": "card-aaa-authentication",
+      "topicId": "d5-acls",
+      "front": "¿Qué significa AAA y qué componentes tiene?",
+      "back": "AAA es Autenticación, Autorización y Contabilidad (Accounting): autenticar quién eres, autorizar qué puedes hacer y registrar qué hiciste. Se implementa típicamente con RADIUS o TACACS+.",
+      "hint": "Tres pasos: identificar, permitir, registrar.",
+      "source": "original"
+    },
+    {
+      "id": "card-sdn-forwarding",
+      "topicId": "d6-sdn-automation",
+      "front": "¿En qué se diferencia el forwarding del control en SDN?",
+      "back": "En SDN se separa el plano de control (con la lógica centralizada en el controlador) del plano de datos (simplificado en los switches). El forwarding queda programable y controlado por el controlador a través de APIs como OpenFlow.",
+      "hint": "La clave de SDN: control centralizado, forwarding simple.",
+      "source": "original"
+    },
+    {
+      "id": "card-ansible-python-restconf",
+      "topicId": "d6-sdn-automation",
+      "front": "¿Qué papel tienen Ansible, Python y RESTCONF en la automatización de red?",
+      "back": "Ansible usa playbooks declarativos para empujar configuraciones sin agente; Python permite scripting directo contra las APIs del dispositivo (como NETCONF/RESTCONF); y RESTCONF expone la configuración como recursos REST sobre HTTPS con YANG.",
+      "hint": "Playbooks, APIs YANG y scripts → tres formas de automatizar.",
+      "source": "original"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/ccna-app",
+    "crates/ccna-content",
     "crates/ccna-core",
     "crates/ccna-netsim",
 ]

@@ -1,0 +1,10 @@
+[package]
+name = "ccna-content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ccna-core = { path = "../ccna-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

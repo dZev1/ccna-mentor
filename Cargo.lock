@@ -1013,6 +1013,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ccna-content"
+version = "0.1.0"
+dependencies = [
+ "ccna-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ccna-core"
 version = "0.1.0"
 dependencies = [
