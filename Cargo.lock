@@ -1023,6 +1023,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ccna-netsim"
+version = "0.1.0"
+dependencies = [
+ "ccna-core",
+ "regex",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.27",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"

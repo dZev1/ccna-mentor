@@ -1,0 +1,12 @@
+[package]
+name = "ccna-netsim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ccna-core = { path = "../ccna-core" }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
