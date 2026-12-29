@@ -1,0 +1,8 @@
+target/
+tools/parity/golden/
+crates/
+.audit/
+data/
+dist/
+node_modules/
+pnpm-lock.yaml

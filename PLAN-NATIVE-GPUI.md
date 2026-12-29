@@ -108,25 +108,25 @@ trunk
 - Wave 1 parallel split: `PR-02` + `PR-03` own `crates/ccna-core/` and `crates/ccna-content/`; `PR-04` + `PR-05` own `crates/ccna-netsim/`. Zero overlapping files.
 - Wave 3 parallel split: `PR-07` creates the `Route` enum and stub module files for every view (`crates/ccna-app/src/views/*.rs`). `PR-08` through `PR-13` edit only their assigned view and widget files with zero shared edits.
 
-| PR | Branches from | Exclusive file paths |
-|---|---|---|
-| `PR-00` | `main` | `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `crates/ccna-app/{Cargo.toml,src/main.rs}`, `tools/parity/export-golden.ts`, `tools/parity/golden/`, `.agents/skills/verify-native/SKILL.md`, `.gitignore` |
-| `PR-01` | `PR-00` | `crates/ccna-core/{Cargo.toml,src/{lib.rs,rng.rs,ipv4/**,ipv6/**,content/**,import_tabular.rs,backup.rs},tests/foundation_parity.rs}` |
-| `PR-02` | `PR-01` | `crates/ccna-core/src/{subnet/**,show/**,exam/**,plan/**,srs/**,quizgen/**}`, `crates/ccna-core/tests/drills_parity.rs` |
-| `PR-03` | `PR-02` | `crates/ccna-content/**` |
-| `PR-04` | `PR-01` | `crates/ccna-netsim/{Cargo.toml,assets/labs-catalog.json,src/{lib.rs,types.rs,ios_names.rs,state.rs,catalog.rs,engine/**},tests/engine_parity.rs}` |
-| `PR-05` | `PR-04` | `crates/ccna-netsim/src/{cli/**,render.rs,grade.rs}`, `crates/ccna-netsim/tests/cli_and_grade_parity.rs` |
-| `PR-06` | `PR-03` + `PR-05` | `crates/ccna-store/**` |
-| `PR-07` | `PR-06` | `crates/ccna-app/src/{main.rs,app_store.rs,state.rs,routes.rs,theme.rs,i18n/**,icons/**,shell/**,views/mod.rs}` plus empty view stubs |
-| `PR-08` | `PR-07` | `crates/ccna-app/src/views/{dashboard.rs,plan.rs,review.rs}`, `crates/ccna-app/src/widgets/stat_card.rs` |
-| `PR-09` | `PR-07` | `crates/ccna-app/src/views/{show_outputs.rs,subnetting.rs}`, `crates/ccna-app/src/widgets/stat_chip.rs` |
-| `PR-10` | `PR-07` | `crates/ccna-app/src/views/{quiz.rs,exam.rs}`, `crates/ccna-app/src/widgets/question_panel.rs` |
-| `PR-11` | `PR-07` | `crates/ccna-app/src/views/content.rs`, `crates/ccna-app/src/widgets/{markdown.rs,content_editor.rs,card_dialog.rs,question_dialog.rs}` |
-| `PR-12` | `PR-07` | `crates/ccna-app/src/views/{settings.rs,backup_panel.rs}` |
-| `PR-13` | `PR-07` | `crates/ccna-app/src/widgets/{topology_canvas.rs,ios_terminal.rs}` |
-| `PR-14` | `PR-13` | `crates/ccna-app/src/views/labs.rs`, `crates/ccna-app/src/widgets/grade_report.rs` |
-| `PR-15` | `PR-08..12` + `PR-14` | `packaging/**`, `.github/workflows/native.yml`, `crates/ccna-app/src/paths.rs`, `README.md`, `AGENTS.md`, `tools/bench-native.rs` |
-| `PR-16` | `PR-15` | Deletion of `packages/`, `Dockerfile`, `docker-compose.yml`, `package.json`, `pnpm-*`, `tsconfig.base.json`, `eslint.config.js` |
+| PR      | Branches from         | Exclusive file paths                                                                                                                                                                                          |
+| ------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PR-00` | `main`                | `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `crates/ccna-app/{Cargo.toml,src/main.rs}`, `tools/parity/export-golden.ts`, `tools/parity/golden/`, `.agents/skills/verify-native/SKILL.md`, `.gitignore` |
+| `PR-01` | `PR-00`               | `crates/ccna-core/{Cargo.toml,src/{lib.rs,rng.rs,ipv4/**,ipv6/**,content/**,import_tabular.rs,backup.rs},tests/foundation_parity.rs}`                                                                         |
+| `PR-02` | `PR-01`               | `crates/ccna-core/src/{subnet/**,show/**,exam/**,plan/**,srs/**,quizgen/**}`, `crates/ccna-core/tests/drills_parity.rs`                                                                                       |
+| `PR-03` | `PR-02`               | `crates/ccna-content/**`                                                                                                                                                                                      |
+| `PR-04` | `PR-01`               | `crates/ccna-netsim/{Cargo.toml,assets/labs-catalog.json,src/{lib.rs,types.rs,ios_names.rs,state.rs,catalog.rs,engine/**},tests/engine_parity.rs}`                                                            |
+| `PR-05` | `PR-04`               | `crates/ccna-netsim/src/{cli/**,render.rs,grade.rs}`, `crates/ccna-netsim/tests/cli_and_grade_parity.rs`                                                                                                      |
+| `PR-06` | `PR-03` + `PR-05`     | `crates/ccna-store/**`                                                                                                                                                                                        |
+| `PR-07` | `PR-06`               | `crates/ccna-app/src/{main.rs,app_store.rs,state.rs,routes.rs,theme.rs,i18n/**,icons/**,shell/**,views/mod.rs}` plus empty view stubs                                                                         |
+| `PR-08` | `PR-07`               | `crates/ccna-app/src/views/{dashboard.rs,plan.rs,review.rs}`, `crates/ccna-app/src/widgets/stat_card.rs`                                                                                                      |
+| `PR-09` | `PR-07`               | `crates/ccna-app/src/views/{show_outputs.rs,subnetting.rs}`, `crates/ccna-app/src/widgets/stat_chip.rs`                                                                                                       |
+| `PR-10` | `PR-07`               | `crates/ccna-app/src/views/{quiz.rs,exam.rs}`, `crates/ccna-app/src/widgets/question_panel.rs`                                                                                                                |
+| `PR-11` | `PR-07`               | `crates/ccna-app/src/views/content.rs`, `crates/ccna-app/src/widgets/{markdown.rs,content_editor.rs,card_dialog.rs,question_dialog.rs}`                                                                       |
+| `PR-12` | `PR-07`               | `crates/ccna-app/src/views/{settings.rs,backup_panel.rs}`                                                                                                                                                     |
+| `PR-13` | `PR-07`               | `crates/ccna-app/src/widgets/{topology_canvas.rs,ios_terminal.rs}`                                                                                                                                            |
+| `PR-14` | `PR-13`               | `crates/ccna-app/src/views/labs.rs`, `crates/ccna-app/src/widgets/grade_report.rs`                                                                                                                            |
+| `PR-15` | `PR-08..12` + `PR-14` | `packaging/**`, `.github/workflows/native.yml`, `crates/ccna-app/src/paths.rs`, `README.md`, `AGENTS.md`, `tools/bench-native.rs`                                                                             |
+| `PR-16` | `PR-15`               | Deletion of `packages/`, `Dockerfile`, `docker-compose.yml`, `package.json`, `pnpm-*`, `tsconfig.base.json`, `eslint.config.js`                                                                               |
 
 ---
 

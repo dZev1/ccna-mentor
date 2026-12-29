@@ -1,0 +1,1137 @@
+{
+  "count": 38,
+  "labs": [
+    {
+      "id": "d1-basic-router-setup",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 pings Loopback0 (1.1.1.1)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        },
+        {
+          "label": "Configuration saved to startup-config on R1",
+          "passed": false,
+          "detail": "Configuration not saved (copy running-config startup-config)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 pings Loopback0 (1.1.1.1)",
+          "passed": true,
+          "detail": "Reachable (1.1.1.1)"
+        },
+        {
+          "label": "Configuration saved to startup-config on R1",
+          "passed": true,
+          "detail": "running-config matches startup-config"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d1-lan-mask-mismatch",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches R1 Loopback0 (10.1.1.1)",
+          "passed": false,
+          "detail": "gateway 192.168.10.1 is outside host subnet (192.168.10.20/24)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches R1 Loopback0 (10.1.1.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d1-transit-mtu-mismatch",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "Current state: EXSTART (MTU mismatch (1500 vs 1400))"
+        },
+        {
+          "label": "PC1 pings 10.1.1.1",
+          "passed": false,
+          "detail": "R2 has no route to 10.1.1.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 pings 10.1.1.1",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d1-ipv6-addressing-eui64",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "no L2 link to IPv6 gateway"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d2-vlans-and-access",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    },
+    {
+      "id": "d2-trunk-and-native-vlan",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 pings PC2 across the trunk (VLAN 10)",
+          "passed": false,
+          "detail": "no Layer 2 connectivity between hosts (check VLANs / trunk / native VLAN)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 pings PC2 across the trunk (VLAN 10)",
+          "passed": true,
+          "detail": "Reachable (192.168.10.12)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d2-router-on-a-stick",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 (VLAN 10) pings PC2 (VLAN 20)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        },
+        {
+          "label": "PC2 (VLAN 20) pings PC1 (VLAN 10)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 (VLAN 10) pings PC2 (VLAN 20)",
+          "passed": true,
+          "detail": "Reachable (192.168.20.10)"
+        },
+        {
+          "label": "PC2 (VLAN 20) pings PC1 (VLAN 10)",
+          "passed": true,
+          "detail": "Reachable (192.168.10.10)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d2-stp-root-bridge",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "SW1 is Root Bridge for VLAN 1",
+          "passed": false,
+          "detail": "Current root for VLAN 1: 32769.000c.2900.0001"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "SW1 is Root Bridge for VLAN 1",
+          "passed": true,
+          "detail": "Root Bridge for VLAN 1 (priority 4097)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d2-etherchannel-lacp",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "SW1 Port-channel 1 in SU state (LACP)",
+          "passed": false,
+          "detail": "incompatible protocol (passive vs desirable)"
+        },
+        {
+          "label": "SW2 Port-channel 1 in SU state (LACP)",
+          "passed": false,
+          "detail": "incompatible protocol (desirable vs passive)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "SW1 Port-channel 1 in SU state (LACP)",
+          "passed": true,
+          "detail": "Po1(SU) LACP with 2 active ports"
+        },
+        {
+          "label": "SW2 Port-channel 1 in SU state (LACP)",
+          "passed": true,
+          "detail": "Po1(SU) LACP with 2 active ports"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-static-and-default-route",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (10.1.1.1)",
+          "passed": false,
+          "detail": "R2 has no route to 10.1.1.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (10.1.1.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-floating-static-route",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "R1 reaches 172.16.50.1",
+          "passed": false,
+          "detail": "R1 has no route to 172.16.50.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "R1 reaches 172.16.50.1",
+          "passed": true,
+          "detail": "Reachable (10.0.12.2 -> 172.16.50.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospf-single-area",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (10.1.1.1)",
+          "passed": false,
+          "detail": "R2 has no route to 10.1.1.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (10.1.1.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospf-area-mismatch",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches 10.1.1.1",
+          "passed": false,
+          "detail": "R2 has no route to 10.1.1.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches 10.1.1.1",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospf-passive-and-timers",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches 10.1.1.1",
+          "passed": false,
+          "detail": "R2 has no route to 10.1.1.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches 10.1.1.1",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ipv6-static-and-default-route",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "R2 has no IPv6 route to 2001:db8:1::1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 pings R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (2001:db8:12::1 -> 2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ipv6-troubleshoot-routing",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "R2 does not have ipv6 unicast-routing enabled"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (2001:db8:12::1 -> 2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospfv3-single-area",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPFv3 adjacency formed"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "R2 has no IPv6 route to 2001:db8:1::1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "OSPFv3 FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (fe80::250:79ff:feaa:9a01 -> 2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospfv3-troubleshoot-router-id-area",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPFv3 adjacency formed"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "R2 has no IPv6 route to 2001:db8:1::1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "OSPFv3 FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (fe80::250:79ff:feaa:9a01 -> 2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d3-ospfv3-troubleshoot-timers-passive",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPFv3 adjacency formed"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "R2 has no IPv6 route to 2001:db8:1::1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "OSPFv3 FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (fe80::250:79ff:feaa:9a01 -> 2001:db8:1::1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d4-dhcp-server-setup",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 receives a valid IP via DHCP",
+          "passed": false,
+          "detail": "no local DHCP pool or ip helper-address configured"
+        },
+        {
+          "label": "PC1 pings 1.1.1.1",
+          "passed": false,
+          "detail": "no local DHCP pool or ip helper-address configured"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 receives a valid IP via DHCP",
+          "passed": true,
+          "detail": "IP 192.168.10.11 / 255.255.255.0 (gw 192.168.10.1)"
+        },
+        {
+          "label": "PC1 pings 1.1.1.1",
+          "passed": true,
+          "detail": "Reachable (1.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d4-dhcp-relay-fix",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 obtains a DHCP lease from R1 via relay",
+          "passed": false,
+          "detail": "no local DHCP pool or ip helper-address configured"
+        },
+        {
+          "label": "PC1 pings R1 (10.0.12.1)",
+          "passed": false,
+          "detail": "no local DHCP pool or ip helper-address configured"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 obtains a DHCP lease from R1 via relay",
+          "passed": true,
+          "detail": "IP 192.168.60.6 / 255.255.255.0 (gw 192.168.60.1)"
+        },
+        {
+          "label": "PC1 pings R1 (10.0.12.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.0.12.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d4-nat-overload-pat",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches 203.0.113.1 translated via PAT",
+          "passed": false,
+          "detail": "ISP has no return route to 192.168.10.10"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches 203.0.113.1 translated via PAT",
+          "passed": true,
+          "detail": "Traffic translated with PAT (inside -> outside)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-acl-extended-web",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 20,
+      "initialChecks": [
+        {
+          "label": "Telnet (TCP 23) from PC1 to 10.1.1.1 is blocked",
+          "passed": false,
+          "detail": "Traffic was permitted but should be blocked"
+        },
+        {
+          "label": "ICMP (ping) from PC1 to 10.1.1.1 is permitted",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "Telnet (TCP 23) from PC1 to 10.1.1.1 is blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL BLOCK_TELNET (in) on R2 GigabitEthernet0/1)"
+        },
+        {
+          "label": "ICMP (ping) from PC1 to 10.1.1.1 is permitted",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-acl-wildcard-fix",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches 10.1.1.1 after fixing ACL 10",
+          "passed": false,
+          "detail": "blocked by ACL 10 (in) on R2 GigabitEthernet0/1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches 10.1.1.1 after fixing ACL 10",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-port-security",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-ssh-hardening",
+      "kind": "configure",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-incident-branch-blackout",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "Current state: EXSTART (MTU mismatch (1500 vs 1400))"
+        },
+        {
+          "label": "PC1 obtains a valid DHCP IP on VLAN 20",
+          "passed": false,
+          "detail": "no connection to router/gateway on the LAN"
+        },
+        {
+          "label": "PC1 reaches the central server on R1 (10.1.1.1)",
+          "passed": false,
+          "detail": "no connection to router/gateway on the LAN"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 obtains a valid DHCP IP on VLAN 20",
+          "passed": true,
+          "detail": "IP 192.168.20.11 / 255.255.255.0 (gw 192.168.20.1)"
+        },
+        {
+          "label": "PC1 reaches the central server on R1 (10.1.1.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.12.1 -> 10.1.1.1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-incident-internet-and-policy",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 11,
+      "initialChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches 203.0.113.10 translated by NAT overload",
+          "passed": false,
+          "detail": "blocked by ACL EDGE_FILTER (in) on R1 GigabitEthernet0/1"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 203.0.113.10 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL EDGE_FILTER (in) on R1 GigabitEthernet0/1)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/1"
+        },
+        {
+          "label": "PC1 reaches 203.0.113.10 translated by NAT overload",
+          "passed": true,
+          "detail": "Traffic translated with PAT (inside -> outside)"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 203.0.113.10 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL EDGE_FILTER (in) on R1 GigabitEthernet0/1)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-incident-ipv6-ospfv3-outage",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": false,
+          "detail": "No OSPFv3 adjacency formed"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": false,
+          "detail": "IPv6 default gateway fe80::2 does not match link-local fe80::22"
+        },
+        {
+          "label": "Configuration saved on R1",
+          "passed": false,
+          "detail": "Configuration not saved (copy running-config startup-config)"
+        },
+        {
+          "label": "Configuration saved on R2",
+          "passed": false,
+          "detail": "Configuration not saved (copy running-config startup-config)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPFv3 R1 ↔ R2 in FULL state",
+          "passed": true,
+          "detail": "OSPFv3 FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches R1 Loopback0 (2001:db8:1::1)",
+          "passed": true,
+          "detail": "Reachable (fe80::250:79ff:feaa:9a01 -> 2001:db8:1::1)"
+        },
+        {
+          "label": "Configuration saved on R1",
+          "passed": true,
+          "detail": "running-config matches startup-config"
+        },
+        {
+          "label": "Configuration saved on R2",
+          "passed": true,
+          "detail": "running-config matches startup-config"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "d5-incident-campus-l2-meltdown",
+      "kind": "troubleshoot",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "SW1 is Root Bridge for VLAN 10",
+          "passed": false,
+          "detail": "Current root for VLAN 10: 32778.000c.2900.0001"
+        },
+        {
+          "label": "SW1 Port-channel 1 is up (LACP SU)",
+          "passed": false,
+          "detail": "both sides are passive (at least one must be active)"
+        },
+        {
+          "label": "SW2 Port-channel 1 is up (LACP SU)",
+          "passed": false,
+          "detail": "both sides are passive (at least one must be active)"
+        },
+        {
+          "label": "PC1 (VLAN 10) pings PC2 (VLAN 20)",
+          "passed": false,
+          "detail": "destination 192.168.20.10 unreachable from R1"
+        },
+        {
+          "label": "PC2 (VLAN 20) pings PC1 (VLAN 10)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "SW1 is Root Bridge for VLAN 10",
+          "passed": true,
+          "detail": "Root Bridge for VLAN 10 (priority 4106)"
+        },
+        {
+          "label": "SW1 Port-channel 1 is up (LACP SU)",
+          "passed": true,
+          "detail": "Po1(SU) LACP with 2 active ports"
+        },
+        {
+          "label": "SW2 Port-channel 1 is up (LACP SU)",
+          "passed": true,
+          "detail": "Po1(SU) LACP with 2 active ports"
+        },
+        {
+          "label": "PC1 (VLAN 10) pings PC2 (VLAN 20)",
+          "passed": true,
+          "detail": "Reachable (192.168.20.10)"
+        },
+        {
+          "label": "PC2 (VLAN 20) pings PC1 (VLAN 10)",
+          "passed": true,
+          "detail": "Reachable (192.168.10.10)"
+        }
+      ],
+      "capturedFlag": null
+    },
+    {
+      "id": "ctf-sq01-silent-branch",
+      "kind": "ctf",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches PC2 across inter-VLAN routing",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        },
+        {
+          "label": "PC1 reaches HQ service (10.99.0.1)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        },
+        {
+          "label": "PC2 reaches HQ service (10.99.0.1)",
+          "passed": false,
+          "detail": "no L2 link to gateway"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches PC2 across inter-VLAN routing",
+          "passed": true,
+          "detail": "Reachable (192.168.20.10)"
+        },
+        {
+          "label": "PC1 reaches HQ service (10.99.0.1)",
+          "passed": true,
+          "detail": "Reachable (10.10.0.1 -> 10.99.0.1)"
+        },
+        {
+          "label": "PC2 reaches HQ service (10.99.0.1)",
+          "passed": true,
+          "detail": "Reachable (10.10.0.1 -> 10.99.0.1)"
+        }
+      ],
+      "capturedFlag": "CTF{trunk_and_return_route_restored}"
+    },
+    {
+      "id": "ctf-sq02-phantom-ospf",
+      "kind": "ctf",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPF DC-R1 ↔ CORE-R2 in FULL state",
+          "passed": false,
+          "detail": "Current state: EXSTART (MTU mismatch (1500 vs 1400))"
+        },
+        {
+          "label": "OSPF CORE-R2 ↔ EDGE-R3 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches DC service (10.200.0.1)",
+          "passed": false,
+          "detail": "EDGE-R3 has no route to 10.200.0.1"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPF DC-R1 ↔ CORE-R2 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "OSPF CORE-R2 ↔ EDGE-R3 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 3.3.3.3 on GigabitEthernet0/1"
+        },
+        {
+          "label": "PC1 reaches DC service (10.200.0.1)",
+          "passed": true,
+          "detail": "Reachable (10.0.23.1 -> 10.0.12.1 -> 10.200.0.1)"
+        }
+      ],
+      "capturedFlag": "CTF{ospf_three_way_full_convergence}"
+    },
+    {
+      "id": "ctf-sq03-locked-out",
+      "kind": "ctf",
+      "initialPassed": false,
+      "initialScore": 50,
+      "initialChecks": [
+        {
+          "label": "PC1 reaches 198.51.100.50 translated via NAT overload",
+          "passed": false,
+          "detail": "blocked by ACL PERIMETER_IN (in) on FW-R1 GigabitEthernet0/1"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 198.51.100.50 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL PERIMETER_IN (in) on FW-R1 GigabitEthernet0/1)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 reaches 198.51.100.50 translated via NAT overload",
+          "passed": true,
+          "detail": "Traffic translated with PAT (inside -> outside)"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 198.51.100.50 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL PERIMETER_IN (in) on FW-R1 GigabitEthernet0/1)"
+        }
+      ],
+      "capturedFlag": "CTF{nat_pat_and_acl_surgical_fix}"
+    },
+    {
+      "id": "ctf-sq04-ipv6-blackhole",
+      "kind": "ctf",
+      "initialPassed": false,
+      "initialScore": 0,
+      "initialChecks": [
+        {
+          "label": "OSPFv3 V6-CORE ↔ V6-BRANCH in FULL state",
+          "passed": false,
+          "detail": "No OSPFv3 adjacency formed"
+        },
+        {
+          "label": "PC1 reaches IPv6 core service (2001:db8:cafe::1)",
+          "passed": false,
+          "detail": "IPv6 default gateway fe80::1 does not match link-local fe80::99"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "OSPFv3 V6-CORE ↔ V6-BRANCH in FULL state",
+          "passed": true,
+          "detail": "OSPFv3 FULL adjacency with 20.20.20.2 on GigabitEthernet0/0"
+        },
+        {
+          "label": "PC1 reaches IPv6 core service (2001:db8:cafe::1)",
+          "passed": true,
+          "detail": "Reachable (fe80::250:79ff:feaa:3a01 -> 2001:db8:cafe::1)"
+        }
+      ],
+      "capturedFlag": "CTF{ipv6_ospfv3_blackhole_cleared}"
+    },
+    {
+      "id": "ctf-sq05-midnight-outage",
+      "kind": "ctf",
+      "initialPassed": false,
+      "initialScore": 25,
+      "initialChecks": [
+        {
+          "label": "PC1 obtains a valid DHCP lease via relay",
+          "passed": false,
+          "detail": "no connection to router/gateway on the LAN"
+        },
+        {
+          "label": "OSPF EDGE-R1 ↔ DIST-R1 in FULL state",
+          "passed": false,
+          "detail": "No OSPF adjacency formed"
+        },
+        {
+          "label": "PC1 reaches 203.0.113.100 translated via NAT overload",
+          "passed": false,
+          "detail": "no connection to router/gateway on the LAN"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 203.0.113.100 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (no connection to router/gateway on the LAN)"
+        }
+      ],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [
+        {
+          "label": "PC1 obtains a valid DHCP lease via relay",
+          "passed": true,
+          "detail": "IP 10.20.30.11 / 255.255.255.0 (gw 10.20.30.1)"
+        },
+        {
+          "label": "OSPF EDGE-R1 ↔ DIST-R1 in FULL state",
+          "passed": true,
+          "detail": "FULL adjacency with 2.2.2.2 on GigabitEthernet0/1"
+        },
+        {
+          "label": "PC1 reaches 203.0.113.100 translated via NAT overload",
+          "passed": true,
+          "detail": "Traffic translated with PAT (inside -> outside)"
+        },
+        {
+          "label": "Telnet (TCP 23) from PC1 to 203.0.113.100 remains blocked",
+          "passed": true,
+          "detail": "Correctly blocked (blocked by ACL CLOUD_OUT (in) on EDGE-R1 GigabitEthernet0/1)"
+        }
+      ],
+      "capturedFlag": "CTF{midnight_outage_all_layers_green}"
+    },
+    {
+      "id": "sandbox-router-switch-pc",
+      "kind": "sandbox",
+      "initialPassed": true,
+      "initialScore": 100,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    },
+    {
+      "id": "sandbox-dual-router",
+      "kind": "sandbox",
+      "initialPassed": true,
+      "initialScore": 100,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    },
+    {
+      "id": "sandbox-campus-l2",
+      "kind": "sandbox",
+      "initialPassed": true,
+      "initialScore": 100,
+      "initialChecks": [],
+      "expectedPassed": true,
+      "expectedScore": 100,
+      "expectedChecks": [],
+      "capturedFlag": null
+    }
+  ]
+}

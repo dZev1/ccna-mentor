@@ -1,0 +1,4948 @@
+{
+  "subnetCases": [
+    {
+      "exercise": {
+        "type": "network-address",
+        "difficulty": 3,
+        "seed": "golden-sub-network-address",
+        "input": {
+          "kind": "cidr",
+          "cidr": "10.0.64.33/23"
+        },
+        "prompt": "Dada la dirección 10.0.64.33/23, indica la dirección de red."
+      }
+    },
+    {
+      "exercise": {
+        "type": "broadcast-address",
+        "difficulty": 3,
+        "seed": "golden-sub-broadcast-address",
+        "input": {
+          "kind": "cidr",
+          "cidr": "192.168.90.156/22"
+        },
+        "prompt": "Dada la dirección 192.168.90.156/22, indica la dirección de broadcast."
+      }
+    },
+    {
+      "exercise": {
+        "type": "first-usable",
+        "difficulty": 3,
+        "seed": "golden-sub-first-usable",
+        "input": {
+          "kind": "cidr",
+          "cidr": "172.16.246.12/27"
+        },
+        "prompt": "Dada la dirección 172.16.246.12/27, indica la primera dirección utilisable."
+      }
+    },
+    {
+      "exercise": {
+        "type": "last-usable",
+        "difficulty": 3,
+        "seed": "golden-sub-last-usable",
+        "input": {
+          "kind": "cidr",
+          "cidr": "172.16.3.104/22"
+        },
+        "prompt": "Dada la dirección 172.16.3.104/22, indica la última dirección utilisable."
+      }
+    },
+    {
+      "exercise": {
+        "type": "host-count",
+        "difficulty": 3,
+        "seed": "golden-sub-host-count",
+        "input": {
+          "kind": "cidr",
+          "cidr": "192.168.175.102/27"
+        },
+        "prompt": "¿Cuántos hosts utilisables soporta el bloque 192.168.175.102/27?"
+      }
+    },
+    {
+      "exercise": {
+        "type": "prefix-from-mask",
+        "difficulty": 3,
+        "seed": "golden-sub-prefix-from-mask",
+        "input": {
+          "kind": "mask",
+          "mask": "255.255.255.240"
+        },
+        "prompt": "La máscara de subred es 255.255.255.240. ¿Cuál es la longitud de prefijo (slash)?"
+      }
+    },
+    {
+      "exercise": {
+        "type": "mask-from-prefix",
+        "difficulty": 3,
+        "seed": "golden-sub-mask-from-prefix",
+        "input": {
+          "kind": "prefix",
+          "prefix": 23
+        },
+        "prompt": "¿Cuál es la máscara de subred para el prefijo /23?"
+      }
+    },
+    {
+      "exercise": {
+        "type": "wildcard-from-prefix",
+        "difficulty": 3,
+        "seed": "golden-sub-wildcard-from-prefix",
+        "input": {
+          "kind": "prefix",
+          "prefix": 22
+        },
+        "prompt": "¿Cuál es la wildcard mask para el prefijo /22?"
+      }
+    },
+    {
+      "exercise": {
+        "type": "split-equal",
+        "difficulty": 3,
+        "seed": "golden-sub-split-equal",
+        "input": {
+          "kind": "split",
+          "parent": "10.0.163.0/24",
+          "count": 4,
+          "index": 1
+        },
+        "prompt": "La red 10.0.163.0/24 se divide en 4 subredes iguales. Indica la subred 2."
+      }
+    },
+    {
+      "exercise": {
+        "type": "vlsm",
+        "difficulty": 3,
+        "seed": "golden-sub-vlsm",
+        "input": {
+          "kind": "vlsm",
+          "block": "192.168.24.0/22",
+          "requirements": [
+            {
+              "label": "LAN A",
+              "hosts": 62
+            },
+            {
+              "label": "LAN B",
+              "hosts": 62
+            },
+            {
+              "label": "LAN C",
+              "hosts": 6
+            }
+          ],
+          "target": 0
+        },
+        "prompt": "Sobre la red 192.168.24.0/22 se asignan subredes con VLSM (largest-first): LAN A: 62 hosts; LAN B: 62 hosts; LAN C: 6 hosts. ¿Qué subred recibe LAN A?"
+      }
+    },
+    {
+      "exercise": {
+        "type": "summarize",
+        "difficulty": 3,
+        "seed": "golden-sub-summarize",
+        "input": {
+          "kind": "routes",
+          "routes": [
+            "192.168.108.0/23",
+            "192.168.110.0/23"
+          ]
+        },
+        "prompt": "Estas rutas se resumen en una sola: 192.168.108.0/23, 192.168.110.0/23. Indica la ruta resumida."
+      }
+    },
+    {
+      "exercise": {
+        "type": "ipv6-split-64",
+        "difficulty": 3,
+        "seed": "golden-sub-ipv6-split-64",
+        "input": {
+          "kind": "ipv6-split",
+          "cidr": "2001:db8:1::/48",
+          "index": 46
+        },
+        "prompt": "El prefijo 2001:db8:1::/48 se divide en subredes /64. Indica la subred /64 número 47."
+      }
+    },
+    {
+      "exercise": {
+        "type": "ipv6-eui64",
+        "difficulty": 3,
+        "seed": "golden-sub-ipv6-eui64",
+        "input": {
+          "kind": "ipv6-eui64",
+          "mac": "7b:42:89:25:0b:f5",
+          "prefix": "2001:db8:1::/48"
+        },
+        "prompt": "Usando EUI-64 sobre la MAC 7b:42:89:25:0b:f5 y el prefijo 2001:db8:1::/48, indica la dirección IPv6 resultante."
+      }
+    },
+    {
+      "exercise": {
+        "type": "ipv6-link-local",
+        "difficulty": 3,
+        "seed": "golden-sub-ipv6-link-local",
+        "input": {
+          "kind": "ipv6-link-local",
+          "mac": "ad:4d:81:d2:d6:dd"
+        },
+        "prompt": "Usando EUI-64 sobre la MAC ad:4d:81:d2:d6:dd, indica su dirección link-local (fe80::/10)."
+      }
+    }
+  ],
+  "showCases": [
+    {
+      "type": "mixed",
+      "solved": {
+        "exercise": {
+          "type": "mixed",
+          "resolvedType": "mac-address-table",
+          "difficulty": 3,
+          "seed": "golden-show-mixed",
+          "domainId": "2.0",
+          "devicePrompt": "SW1#",
+          "command": "show mac address-table",
+          "output": [
+            "          Mac Address Table",
+            "-------------------------------------------",
+            "",
+            "Vlan    Mac Address       Type        Ports",
+            "----    -----------       --------    -----",
+            "  10    aabb.d43e.3ac5    DYNAMIC     Gi0/4",
+            "  10    aabb.1b14.2d74    DYNAMIC     Fa0/6",
+            "  20    aabb.c696.c3aa    DYNAMIC     Fa0/5",
+            "  20    aabb.50c5.90ee    STATIC      Po1",
+            "  40    aabb.804c.c04e    DYNAMIC     Gi0/3",
+            "  40    aabb.1cd1.72b8    DYNAMIC     Gi0/1",
+            "Total Mac Addresses for this criterion: 6"
+          ],
+          "context": "Trama entrante: VLAN 20 · Src MAC aabb.ecd1.1840 · Dst MAC aabb.2247.6c14 · Puerto Fa0/5",
+          "question": "¿Cómo reenviará SW1 esta trama Ethernet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reenviar en unicast únicamente por Gi0/4"
+            },
+            {
+              "id": "b",
+              "text": "Inundar (flood) por todos los puertos del switch en todas las VLANs excepto Fa0/5"
+            },
+            {
+              "id": "c",
+              "text": "Inundar (flood) por todos los puertos de la VLAN 20 excepto Fa0/5"
+            },
+            {
+              "id": "d",
+              "text": "Filtrar (descartar) la trama: la MAC destino ya está en Fa0/5"
+            }
+          ]
+        },
+        "correctOptionId": "c",
+        "explanation": "La MAC destino aabb.2247.6c14 no existe en la tabla para la VLAN 20 (unknown unicast), por lo que SW1 inunda la trama por todos los puertos de la VLAN 20 excepto Fa0/5.",
+        "highlightLines": [
+          4
+        ]
+      },
+      "generated": {
+        "type": "mixed",
+        "resolvedType": "mac-address-table",
+        "difficulty": 3,
+        "seed": "golden-show-mixed",
+        "domainId": "2.0",
+        "devicePrompt": "SW1#",
+        "command": "show mac address-table",
+        "output": [
+          "          Mac Address Table",
+          "-------------------------------------------",
+          "",
+          "Vlan    Mac Address       Type        Ports",
+          "----    -----------       --------    -----",
+          "  10    aabb.d43e.3ac5    DYNAMIC     Gi0/4",
+          "  10    aabb.1b14.2d74    DYNAMIC     Fa0/6",
+          "  20    aabb.c696.c3aa    DYNAMIC     Fa0/5",
+          "  20    aabb.50c5.90ee    STATIC      Po1",
+          "  40    aabb.804c.c04e    DYNAMIC     Gi0/3",
+          "  40    aabb.1cd1.72b8    DYNAMIC     Gi0/1",
+          "Total Mac Addresses for this criterion: 6"
+        ],
+        "context": "Trama entrante: VLAN 20 · Src MAC aabb.ecd1.1840 · Dst MAC aabb.2247.6c14 · Puerto Fa0/5",
+        "question": "¿Cómo reenviará SW1 esta trama Ethernet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reenviar en unicast únicamente por Gi0/4"
+          },
+          {
+            "id": "b",
+            "text": "Inundar (flood) por todos los puertos del switch en todas las VLANs excepto Fa0/5"
+          },
+          {
+            "id": "c",
+            "text": "Inundar (flood) por todos los puertos de la VLAN 20 excepto Fa0/5"
+          },
+          {
+            "id": "d",
+            "text": "Filtrar (descartar) la trama: la MAC destino ya está en Fa0/5"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ip-route",
+      "solved": {
+        "exercise": {
+          "type": "ip-route",
+          "resolvedType": "ip-route",
+          "difficulty": 3,
+          "seed": "golden-show-ip-route",
+          "domainId": "3.0",
+          "devicePrompt": "R-CORE#",
+          "command": "show ip route",
+          "output": [
+            "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+            "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+            "       * - candidate default, U - per-user static route, o - ODR",
+            "",
+            "Gateway of last resort is 192.168.7.239 to network 0.0.0.0",
+            "",
+            "O    10.55.39.112/28 [110/15] via 192.168.6.156, GigabitEthernet0/0",
+            "D    10.55.39.0/24 [90/28160] via 192.168.4.146, GigabitEthernet0/3",
+            "S*   0.0.0.0/0 [1/0] via 192.168.7.239, Serial0/0/0",
+            "O    10.55.39.64/26 [110/63] via 192.168.5.162, Serial0/0/1",
+            "O    10.55.0.0/16 [110/20] via 192.168.3.225, GigabitEthernet0/1",
+            "C    10.55.39.0/26 is directly connected, GigabitEthernet0/2"
+          ],
+          "context": "Paquete entrante con IP destino 10.55.39.52",
+          "question": "¿Cómo reenviará R-CORE un paquete destinado a 10.55.39.52?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Entregar directamente por GigabitEthernet0/2 (red conectada)"
+            },
+            {
+              "id": "b",
+              "text": "Reenviar vía 192.168.4.146 por GigabitEthernet0/3"
+            },
+            {
+              "id": "c",
+              "text": "Reenviar vía 192.168.6.156 por GigabitEthernet0/0"
+            },
+            {
+              "id": "d",
+              "text": "Reenviar vía 192.168.7.239 por Serial0/0/0"
+            }
+          ]
+        },
+        "correctOptionId": "a",
+        "explanation": "Varias rutas coinciden con 10.55.39.52 (10.55.39.0/26, 10.55.39.0/24, 10.55.0.0/16, 0.0.0.0/0). IOS aplica Longest Prefix Match antes que la distancia administrativa (AD), por lo que gana 10.55.39.0/26 (C, AD 0): Entregar directamente por GigabitEthernet0/2 (red conectada).",
+        "highlightLines": [
+          12
+        ]
+      },
+      "generated": {
+        "type": "ip-route",
+        "resolvedType": "ip-route",
+        "difficulty": 3,
+        "seed": "golden-show-ip-route",
+        "domainId": "3.0",
+        "devicePrompt": "R-CORE#",
+        "command": "show ip route",
+        "output": [
+          "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+          "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+          "       * - candidate default, U - per-user static route, o - ODR",
+          "",
+          "Gateway of last resort is 192.168.7.239 to network 0.0.0.0",
+          "",
+          "O    10.55.39.112/28 [110/15] via 192.168.6.156, GigabitEthernet0/0",
+          "D    10.55.39.0/24 [90/28160] via 192.168.4.146, GigabitEthernet0/3",
+          "S*   0.0.0.0/0 [1/0] via 192.168.7.239, Serial0/0/0",
+          "O    10.55.39.64/26 [110/63] via 192.168.5.162, Serial0/0/1",
+          "O    10.55.0.0/16 [110/20] via 192.168.3.225, GigabitEthernet0/1",
+          "C    10.55.39.0/26 is directly connected, GigabitEthernet0/2"
+        ],
+        "context": "Paquete entrante con IP destino 10.55.39.52",
+        "question": "¿Cómo reenviará R-CORE un paquete destinado a 10.55.39.52?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Entregar directamente por GigabitEthernet0/2 (red conectada)"
+          },
+          {
+            "id": "b",
+            "text": "Reenviar vía 192.168.4.146 por GigabitEthernet0/3"
+          },
+          {
+            "id": "c",
+            "text": "Reenviar vía 192.168.6.156 por GigabitEthernet0/0"
+          },
+          {
+            "id": "d",
+            "text": "Reenviar vía 192.168.7.239 por Serial0/0/0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "spanning-tree",
+      "solved": {
+        "exercise": {
+          "type": "spanning-tree",
+          "resolvedType": "spanning-tree",
+          "difficulty": 3,
+          "seed": "golden-show-spanning-tree",
+          "domainId": "2.0",
+          "devicePrompt": "SW2#",
+          "command": "show spanning-tree vlan 40",
+          "output": [
+            "VLAN0040",
+            "  Spanning tree enabled protocol ieee",
+            "  Root ID    Priority    12328",
+            "             Address     00d5.b891.bf5a",
+            "             Cost        38",
+            "             Port        1 (FastEthernet0/1)",
+            "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+            "",
+            "  Bridge ID  Priority    36904  (priority 36864 sys-id-ext 40)",
+            "             Address     0ae5.38d6.607d",
+            "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+            "             Aging Time  300 sec",
+            "",
+            "Interface           Role Sts Cost      Prio.Nbr Type",
+            "------------------- ---- --- --------- -------- --------------------------------",
+            "Gi0/3               Desg FWD 4         128.4    P2p",
+            "Gi0/4               Desg FWD 4         128.3    P2p Edge",
+            "Fa0/1               Root FWD 19        128.1    P2p",
+            "Fa0/2               Altn BLK 19        128.2    P2p Edge"
+          ],
+          "context": null,
+          "question": "¿Cuál es la prioridad base configurada (sin Extended System ID) del Root Bridge para la VLAN 40?",
+          "options": [
+            {
+              "id": "a",
+              "text": "16384"
+            },
+            {
+              "id": "b",
+              "text": "8192"
+            },
+            {
+              "id": "c",
+              "text": "12288"
+            },
+            {
+              "id": "d",
+              "text": "12328"
+            }
+          ]
+        },
+        "correctOptionId": "c",
+        "explanation": "En PVST+/Rapid-PVST+, la prioridad mostrada (12328) es la suma de la prioridad base (múltiplo de 4096) más el sys-id-ext (VLAN 40): 12328 - 40 = 12288.",
+        "highlightLines": [
+          3
+        ]
+      },
+      "generated": {
+        "type": "spanning-tree",
+        "resolvedType": "spanning-tree",
+        "difficulty": 3,
+        "seed": "golden-show-spanning-tree",
+        "domainId": "2.0",
+        "devicePrompt": "SW2#",
+        "command": "show spanning-tree vlan 40",
+        "output": [
+          "VLAN0040",
+          "  Spanning tree enabled protocol ieee",
+          "  Root ID    Priority    12328",
+          "             Address     00d5.b891.bf5a",
+          "             Cost        38",
+          "             Port        1 (FastEthernet0/1)",
+          "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+          "",
+          "  Bridge ID  Priority    36904  (priority 36864 sys-id-ext 40)",
+          "             Address     0ae5.38d6.607d",
+          "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+          "             Aging Time  300 sec",
+          "",
+          "Interface           Role Sts Cost      Prio.Nbr Type",
+          "------------------- ---- --- --------- -------- --------------------------------",
+          "Gi0/3               Desg FWD 4         128.4    P2p",
+          "Gi0/4               Desg FWD 4         128.3    P2p Edge",
+          "Fa0/1               Root FWD 19        128.1    P2p",
+          "Fa0/2               Altn BLK 19        128.2    P2p Edge"
+        ],
+        "context": null,
+        "question": "¿Cuál es la prioridad base configurada (sin Extended System ID) del Root Bridge para la VLAN 40?",
+        "options": [
+          {
+            "id": "a",
+            "text": "16384"
+          },
+          {
+            "id": "b",
+            "text": "8192"
+          },
+          {
+            "id": "c",
+            "text": "12288"
+          },
+          {
+            "id": "d",
+            "text": "12328"
+          }
+        ]
+      }
+    },
+    {
+      "type": "interfaces-trunk",
+      "solved": {
+        "exercise": {
+          "type": "interfaces-trunk",
+          "resolvedType": "interfaces-trunk",
+          "difficulty": 3,
+          "seed": "golden-show-interfaces-trunk",
+          "domainId": "2.0",
+          "devicePrompt": "SW-CORE1#",
+          "command": "show interfaces trunk",
+          "output": [
+            "Port        Mode             Encapsulation  Status        Native vlan",
+            "Po1         on               802.1q         trunking      20",
+            "Fa0/24      desirable        n-802.1q       trunking      20",
+            "Gi0/24      desirable        n-802.1q       trunking      20",
+            "",
+            "Port        Vlans allowed on trunk",
+            "Po1         1,20,30,50,70,80",
+            "Fa0/24      1,20,30,50,70,80",
+            "Gi0/24      1,20,40,50,70,80",
+            "",
+            "Port        Vlans allowed and active in management domain",
+            "Po1         1,20,30,50,80",
+            "Fa0/24      1,20,30,70,80",
+            "Gi0/24      1,20,40,70,80",
+            "",
+            "Port        Vlans in spanning tree forwarding state and not pruned",
+            "Po1         1,20,30,80",
+            "Fa0/24      1,20,70,80",
+            "Gi0/24      20,40,70,80"
+          ],
+          "context": null,
+          "question": "En el trunk Fa0/24, ¿qué VLAN está permitida y activa pero NO está en estado STP forwarding?",
+          "options": [
+            {
+              "id": "a",
+              "text": "VLAN 20"
+            },
+            {
+              "id": "b",
+              "text": "VLAN 70"
+            },
+            {
+              "id": "c",
+              "text": "VLAN 30"
+            },
+            {
+              "id": "d",
+              "text": "VLAN 1"
+            }
+          ]
+        },
+        "correctOptionId": "c",
+        "explanation": "La VLAN 30 aparece en \"Vlans allowed and active in management domain\" para Fa0/24, pero falta en \"Vlans in spanning tree forwarding state and not pruned\", lo que indica bloqueo STP o poda VTP.",
+        "highlightLines": [
+          13,
+          18
+        ]
+      },
+      "generated": {
+        "type": "interfaces-trunk",
+        "resolvedType": "interfaces-trunk",
+        "difficulty": 3,
+        "seed": "golden-show-interfaces-trunk",
+        "domainId": "2.0",
+        "devicePrompt": "SW-CORE1#",
+        "command": "show interfaces trunk",
+        "output": [
+          "Port        Mode             Encapsulation  Status        Native vlan",
+          "Po1         on               802.1q         trunking      20",
+          "Fa0/24      desirable        n-802.1q       trunking      20",
+          "Gi0/24      desirable        n-802.1q       trunking      20",
+          "",
+          "Port        Vlans allowed on trunk",
+          "Po1         1,20,30,50,70,80",
+          "Fa0/24      1,20,30,50,70,80",
+          "Gi0/24      1,20,40,50,70,80",
+          "",
+          "Port        Vlans allowed and active in management domain",
+          "Po1         1,20,30,50,80",
+          "Fa0/24      1,20,30,70,80",
+          "Gi0/24      1,20,40,70,80",
+          "",
+          "Port        Vlans in spanning tree forwarding state and not pruned",
+          "Po1         1,20,30,80",
+          "Fa0/24      1,20,70,80",
+          "Gi0/24      20,40,70,80"
+        ],
+        "context": null,
+        "question": "En el trunk Fa0/24, ¿qué VLAN está permitida y activa pero NO está en estado STP forwarding?",
+        "options": [
+          {
+            "id": "a",
+            "text": "VLAN 20"
+          },
+          {
+            "id": "b",
+            "text": "VLAN 70"
+          },
+          {
+            "id": "c",
+            "text": "VLAN 30"
+          },
+          {
+            "id": "d",
+            "text": "VLAN 1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ospf-neighbor",
+      "solved": {
+        "exercise": {
+          "type": "ospf-neighbor",
+          "resolvedType": "ospf-neighbor",
+          "difficulty": 3,
+          "seed": "golden-show-ospf-neighbor",
+          "domainId": "3.0",
+          "devicePrompt": "R-WAN#",
+          "command": "show ip ospf neighbor",
+          "output": [
+            "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+            "192.168.255.9     0   FULL/-          00:00:35    172.16.113.2    GigabitEthernet0/2",
+            "192.168.255.3     1   2WAY/DROTHER    00:00:37    10.75.0.3       GigabitEthernet0/1",
+            "192.168.255.8     1   FULL/DR         00:00:37    10.75.0.8       GigabitEthernet0/1",
+            "192.168.255.4     0   EXSTART/-       00:00:39    172.16.231.2    GigabitEthernet0/3",
+            "192.168.255.5     1   FULL/BDR        00:00:39    10.75.0.5       GigabitEthernet0/1"
+          ],
+          "context": null,
+          "question": "El vecino 192.168.255.4 permanece atascado en estado EXSTART/- en GigabitEthernet0/3. ¿Cuál es la causa más habitual?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El vecino pertenece a un número de área OSPF diferente"
+            },
+            {
+              "id": "b",
+              "text": "Discrepancia de MTU entre ambos extremos, que bloquea el intercambio DBD"
+            },
+            {
+              "id": "c",
+              "text": "Los temporizadores Hello y Dead no coinciden en ambos extremos"
+            },
+            {
+              "id": "d",
+              "text": "Comportamiento normal en una red broadcast entre dos DROTHER"
+            }
+          ]
+        },
+        "correctOptionId": "b",
+        "explanation": "Quedarse atascado en EXSTART suele deberse a un mismatch de MTU entre las interfaces (el intercambio de paquetes DBD falla al verificar la MTU). Si fallaran los timers o el área, el vecino ni siquiera llegaría a EXSTART.",
+        "highlightLines": [
+          5
+        ]
+      },
+      "generated": {
+        "type": "ospf-neighbor",
+        "resolvedType": "ospf-neighbor",
+        "difficulty": 3,
+        "seed": "golden-show-ospf-neighbor",
+        "domainId": "3.0",
+        "devicePrompt": "R-WAN#",
+        "command": "show ip ospf neighbor",
+        "output": [
+          "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+          "192.168.255.9     0   FULL/-          00:00:35    172.16.113.2    GigabitEthernet0/2",
+          "192.168.255.3     1   2WAY/DROTHER    00:00:37    10.75.0.3       GigabitEthernet0/1",
+          "192.168.255.8     1   FULL/DR         00:00:37    10.75.0.8       GigabitEthernet0/1",
+          "192.168.255.4     0   EXSTART/-       00:00:39    172.16.231.2    GigabitEthernet0/3",
+          "192.168.255.5     1   FULL/BDR        00:00:39    10.75.0.5       GigabitEthernet0/1"
+        ],
+        "context": null,
+        "question": "El vecino 192.168.255.4 permanece atascado en estado EXSTART/- en GigabitEthernet0/3. ¿Cuál es la causa más habitual?",
+        "options": [
+          {
+            "id": "a",
+            "text": "El vecino pertenece a un número de área OSPF diferente"
+          },
+          {
+            "id": "b",
+            "text": "Discrepancia de MTU entre ambos extremos, que bloquea el intercambio DBD"
+          },
+          {
+            "id": "c",
+            "text": "Los temporizadores Hello y Dead no coinciden en ambos extremos"
+          },
+          {
+            "id": "d",
+            "text": "Comportamiento normal en una red broadcast entre dos DROTHER"
+          }
+        ]
+      }
+    },
+    {
+      "type": "access-lists",
+      "solved": {
+        "exercise": {
+          "type": "access-lists",
+          "resolvedType": "access-lists",
+          "difficulty": 3,
+          "seed": "golden-show-access-lists",
+          "domainId": "5.0",
+          "devicePrompt": "R1#",
+          "command": "show access-lists",
+          "output": [
+            "Extended IP access list BRANCH-IN",
+            "    10 deny tcp 10.85.177.64 0.0.0.63 host 172.16.10.10 eq 22",
+            "    20 permit tcp 10.85.177.0 0.0.0.255 172.16.10.0 0.0.0.255 eq www",
+            "    30 permit udp 10.85.177.0 0.0.0.255 host 172.16.10.30 eq domain",
+            "    40 permit tcp 10.85.177.0 0.0.0.255 any eq 22"
+          ],
+          "context": "Paquete entrante: TCP 10.85.177.75 -> 172.16.10.30:53",
+          "question": "Al evaluar este paquete contra la ACL BRANCH-IN, ¿qué decisión toma R1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Permitido por la secuencia 30"
+            },
+            {
+              "id": "b",
+              "text": "Denegado por la secuencia 10"
+            },
+            {
+              "id": "c",
+              "text": "Permitido por la secuencia 20"
+            },
+            {
+              "id": "d",
+              "text": "Denegado por el deny ip any any implícito al final"
+            }
+          ]
+        },
+        "correctOptionId": "d",
+        "explanation": "El paquete (TCP 10.85.177.75 -> 172.16.10.30:53) se evalúa de arriba abajo sin coincidir con ninguna ACE explícita (por protocolo, dirección/wildcard o puerto), por lo que se aplica el `deny ip any any` implícito al final de BRANCH-IN.",
+        "highlightLines": [
+          5
+        ]
+      },
+      "generated": {
+        "type": "access-lists",
+        "resolvedType": "access-lists",
+        "difficulty": 3,
+        "seed": "golden-show-access-lists",
+        "domainId": "5.0",
+        "devicePrompt": "R1#",
+        "command": "show access-lists",
+        "output": [
+          "Extended IP access list BRANCH-IN",
+          "    10 deny tcp 10.85.177.64 0.0.0.63 host 172.16.10.10 eq 22",
+          "    20 permit tcp 10.85.177.0 0.0.0.255 172.16.10.0 0.0.0.255 eq www",
+          "    30 permit udp 10.85.177.0 0.0.0.255 host 172.16.10.30 eq domain",
+          "    40 permit tcp 10.85.177.0 0.0.0.255 any eq 22"
+        ],
+        "context": "Paquete entrante: TCP 10.85.177.75 -> 172.16.10.30:53",
+        "question": "Al evaluar este paquete contra la ACL BRANCH-IN, ¿qué decisión toma R1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Permitido por la secuencia 30"
+          },
+          {
+            "id": "b",
+            "text": "Denegado por la secuencia 10"
+          },
+          {
+            "id": "c",
+            "text": "Permitido por la secuencia 20"
+          },
+          {
+            "id": "d",
+            "text": "Denegado por el deny ip any any implícito al final"
+          }
+        ]
+      }
+    },
+    {
+      "type": "mac-address-table",
+      "solved": {
+        "exercise": {
+          "type": "mac-address-table",
+          "resolvedType": "mac-address-table",
+          "difficulty": 3,
+          "seed": "golden-show-mac-address-table",
+          "domainId": "2.0",
+          "devicePrompt": "SW2#",
+          "command": "show mac address-table",
+          "output": [
+            "          Mac Address Table",
+            "-------------------------------------------",
+            "",
+            "Vlan    Mac Address       Type        Ports",
+            "----    -----------       --------    -----",
+            "  10    0050.c4c5.e14f    DYNAMIC     Gi0/2",
+            "  10    0050.2d3c.b86f    DYNAMIC     Fa0/5",
+            "  20    0050.a2ce.8f43    DYNAMIC     Po1",
+            "  20    0050.649a.7331    STATIC      Fa0/6",
+            "  40    0050.85cc.17ab    DYNAMIC     Gi0/1",
+            "  40    0050.7d11.c4da    DYNAMIC     Gi0/4",
+            "Total Mac Addresses for this criterion: 6"
+          ],
+          "context": "Trama entrante: VLAN 20 · Src MAC 0050.23e1.6b90 · Dst MAC ffff.ffff.ffff · Puerto Po1",
+          "question": "¿Cómo reenviará SW2 esta trama Ethernet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inundar (flood) por todos los puertos de la VLAN 20 excepto Po1"
+            },
+            {
+              "id": "b",
+              "text": "Inundar (flood) por todos los puertos del switch en todas las VLANs excepto Po1"
+            },
+            {
+              "id": "c",
+              "text": "Reenviar en unicast únicamente por Gi0/2"
+            },
+            {
+              "id": "d",
+              "text": "Filtrar (descartar) la trama: la MAC destino ya está en Po1"
+            }
+          ]
+        },
+        "correctOptionId": "a",
+        "explanation": "La dirección destino ffff.ffff.ffff es broadcast de capa 2: SW2 inunda la trama por todos los puertos activos de la VLAN 20 excepto el puerto de entrada (Po1).",
+        "highlightLines": [
+          4
+        ]
+      },
+      "generated": {
+        "type": "mac-address-table",
+        "resolvedType": "mac-address-table",
+        "difficulty": 3,
+        "seed": "golden-show-mac-address-table",
+        "domainId": "2.0",
+        "devicePrompt": "SW2#",
+        "command": "show mac address-table",
+        "output": [
+          "          Mac Address Table",
+          "-------------------------------------------",
+          "",
+          "Vlan    Mac Address       Type        Ports",
+          "----    -----------       --------    -----",
+          "  10    0050.c4c5.e14f    DYNAMIC     Gi0/2",
+          "  10    0050.2d3c.b86f    DYNAMIC     Fa0/5",
+          "  20    0050.a2ce.8f43    DYNAMIC     Po1",
+          "  20    0050.649a.7331    STATIC      Fa0/6",
+          "  40    0050.85cc.17ab    DYNAMIC     Gi0/1",
+          "  40    0050.7d11.c4da    DYNAMIC     Gi0/4",
+          "Total Mac Addresses for this criterion: 6"
+        ],
+        "context": "Trama entrante: VLAN 20 · Src MAC 0050.23e1.6b90 · Dst MAC ffff.ffff.ffff · Puerto Po1",
+        "question": "¿Cómo reenviará SW2 esta trama Ethernet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Inundar (flood) por todos los puertos de la VLAN 20 excepto Po1"
+          },
+          {
+            "id": "b",
+            "text": "Inundar (flood) por todos los puertos del switch en todas las VLANs excepto Po1"
+          },
+          {
+            "id": "c",
+            "text": "Reenviar en unicast únicamente por Gi0/2"
+          },
+          {
+            "id": "d",
+            "text": "Filtrar (descartar) la trama: la MAC destino ya está en Po1"
+          }
+        ]
+      }
+    }
+  ],
+  "generatorCases": [
+    {
+      "id": "gen-binary-decimal",
+      "topicId": "d1-ipv4-addressing",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-binary-decimal",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "What is the decimal value of the binary octet 00111110?",
+            "options": [
+              {
+                "id": "a",
+                "text": "65"
+              },
+              {
+                "id": "b",
+                "text": "62"
+              },
+              {
+                "id": "c",
+                "text": "64"
+              },
+              {
+                "id": "d",
+                "text": "61"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "00111110 in binary is 62 in decimal: the enabled bits add up to 62.",
+            "difficulty": 1,
+            "tags": [
+              "addressing",
+              "binary",
+              "conversion"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-binary-decimal",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "What is the decimal value of the binary octet 10111010?",
+            "options": [
+              {
+                "id": "a",
+                "text": "184"
+              },
+              {
+                "id": "b",
+                "text": "186"
+              },
+              {
+                "id": "c",
+                "text": "188"
+              },
+              {
+                "id": "d",
+                "text": "185"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "10111010 in binary is 186 in decimal: the enabled bits add up to 186.",
+            "difficulty": 3,
+            "tags": [
+              "addressing",
+              "binary",
+              "conversion"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-binary-decimal",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "What is the decimal value of the binary octet 11110000?",
+            "options": [
+              {
+                "id": "a",
+                "text": "237"
+              },
+              {
+                "id": "b",
+                "text": "240"
+              },
+              {
+                "id": "c",
+                "text": "238"
+              },
+              {
+                "id": "d",
+                "text": "239"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "11110000 in binary is 240 in decimal: the enabled bits add up to 240.",
+            "difficulty": 5,
+            "tags": [
+              "addressing",
+              "binary",
+              "conversion"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-osi-layer",
+      "topicId": "d1-osi-tcpip",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-osi-layer",
+            "topicId": "d1-osi-tcpip",
+            "type": "single",
+            "stem": "Which OSI layer is responsible for MAC addressing, 802.1Q VLAN tagging and switches (PDU: frame)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Layer 5 (Session)"
+              },
+              {
+                "id": "b",
+                "text": "Layer 1 (Physical)"
+              },
+              {
+                "id": "c",
+                "text": "Layer 4 (Transport)"
+              },
+              {
+                "id": "d",
+                "text": "Layer 2 (Data Link)"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The function \"MAC addressing, 802.1Q VLAN tagging and switches\" belongs to Layer 2 (Data Link), where the unit of exchange is frame.",
+            "difficulty": 1,
+            "tags": [
+              "osi",
+              "model",
+              "pdu"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-osi-layer",
+            "topicId": "d1-osi-tcpip",
+            "type": "single",
+            "stem": "Which OSI layer is responsible for data formatting, character encoding and TLS encryption (PDU: data)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Layer 5 (Session)"
+              },
+              {
+                "id": "b",
+                "text": "Layer 6 (Presentation)"
+              },
+              {
+                "id": "c",
+                "text": "Layer 7 (Application)"
+              },
+              {
+                "id": "d",
+                "text": "Layer 4 (Transport)"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "The function \"data formatting, character encoding and TLS encryption\" belongs to Layer 6 (Presentation), where the unit of exchange is data.",
+            "difficulty": 3,
+            "tags": [
+              "osi",
+              "model",
+              "pdu"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-osi-layer",
+            "topicId": "d1-osi-tcpip",
+            "type": "single",
+            "stem": "Which OSI layer is responsible for TCP/UDP port numbers, windowing and segmentation (PDU: segment / datagram)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Layer 4 (Transport)"
+              },
+              {
+                "id": "b",
+                "text": "Layer 5 (Session)"
+              },
+              {
+                "id": "c",
+                "text": "Layer 2 (Data Link)"
+              },
+              {
+                "id": "d",
+                "text": "Layer 3 (Network)"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The function \"TCP/UDP port numbers, windowing and segmentation\" belongs to Layer 4 (Transport), where the unit of exchange is segment / datagram.",
+            "difficulty": 5,
+            "tags": [
+              "osi",
+              "model",
+              "pdu"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-protocol-port",
+      "topicId": "d1-tcp-udp",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-protocol-port",
+            "topicId": "d1-tcp-udp",
+            "type": "single",
+            "stem": "Which transport protocol and port number belong to HTTP?",
+            "options": [
+              {
+                "id": "a",
+                "text": "TCP port 25"
+              },
+              {
+                "id": "b",
+                "text": "TCP port 80"
+              },
+              {
+                "id": "c",
+                "text": "TCP port 110"
+              },
+              {
+                "id": "d",
+                "text": "UDP port 161"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "HTTP uses TCP port 80, which is unencrypted web traffic.",
+            "difficulty": 1,
+            "tags": [
+              "protocols",
+              "ports"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-protocol-port",
+            "topicId": "d1-tcp-udp",
+            "type": "single",
+            "stem": "Which transport protocol and port number belong to DHCP client?",
+            "options": [
+              {
+                "id": "a",
+                "text": "TCP port 2049"
+              },
+              {
+                "id": "b",
+                "text": "UDP port 53"
+              },
+              {
+                "id": "c",
+                "text": "UDP port 68"
+              },
+              {
+                "id": "d",
+                "text": "TCP port 25"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "DHCP client uses UDP port 68, which is the client port that sends DHCP Discover and Request messages.",
+            "difficulty": 3,
+            "tags": [
+              "protocols",
+              "ports"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-protocol-port",
+            "topicId": "d1-tcp-udp",
+            "type": "single",
+            "stem": "Which transport protocol and port number belong to SMB?",
+            "options": [
+              {
+                "id": "a",
+                "text": "TCP port 445"
+              },
+              {
+                "id": "b",
+                "text": "TCP port 25"
+              },
+              {
+                "id": "c",
+                "text": "UDP port 161"
+              },
+              {
+                "id": "d",
+                "text": "UDP port 69"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "SMB uses TCP port 445, which is Windows file and printer sharing.",
+            "difficulty": 5,
+            "tags": [
+              "protocols",
+              "ports"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-protocol-transport",
+      "topicId": "d1-tcp-udp",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-protocol-transport",
+            "topicId": "d1-tcp-udp",
+            "type": "multi",
+            "stem": "Which of the following name resolution, time and management services run over UDP? Select all that apply.",
+            "options": [
+              {
+                "id": "a",
+                "text": "NFS"
+              },
+              {
+                "id": "b",
+                "text": "SMTP"
+              },
+              {
+                "id": "c",
+                "text": "SNMP"
+              },
+              {
+                "id": "d",
+                "text": "HTTP"
+              },
+              {
+                "id": "e",
+                "text": "NTP"
+              }
+            ],
+            "correct": [
+              "e",
+              "c"
+            ],
+            "explanation": "The name resolution, time and management services NTP (port 123) and SNMP (port 161) run over UDP. UDP is connectionless, so these do not perform a handshake.",
+            "difficulty": 1,
+            "tags": [
+              "protocols",
+              "tcp",
+              "udp"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-protocol-transport",
+            "topicId": "d1-tcp-udp",
+            "type": "multi",
+            "stem": "Which of the following name resolution, time and management services run over UDP? Select all that apply.",
+            "options": [
+              {
+                "id": "a",
+                "text": "POP3"
+              },
+              {
+                "id": "b",
+                "text": "HTTPS"
+              },
+              {
+                "id": "c",
+                "text": "DNS"
+              },
+              {
+                "id": "d",
+                "text": "RDP"
+              },
+              {
+                "id": "e",
+                "text": "NTP"
+              }
+            ],
+            "correct": [
+              "e",
+              "c"
+            ],
+            "explanation": "The name resolution, time and management services NTP (port 123) and DNS (port 53) run over UDP. UDP is connectionless, so these do not perform a handshake.",
+            "difficulty": 3,
+            "tags": [
+              "protocols",
+              "tcp",
+              "udp"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-protocol-transport",
+            "topicId": "d1-tcp-udp",
+            "type": "multi",
+            "stem": "Which of the following web and mail services run over TCP? Select all that apply.",
+            "options": [
+              {
+                "id": "a",
+                "text": "SNMP"
+              },
+              {
+                "id": "b",
+                "text": "HTTPS"
+              },
+              {
+                "id": "c",
+                "text": "POP3"
+              },
+              {
+                "id": "d",
+                "text": "DHCP client"
+              },
+              {
+                "id": "e",
+                "text": "SNMP trap"
+              }
+            ],
+            "correct": [
+              "b",
+              "c"
+            ],
+            "explanation": "The web and mail services HTTPS (port 443) and POP3 (port 110) run over TCP. TCP is connection oriented, so these all establish a session before exchanging data.",
+            "difficulty": 5,
+            "tags": [
+              "protocols",
+              "tcp",
+              "udp"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-private-range",
+      "topicId": "d1-ipv4-addressing",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-private-range",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Which prefix summarises the class B private address range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.0.0.0/8"
+              },
+              {
+                "id": "b",
+                "text": "192.168.0.0/16"
+              },
+              {
+                "id": "c",
+                "text": "169.254.0.0/16"
+              },
+              {
+                "id": "d",
+                "text": "172.16.0.0/12"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The class B private range is 172.16.0.0/12, covering 1,048,576 addresses. Hosts configured with an address inside it use 172.16.0.0 as the network reference.",
+            "difficulty": 1,
+            "tags": [
+              "addressing",
+              "private",
+              "rfc1918"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-private-range",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Which prefix summarises the loopback address range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "127.0.0.0/8"
+              },
+              {
+                "id": "b",
+                "text": "192.168.0.0/16"
+              },
+              {
+                "id": "c",
+                "text": "172.16.0.0/12"
+              },
+              {
+                "id": "d",
+                "text": "169.254.0.0/16"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The loopback range is 127.0.0.0/8, covering 16,777,216 addresses. Hosts configured with an address inside it use 127.0.0.0 as the network reference.",
+            "difficulty": 3,
+            "tags": [
+              "addressing",
+              "private",
+              "rfc1918"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-private-range",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Which prefix summarises the carrier grade NAT address range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "172.16.0.0/12"
+              },
+              {
+                "id": "b",
+                "text": "192.168.0.0/16"
+              },
+              {
+                "id": "c",
+                "text": "100.64.0.0/10"
+              },
+              {
+                "id": "d",
+                "text": "127.0.0.0/8"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The carrier grade NAT range is 100.64.0.0/10, covering 4,194,304 addresses. Hosts configured with an address inside it use 100.64.0.0 as the network reference.",
+            "difficulty": 5,
+            "tags": [
+              "addressing",
+              "private",
+              "rfc1918"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-private-range-size",
+      "topicId": "d1-ipv4-addressing",
+      "domainId": "1.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-private-range-size",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Approximately how many addresses does 10.0.0.0/8 contain?",
+            "options": [
+              {
+                "id": "a",
+                "text": "16,777,216"
+              },
+              {
+                "id": "b",
+                "text": "33,554,432"
+              },
+              {
+                "id": "c",
+                "text": "8,388,608"
+              },
+              {
+                "id": "d",
+                "text": "4,194,304"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "10.0.0.0/8 is the class A private range: a /8 leaves 24 host bits, so 2^24 = 16,777,216 addresses. The prefix length determines the size, not the label.",
+            "difficulty": 1,
+            "tags": [
+              "addressing",
+              "subnetting",
+              "private"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-private-range-size",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Approximately how many addresses does 172.16.0.0/12 contain?",
+            "options": [
+              {
+                "id": "a",
+                "text": "2,097,152"
+              },
+              {
+                "id": "b",
+                "text": "1,048,576"
+              },
+              {
+                "id": "c",
+                "text": "262,144"
+              },
+              {
+                "id": "d",
+                "text": "524,288"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "172.16.0.0/12 is the class B private range: a /12 leaves 20 host bits, so 2^20 = 1,048,576 addresses. The prefix length determines the size, not the label.",
+            "difficulty": 3,
+            "tags": [
+              "addressing",
+              "subnetting",
+              "private"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-private-range-size",
+            "topicId": "d1-ipv4-addressing",
+            "type": "single",
+            "stem": "Approximately how many addresses does 169.254.0.0/16 contain?",
+            "options": [
+              {
+                "id": "a",
+                "text": "32,768"
+              },
+              {
+                "id": "b",
+                "text": "131,072"
+              },
+              {
+                "id": "c",
+                "text": "16,384"
+              },
+              {
+                "id": "d",
+                "text": "65,536"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "169.254.0.0/16 is the link local range: a /16 leaves 16 host bits, so 2^16 = 65,536 addresses. The prefix length determines the size, not the label.",
+            "difficulty": 5,
+            "tags": [
+              "addressing",
+              "subnetting",
+              "private"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-stp-cost",
+      "topicId": "d2-stp",
+      "domainId": "2.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-stp-cost",
+            "topicId": "d2-stp",
+            "type": "single",
+            "stem": "A switch reaches the root bridge across two consecutive 1 Gbps links. What is its total 802.1D root path cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "23"
+              },
+              {
+                "id": "b",
+                "text": "19"
+              },
+              {
+                "id": "c",
+                "text": "8"
+              },
+              {
+                "id": "d",
+                "text": "4"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Each 1 Gbps link has an 802.1D cost of 4, so two hops in series add up to 4 + 4 = 8.",
+            "difficulty": 1,
+            "tags": [
+              "stp",
+              "cost",
+              "switch",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-stp-cost",
+            "topicId": "d2-stp",
+            "type": "single",
+            "stem": "A switch reaches the root bridge across two consecutive 1 Gbps links. What is its total 802.1D root path cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "8"
+              },
+              {
+                "id": "b",
+                "text": "4"
+              },
+              {
+                "id": "c",
+                "text": "19"
+              },
+              {
+                "id": "d",
+                "text": "23"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "Each 1 Gbps link has an 802.1D cost of 4, so two hops in series add up to 4 + 4 = 8.",
+            "difficulty": 3,
+            "tags": [
+              "stp",
+              "cost",
+              "switch",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-stp-cost",
+            "topicId": "d2-stp",
+            "type": "single",
+            "stem": "What is the IEEE 802.1D (short) STP path cost of a 10 Mbps Ethernet interface?",
+            "options": [
+              {
+                "id": "a",
+                "text": "19"
+              },
+              {
+                "id": "b",
+                "text": "100"
+              },
+              {
+                "id": "c",
+                "text": "2"
+              },
+              {
+                "id": "d",
+                "text": "4"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "In the classic 802.1D short path cost table, a 10 Mbps link has a cost of 100.",
+            "difficulty": 5,
+            "tags": [
+              "stp",
+              "cost",
+              "switch",
+              "d2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-vlan-length",
+      "topicId": "d2-vlans",
+      "domainId": "2.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-vlan-length",
+            "topicId": "d2-vlans",
+            "type": "single",
+            "stem": "Jumbo frames are enabled with an MTU of 9216 bytes. What is the maximum frame size in bytes, including header and CRC?",
+            "options": [
+              {
+                "id": "a",
+                "text": "9234 bytes"
+              },
+              {
+                "id": "b",
+                "text": "9238 bytes"
+              },
+              {
+                "id": "c",
+                "text": "9216 bytes"
+              },
+              {
+                "id": "d",
+                "text": "9220 bytes"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The MTU is payload only: 9216 + 14 header + 4 CRC = 9234 bytes.",
+            "difficulty": 1,
+            "tags": [
+              "vlan",
+              "802.1q",
+              "ethernet",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-vlan-length",
+            "topicId": "d2-vlans",
+            "type": "single",
+            "stem": "An 802.1Q VLAN tag adds 4 bytes to an Ethernet frame. What is the new maximum frame size in bytes?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1530 bytes"
+              },
+              {
+                "id": "b",
+                "text": "1522 bytes"
+              },
+              {
+                "id": "c",
+                "text": "1526 bytes"
+              },
+              {
+                "id": "d",
+                "text": "1518 bytes"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "The classic max Ethernet frame is 1518 bytes; the 802.1Q tag (4 bytes) extends it to 1522 bytes.",
+            "difficulty": 3,
+            "tags": [
+              "vlan",
+              "802.1q",
+              "ethernet",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-vlan-length",
+            "topicId": "d2-vlans",
+            "type": "single",
+            "stem": "A switch uses 802.1ad (QinQ) and stacks two 802.1Q tags on every frame. What is the maximum frame size in bytes?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1530 bytes"
+              },
+              {
+                "id": "b",
+                "text": "1526 bytes"
+              },
+              {
+                "id": "c",
+                "text": "1522 bytes"
+              },
+              {
+                "id": "d",
+                "text": "1518 bytes"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Each tag adds 4 bytes: 1518 + 4 + 4 = 1526 bytes with the two stacked tags of QinQ.",
+            "difficulty": 5,
+            "tags": [
+              "vlan",
+              "802.1q",
+              "ethernet",
+              "d2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-etherchannel-protocol",
+      "topicId": "d2-etherchannel",
+      "domainId": "2.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-etherchannel-protocol",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "A switch runs RSTP with an EtherChannel of four links between two switches. What does the spanning tree algorithm see on that segment?",
+            "options": [
+              {
+                "id": "a",
+                "text": "No port at all, because STP ignores port channels"
+              },
+              {
+                "id": "b",
+                "text": "Four separate ports, so three of them are blocked"
+              },
+              {
+                "id": "c",
+                "text": "A single logical port, so the bundle is never blocked link by link"
+              },
+              {
+                "id": "d",
+                "text": "Two ports, one for each direction of traffic"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "STP treats the Port-channel as one logical interface, which is one of the main reasons to bundle links.",
+            "difficulty": 1,
+            "tags": [
+              "etherchannel",
+              "lacp",
+              "pagp",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-etherchannel-protocol",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "Which statement about LACP is correct?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It exchanges LACPDUs periodically so the bundle stays in sync on both ends"
+              },
+              {
+                "id": "b",
+                "text": "It blocks the extra ports itself, the way STP does"
+              },
+              {
+                "id": "c",
+                "text": "It only sends frames during the initial negotiation and never again"
+              },
+              {
+                "id": "d",
+                "text": "It is a Cisco proprietary protocol and only runs between Cisco gear"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "LACP keeps sending its LACPDUs so a link that fails is detected and removed from the bundle without human intervention.",
+            "difficulty": 3,
+            "tags": [
+              "etherchannel",
+              "lacp",
+              "pagp",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-etherchannel-protocol",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "2 physical interfaces are already configured in bundle 1. Which command is applied to each physical interface to make them join that bundle?",
+            "options": [
+              {
+                "id": "a",
+                "text": "channel-group 1 mode active, followed by no shutdown"
+              },
+              {
+                "id": "b",
+                "text": "switchport mode trunk on each physical interface only"
+              },
+              {
+                "id": "c",
+                "text": "interface port-channel 1, followed by no shutdown"
+              },
+              {
+                "id": "d",
+                "text": "channel-protocol lacp on the physical interface"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The bundle is configured on the physical ports, which then inherit the port-channel configuration. The logical Port-channel interface comes into up once at least one member is up.",
+            "difficulty": 5,
+            "tags": [
+              "etherchannel",
+              "lacp",
+              "pagp",
+              "d2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-etherchannel-hash",
+      "topicId": "d2-etherchannel",
+      "domainId": "2.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-etherchannel-hash",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "Which load balancing method spreads traffic when all flows come from a single source server and only differ in the destination IP address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "dst-ip"
+              },
+              {
+                "id": "b",
+                "text": "src-mac"
+              },
+              {
+                "id": "c",
+                "text": "dst-mac"
+              },
+              {
+                "id": "d",
+                "text": "src-ip"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "When the source is a single host, hashing on src-ip or src-mac puts every flow on the same link; dst-ip spreads traffic across member links by destination IP.",
+            "difficulty": 1,
+            "tags": [
+              "etherchannel",
+              "load-balancing",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-etherchannel-hash",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "A switch bundles 8 GigabitEthernet links with LACP between two switches. What aggregate throughput can the logical link carry?",
+            "options": [
+              {
+                "id": "a",
+                "text": "64 Gbps, counting both directions of every link"
+              },
+              {
+                "id": "b",
+                "text": "16 Gbps, double the sum of the members"
+              },
+              {
+                "id": "c",
+                "text": "1 Gbps, the same as a single link"
+              },
+              {
+                "id": "d",
+                "text": "8 Gbps in total, shared across the member links"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The members act as one logical link, so the aggregate is the sum of the member speeds, not a multiple of it.",
+            "difficulty": 3,
+            "tags": [
+              "etherchannel",
+              "load-balancing",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-etherchannel-hash",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "An EtherChannel has four links, but every flow in the lab shares the same destination IP and the same destination port. Why is only one link being used?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The switch needs load-balance src-dst-ip to consider MAC addresses"
+              },
+              {
+                "id": "b",
+                "text": "The bundle is misconfigured and only the first link was enabled"
+              },
+              {
+                "id": "c",
+                "text": "The hash inputs are identical for every flow, so they all hash to the same member link"
+              },
+              {
+                "id": "d",
+                "text": "Only the first member of a bundle can ever carry traffic"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Load balancing is per flow, not per packet. If the hash inputs never change, every packet lands on the same member, and the fix is to diversify the source IPs and ports.",
+            "difficulty": 5,
+            "tags": [
+              "etherchannel",
+              "load-balancing",
+              "d2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-switch-mac-learning",
+      "topicId": "d2-etherchannel",
+      "domainId": "2.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-switch-mac-learning",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "Which frames does a switch always flood, regardless of what is in the MAC address table?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Only unknown unicast frames, since broadcast is tracked per VLAN"
+              },
+              {
+                "id": "b",
+                "text": "Only broadcast frames, since multicast is always tracked per port"
+              },
+              {
+                "id": "c",
+                "text": "Broadcast, multicast and unknown unicast frames, within the VLAN"
+              },
+              {
+                "id": "d",
+                "text": "Nothing, because flood entries are created in the MAC table"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "There is no table entry for those destinations, so they are flooded inside the VLAN. Known unicast goes to exactly one port.",
+            "difficulty": 1,
+            "tags": [
+              "mac-address-table",
+              "switching",
+              "flooding",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-switch-mac-learning",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "A switch has a static MAC entry for a server pointing to GigabitEthernet0/2. What does that entry guarantee?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Frames for that MAC are never learned or moved to another port"
+              },
+              {
+                "id": "b",
+                "text": "The entry expires after 300 seconds like a dynamic one"
+              },
+              {
+                "id": "c",
+                "text": "The switch floods every frame for that MAC inside the VLAN"
+              },
+              {
+                "id": "d",
+                "text": "The switch still relearns the MAC on whichever port it appears"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "Static entries do not age out and are not relearned, which is why they are used for servers whose port must stay known.",
+            "difficulty": 3,
+            "tags": [
+              "mac-address-table",
+              "switching",
+              "flooding",
+              "d2"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-switch-mac-learning",
+            "topicId": "d2-etherchannel",
+            "type": "single",
+            "stem": "A switch receives a frame on GigabitEthernet0/1 from a source MAC that is not in its MAC address table. What does the switch do?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Learns the source MAC on GigabitEthernet0/1 and floods the frame to the other ports of the VLAN"
+              },
+              {
+                "id": "b",
+                "text": "Learns the source MAC and floods the frame out of every port of every VLAN"
+              },
+              {
+                "id": "c",
+                "text": "Learns the source MAC only, and unicasts the frame back out GigabitEthernet0/1"
+              },
+              {
+                "id": "d",
+                "text": "Drops the frame because the source MAC is unknown"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "A source MAC is always learned from the incoming port, and an unknown destination is flooded inside the same VLAN, never back out the ingress port.",
+            "difficulty": 5,
+            "tags": [
+              "mac-address-table",
+              "switching",
+              "flooding",
+              "d2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-network",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-network",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Host 10.185.55.22 uses prefix /12. What is the network address of its subnet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.192.0.0"
+              },
+              {
+                "id": "b",
+                "text": "10.185.55.22"
+              },
+              {
+                "id": "c",
+                "text": "10.176.0.0"
+              },
+              {
+                "id": "d",
+                "text": "10.191.255.255"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The block is 2^20 addresses with the first 12 bits fixed; the network is 10.176.0.0/12.",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "network-address",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-network",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Host 10.10.192.121 uses prefix /20. What is the network address of its subnet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.10.208.0"
+              },
+              {
+                "id": "b",
+                "text": "10.10.192.0"
+              },
+              {
+                "id": "c",
+                "text": "10.10.191.255"
+              },
+              {
+                "id": "d",
+                "text": "10.10.207.255"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "The block is 2^12 addresses with the first 20 bits fixed; the network is 10.10.192.0/20.",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "network-address",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-network",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Host 172.29.62.117 uses prefix /28. What is the network address of its subnet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "172.29.62.111"
+              },
+              {
+                "id": "b",
+                "text": "172.29.62.128"
+              },
+              {
+                "id": "c",
+                "text": "172.29.62.127"
+              },
+              {
+                "id": "d",
+                "text": "172.29.62.112"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The block is 2^4 addresses with the first 28 bits fixed; the network is 172.29.62.112/28.",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "network-address",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-broadcast",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-broadcast",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What is the directed broadcast address of 10.96.0.0/12?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.111.255.255"
+              },
+              {
+                "id": "b",
+                "text": "10.112.0.0"
+              },
+              {
+                "id": "c",
+                "text": "10.96.0.0"
+              },
+              {
+                "id": "d",
+                "text": "10.127.255.255"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The broadcast is the last address of the block, one below the next network: 10.111.255.255.",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "broadcast",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-broadcast",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What is the directed broadcast address of 192.168.64.0/20?",
+            "options": [
+              {
+                "id": "a",
+                "text": "192.168.95.255"
+              },
+              {
+                "id": "b",
+                "text": "192.168.63.255"
+              },
+              {
+                "id": "c",
+                "text": "192.168.64.0"
+              },
+              {
+                "id": "d",
+                "text": "192.168.79.255"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The broadcast is the last address of the block, one below the next network: 192.168.79.255.",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "broadcast",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-broadcast",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What is the directed broadcast address of 10.170.221.0/28?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.170.220.255"
+              },
+              {
+                "id": "b",
+                "text": "10.170.221.16"
+              },
+              {
+                "id": "c",
+                "text": "10.170.221.15"
+              },
+              {
+                "id": "d",
+                "text": "10.170.221.0"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The broadcast is the last address of the block, one below the next network: 10.170.221.15.",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "broadcast",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-host-count",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-host-count",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "How many usable host addresses does 10.137.169.0/29 provide?",
+            "options": [
+              {
+                "id": "a",
+                "text": "5"
+              },
+              {
+                "id": "b",
+                "text": "8"
+              },
+              {
+                "id": "c",
+                "text": "6"
+              },
+              {
+                "id": "d",
+                "text": "12"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Subnet 10.137.169.0/29 has 8 addresses total; removing network and broadcast leaves 6 usable hosts (2^3 - 2).",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "host-count",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-host-count",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "How many usable host addresses does 10.102.44.64/26 provide?",
+            "options": [
+              {
+                "id": "a",
+                "text": "124"
+              },
+              {
+                "id": "b",
+                "text": "61"
+              },
+              {
+                "id": "c",
+                "text": "62"
+              },
+              {
+                "id": "d",
+                "text": "65"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Subnet 10.102.44.64/26 has 64 addresses total; removing network and broadcast leaves 62 usable hosts (2^6 - 2).",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "host-count",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-host-count",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "How many usable host addresses does 10.196.171.128/26 provide?",
+            "options": [
+              {
+                "id": "a",
+                "text": "65"
+              },
+              {
+                "id": "b",
+                "text": "64"
+              },
+              {
+                "id": "c",
+                "text": "61"
+              },
+              {
+                "id": "d",
+                "text": "62"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "Subnet 10.196.171.128/26 has 64 addresses total; removing network and broadcast leaves 62 usable hosts (2^6 - 2).",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "host-count",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-mask-from-prefix",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-mask-from-prefix",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Which dotted-decimal subnet mask corresponds to a /19 prefix?",
+            "options": [
+              {
+                "id": "a",
+                "text": "255.255.128.0"
+              },
+              {
+                "id": "b",
+                "text": "255.255.224.0"
+              },
+              {
+                "id": "c",
+                "text": "255.255.240.0"
+              },
+              {
+                "id": "d",
+                "text": "255.255.192.0"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "A /19 prefix has 19 leading 1-bits, giving the mask 255.255.224.0.",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "mask",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-mask-from-prefix",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Which dotted-decimal subnet mask corresponds to a /15 prefix?",
+            "options": [
+              {
+                "id": "a",
+                "text": "255.248.0.0"
+              },
+              {
+                "id": "b",
+                "text": "255.254.0.0"
+              },
+              {
+                "id": "c",
+                "text": "255.252.0.0"
+              },
+              {
+                "id": "d",
+                "text": "255.255.0.0"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "A /15 prefix has 15 leading 1-bits, giving the mask 255.254.0.0.",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "mask",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-mask-from-prefix",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Which dotted-decimal subnet mask corresponds to a /21 prefix?",
+            "options": [
+              {
+                "id": "a",
+                "text": "255.255.248.0"
+              },
+              {
+                "id": "b",
+                "text": "255.255.254.0"
+              },
+              {
+                "id": "c",
+                "text": "255.255.252.0"
+              },
+              {
+                "id": "d",
+                "text": "255.255.240.0"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "A /21 prefix has 21 leading 1-bits, giving the mask 255.255.248.0.",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "mask",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-wildcard",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-wildcard",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What wildcard mask would an access list use to match hosts in the /29 range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "0.0.0.15"
+              },
+              {
+                "id": "b",
+                "text": "255.255.255.248"
+              },
+              {
+                "id": "c",
+                "text": "0.0.0.7"
+              },
+              {
+                "id": "d",
+                "text": "0.0.0.3"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The wildcard is the inverse of the mask: for /29 it is 0.0.0.7 (the mask is 255.255.255.248).",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "wildcard",
+              "acos",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-wildcard",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What wildcard mask would an access list use to match hosts in the /20 range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "0.0.31.255"
+              },
+              {
+                "id": "b",
+                "text": "0.0.7.255"
+              },
+              {
+                "id": "c",
+                "text": "0.0.15.255"
+              },
+              {
+                "id": "d",
+                "text": "255.255.240.0"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The wildcard is the inverse of the mask: for /20 it is 0.0.15.255 (the mask is 255.255.240.0).",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "wildcard",
+              "acos",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-wildcard",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "What wildcard mask would an access list use to match hosts in the /26 range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "0.0.0.63"
+              },
+              {
+                "id": "b",
+                "text": "0.0.0.31"
+              },
+              {
+                "id": "c",
+                "text": "0.0.0.127"
+              },
+              {
+                "id": "d",
+                "text": "255.255.255.192"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The wildcard is the inverse of the mask: for /26 it is 0.0.0.63 (the mask is 255.255.255.192).",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "wildcard",
+              "acos",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-subnet-flsm",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-subnet-flsm",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "The block 172.18.154.0/23 is split into 2 equal subnets (FLSM). How many usable host addresses does each subnet carry?",
+            "options": [
+              {
+                "id": "a",
+                "text": "512"
+              },
+              {
+                "id": "b",
+                "text": "254"
+              },
+              {
+                "id": "c",
+                "text": "256"
+              },
+              {
+                "id": "d",
+                "text": "126"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Splitting /23 into 2 equal subnets gives /24 subnets; each has 2^8 - 2 = 254 usable hosts.",
+            "difficulty": 1,
+            "tags": [
+              "subnet",
+              "flsm",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-subnet-flsm",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "The block 172.19.74.0/23 is split into 16 equal subnets (FLSM). How many usable host addresses does each subnet carry?",
+            "options": [
+              {
+                "id": "a",
+                "text": "254"
+              },
+              {
+                "id": "b",
+                "text": "30"
+              },
+              {
+                "id": "c",
+                "text": "512"
+              },
+              {
+                "id": "d",
+                "text": "510"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Splitting /23 into 16 equal subnets gives /27 subnets; each has 2^5 - 2 = 30 usable hosts.",
+            "difficulty": 3,
+            "tags": [
+              "subnet",
+              "flsm",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-subnet-flsm",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "The block 172.24.140.0/23 is split into 8 equal subnets (FLSM). How many usable host addresses does each subnet carry?",
+            "options": [
+              {
+                "id": "a",
+                "text": "254"
+              },
+              {
+                "id": "b",
+                "text": "64"
+              },
+              {
+                "id": "c",
+                "text": "62"
+              },
+              {
+                "id": "d",
+                "text": "32"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Splitting /23 into 8 equal subnets gives /26 subnets; each has 2^6 - 2 = 62 usable hosts.",
+            "difficulty": 5,
+            "tags": [
+              "subnet",
+              "flsm",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-routing-summarize",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-routing-summarize",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Router R1 knows routes to 192.168.134.0/25, 192.168.134.128/25, 192.168.135.0/25, 192.168.135.128/25 through the same next hop. Which summarised network should R1 advertise?",
+            "options": [
+              {
+                "id": "a",
+                "text": "192.168.134.128/25"
+              },
+              {
+                "id": "b",
+                "text": "192.168.136.0/23"
+              },
+              {
+                "id": "c",
+                "text": "192.168.134.0/23"
+              },
+              {
+                "id": "d",
+                "text": "192.168.134.0/25"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The 4 blocks are contiguous and aligned inside 192.168.134.0/23, so the most specific route that covers all of them is 192.168.134.0/23.",
+            "difficulty": 1,
+            "tags": [
+              "routing",
+              "summarisation",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-routing-summarize",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Router R1 knows routes to 10.49.88.0/23, 10.49.90.0/23 through the same next hop. Which summarised network should R1 advertise?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.49.92.0/22"
+              },
+              {
+                "id": "b",
+                "text": "10.49.84.0/22"
+              },
+              {
+                "id": "c",
+                "text": "10.49.88.0/23"
+              },
+              {
+                "id": "d",
+                "text": "10.49.88.0/22"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The 2 blocks are contiguous and aligned inside 10.49.88.0/22, so the most specific route that covers all of them is 10.49.88.0/22.",
+            "difficulty": 3,
+            "tags": [
+              "routing",
+              "summarisation",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-routing-summarize",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "Router R1 knows routes to 192.168.52.0/23, 192.168.54.0/23 through the same next hop. Which summarised network should R1 advertise?",
+            "options": [
+              {
+                "id": "a",
+                "text": "192.168.48.0/22"
+              },
+              {
+                "id": "b",
+                "text": "192.168.52.0/23"
+              },
+              {
+                "id": "c",
+                "text": "192.168.52.0/22"
+              },
+              {
+                "id": "d",
+                "text": "192.168.56.0/22"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The 2 blocks are contiguous and aligned inside 192.168.52.0/22, so the most specific route that covers all of them is 192.168.52.0/22.",
+            "difficulty": 5,
+            "tags": [
+              "routing",
+              "summarisation",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-routing-lp-match",
+      "topicId": "d3-static-routing",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-routing-lp-match",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "R1 routes 10.20.30.100. Which next hop wins, considering the routing table below?\n0.0.0.0/0 -> 10.0.0.1\n10.20.0.0/16 -> 10.0.0.2\n10.20.30.0/24 -> 10.0.0.3\n10.20.30.64/26 -> 10.0.0.4",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.0.0.3"
+              },
+              {
+                "id": "b",
+                "text": "10.0.0.1"
+              },
+              {
+                "id": "c",
+                "text": "10.0.0.2"
+              },
+              {
+                "id": "d",
+                "text": "10.0.0.4"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "10.20.30.100 falls inside 10.20.30.64/26 (range .64-.127), which is more specific than /24, /16 and /0.",
+            "difficulty": 1,
+            "tags": [
+              "routing",
+              "longest-prefix",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-routing-lp-match",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "R1 routes 192.168.55.1. Which next hop wins, considering the routing table below?\n0.0.0.0/0 -> 10.0.0.254\n192.168.0.0/16 -> 10.0.0.1",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.0.0.254"
+              },
+              {
+                "id": "b",
+                "text": "10.0.0.253"
+              },
+              {
+                "id": "c",
+                "text": "Packet is dropped (no matching route)"
+              },
+              {
+                "id": "d",
+                "text": "10.0.0.1"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "192.168.55.1 is within 192.168.0.0/16, whose prefix is longer than the default route, so the next hop is 10.0.0.1.",
+            "difficulty": 3,
+            "tags": [
+              "routing",
+              "longest-prefix",
+              "ipv4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-routing-lp-match",
+            "topicId": "d3-static-routing",
+            "type": "single",
+            "stem": "R1 routes 10.20.30.100. Which next hop wins, considering the routing table below?\n0.0.0.0/0 -> 10.0.0.1\n10.20.0.0/16 -> 10.0.0.2\n10.20.30.0/24 -> 10.0.0.3\n10.20.30.64/26 -> 10.0.0.4",
+            "options": [
+              {
+                "id": "a",
+                "text": "10.0.0.2"
+              },
+              {
+                "id": "b",
+                "text": "10.0.0.1"
+              },
+              {
+                "id": "c",
+                "text": "10.0.0.4"
+              },
+              {
+                "id": "d",
+                "text": "Packet is dropped (no matching route)"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "10.20.30.100 falls inside 10.20.30.64/26 (range .64-.127), which is more specific than /24, /16 and /0.",
+            "difficulty": 5,
+            "tags": [
+              "routing",
+              "longest-prefix",
+              "ipv4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-ospf-cost",
+      "topicId": "d3-ospf",
+      "domainId": "3.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-ospf-cost",
+            "topicId": "d3-ospf",
+            "type": "single",
+            "stem": "A router runs OSPF (reference-bandwidth 100 Mbps) on a 10 Mbps link. What is its OSPF interface cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "10"
+              },
+              {
+                "id": "b",
+                "text": "1000"
+              },
+              {
+                "id": "c",
+                "text": "1"
+              },
+              {
+                "id": "d",
+                "text": "64"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "OSPF cost = floor(100,000 kbps / 10,000 kbps) with a minimum of 1 = 10.",
+            "difficulty": 1,
+            "tags": [
+              "ospf",
+              "cost",
+              "routing",
+              "d3"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-ospf-cost",
+            "topicId": "d3-ospf",
+            "type": "single",
+            "stem": "A router runs OSPF (reference-bandwidth 100 Mbps) on a 1 Gbps link. What is its OSPF interface cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "100"
+              },
+              {
+                "id": "b",
+                "text": "1"
+              },
+              {
+                "id": "c",
+                "text": "10"
+              },
+              {
+                "id": "d",
+                "text": "1000"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "OSPF cost = floor(100,000 kbps / 1,000,000 kbps) with a minimum of 1 = 1.",
+            "difficulty": 3,
+            "tags": [
+              "ospf",
+              "cost",
+              "routing",
+              "d3"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-ospf-cost",
+            "topicId": "d3-ospf",
+            "type": "single",
+            "stem": "A router runs OSPF (reference-bandwidth 10000 Mbps) on a 10 Gbps link. What is its OSPF interface cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1562"
+              },
+              {
+                "id": "b",
+                "text": "10"
+              },
+              {
+                "id": "c",
+                "text": "1000"
+              },
+              {
+                "id": "d",
+                "text": "1"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "OSPF cost = floor(10,000,000 kbps / 10,000,000 kbps) with a minimum of 1 = 1.",
+            "difficulty": 5,
+            "tags": [
+              "ospf",
+              "cost",
+              "routing",
+              "d3"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-nat-pat",
+      "topicId": "d4-nat",
+      "domainId": "4.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-nat-pat",
+            "topicId": "d4-nat",
+            "type": "single",
+            "stem": "An inside host at 192.168.1.10:51000 reaches a server and appears as 203.0.113.5:40001. Which address is the inside global address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The router inside interface address"
+              },
+              {
+                "id": "b",
+                "text": "192.168.1.10"
+              },
+              {
+                "id": "c",
+                "text": "The address of the server being reached"
+              },
+              {
+                "id": "d",
+                "text": "203.0.113.5"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The inside global address is how the inside host is seen by the outside world, which is the translated public address 203.0.113.5. 192.168.1.10 is the inside local address.",
+            "difficulty": 1,
+            "tags": [
+              "nat",
+              "pat",
+              "overload",
+              "d4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-nat-pat",
+            "topicId": "d4-nat",
+            "type": "single",
+            "stem": "A router performs PAT (overload) with a single public IPv4 address. Can 360 inside hosts reach the Internet at the same time?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Only with a dedicated interface per host"
+              },
+              {
+                "id": "b",
+                "text": "Only for DNS traffic; other hosts are blocked"
+              },
+              {
+                "id": "c",
+                "text": "No - each inside host needs its own public address"
+              },
+              {
+                "id": "d",
+                "text": "Yes - many inside hosts share the public address using different source ports"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "PAT multiplexes many inside hosts onto one public address by rewriting the source port, so hundreds of hosts can share a single address (up to roughly 65,536 concurrent flows).",
+            "difficulty": 3,
+            "tags": [
+              "nat",
+              "pat",
+              "overload",
+              "d4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-nat-pat",
+            "topicId": "d4-nat",
+            "type": "single",
+            "stem": "An inside host at 192.168.1.10:51000 reaches a server and appears as 203.0.113.5:40001. Which address is the inside global address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "203.0.113.5"
+              },
+              {
+                "id": "b",
+                "text": "The router inside interface address"
+              },
+              {
+                "id": "c",
+                "text": "The address of the server being reached"
+              },
+              {
+                "id": "d",
+                "text": "192.168.1.10"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "The inside global address is how the inside host is seen by the outside world, which is the translated public address 203.0.113.5. 192.168.1.10 is the inside local address.",
+            "difficulty": 5,
+            "tags": [
+              "nat",
+              "pat",
+              "overload",
+              "d4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-dhcp-dora",
+      "topicId": "d4-dhcp-dns",
+      "domainId": "4.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-dhcp-dora",
+            "topicId": "d4-dhcp-dns",
+            "type": "ordered",
+            "stem": "A client on VLAN 20 has no local DHCP server, so its default gateway relays the exchange to a remote server. Order the four messages that cross that link, from first to last.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Offer"
+              },
+              {
+                "id": "b",
+                "text": "Request"
+              },
+              {
+                "id": "c",
+                "text": "Acknowledge"
+              },
+              {
+                "id": "d",
+                "text": "Discover"
+              }
+            ],
+            "correct": [
+              "d",
+              "a",
+              "b",
+              "c"
+            ],
+            "explanation": "The relay forwards the same D-O-R-A sequence. It sets giaddr so the server returns the offer to the relay, then unicasts the Offer and Acknowledge back to the client.",
+            "difficulty": 1,
+            "tags": [
+              "dhcp",
+              "dora",
+              "d4"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-dhcp-dora",
+            "topicId": "d4-dhcp-dns",
+            "type": "ordered",
+            "stem": "Order the four states a DHCP client moves through over the life of one lease, from first to last.",
+            "options": [
+              {
+                "id": "a",
+                "text": "BOUND"
+              },
+              {
+                "id": "b",
+                "text": "SELECTING"
+              },
+              {
+                "id": "c",
+                "text": "REBINDING"
+              },
+              {
+                "id": "d",
+                "text": "RENEWING"
+              }
+            ],
+            "correct": [
+              "b",
+              "a",
+              "d",
+              "c"
+            ],
+            "explanation": "The client starts in SELECTING, becomes BOUND when it accepts an offer, enters RENEWING at 50% of the lease (T1) to unicast the server, and falls back to REBINDING at 87.5% (T2) to broadcast to any server.",
+            "difficulty": 3,
+            "tags": [
+              "dhcp",
+              "dora",
+              "d4"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-dhcp-dora",
+            "topicId": "d4-dhcp-dns",
+            "type": "ordered",
+            "stem": "Order the four steps of a recursive DNS lookup, from the moment a host resolves a name until it receives the answer.",
+            "options": [
+              {
+                "id": "a",
+                "text": "The root server refers to the TLD servers"
+              },
+              {
+                "id": "b",
+                "text": "The stub resolver queries its local DNS server"
+              },
+              {
+                "id": "c",
+                "text": "The local DNS server queries a root server"
+              },
+              {
+                "id": "d",
+                "text": "The authoritative server answers with the record"
+              }
+            ],
+            "correct": [
+              "b",
+              "c",
+              "a",
+              "d"
+            ],
+            "explanation": "The local DNS server walks the hierarchy for the client: root first, then the TLD servers, then the authoritative server that holds the record, and it caches the answer before replying to the stub.",
+            "difficulty": 5,
+            "tags": [
+              "dhcp",
+              "dora",
+              "d4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-acl-evaluation",
+      "topicId": "d5-acls",
+      "domainId": "5.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-acl-evaluation",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "The interface applies this ACL to a source 10.0.0.55 to 8.8.8.8:\n1. permit ip 10.0.0.0 0.0.0.255 any\n2. deny ip any any\nWhat happens to the packet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "permit - matches the first ACE"
+              },
+              {
+                "id": "b",
+                "text": "deny - blocked unless return traffic is explicitly permitted first"
+              },
+              {
+                "id": "c",
+                "text": "no match - ACLs do not apply to this traffic"
+              },
+              {
+                "id": "d",
+                "text": "permit - allowed by default when no explicit rule matches"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "Late processor ACE order matters: 10.0.0.55 is within 10.0.0.0/24, so the first ACE permits it and the deny is never evaluated.",
+            "difficulty": 1,
+            "tags": [
+              "acl",
+              "security",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-acl-evaluation",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "The interface applies this ACL to a ICMP echo request (ping) from 10.0.0.10:\n1. permit icmp any any echo-reply\n2. deny icmp any any\nWhat happens to the packet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "permit - allowed by default when no explicit rule matches"
+              },
+              {
+                "id": "b",
+                "text": "deny - only echo-reply is permitted, not echo request"
+              },
+              {
+                "id": "c",
+                "text": "deny - dropped by the implicit deny at the end"
+              },
+              {
+                "id": "d",
+                "text": "permit only on the inbound direction"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Line 1 only matches echo-reply packets; an outbound or inbound echo request falls through to line 2 (deny icmp any any).",
+            "difficulty": 3,
+            "tags": [
+              "acl",
+              "security",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-acl-evaluation",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "The interface applies this ACL to a source 172.16.30.5 to 1.1.1.1:\n1. permit ip 172.16.10.0 0.0.0.255 any\n2. permit ip 172.16.20.0 0.0.0.255 any\nWhat happens to the packet?",
+            "options": [
+              {
+                "id": "a",
+                "text": "no match - ACLs do not apply to this traffic"
+              },
+              {
+                "id": "b",
+                "text": "permit - allowed by default when no explicit rule matches"
+              },
+              {
+                "id": "c",
+                "text": "deny - blocked unless return traffic is explicitly permitted first"
+              },
+              {
+                "id": "d",
+                "text": "deny - dropped by the implicit deny at the end"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "Every Cisco ACL ends with an implicit deny ip any any; since 172.16.30.5 matches neither /24 permit, it is dropped.",
+            "difficulty": 5,
+            "tags": [
+              "acl",
+              "security",
+              "d5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-port-security",
+      "topicId": "d5-acls",
+      "domainId": "5.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-port-security",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "A switchport is configured with port security maximum 3 and violation mode protect. What happens when 4 different MAC addresses are seen on the port?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The extra MACs are learned and forwarded normally"
+              },
+              {
+                "id": "b",
+                "text": "The switch traps, increments the counter and disables the port"
+              },
+              {
+                "id": "c",
+                "text": "The port is disabled and moves to the error-disabled state"
+              },
+              {
+                "id": "d",
+                "text": "Frames from the unknown MACs are dropped silently and the port stays up"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "Protect is the quietest mode: unknown addresses are dropped without a trap or counter increment, and the port stays up.",
+            "difficulty": 1,
+            "tags": [
+              "port-security",
+              "switch",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-port-security",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "A switchport has port security with maximum 2 and no explicit violation action configured. A MAC address above the maximum is seen on it. What happens?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The port is disabled and moves to the error-disabled state"
+              },
+              {
+                "id": "b",
+                "text": "The switch learns the extra MAC and keeps forwarding"
+              },
+              {
+                "id": "c",
+                "text": "The port is placed in the STP blocking state"
+              },
+              {
+                "id": "d",
+                "text": "The extra MAC is dropped and the port stays up"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "With no violation action configured the default is shutdown, so the port is disabled and reported as error-disabled.",
+            "difficulty": 3,
+            "tags": [
+              "port-security",
+              "switch",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-port-security",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "An access port goes into the error-disabled state after a port security violation. What brings it back without manual intervention?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Clearing the MAC address table"
+              },
+              {
+                "id": "b",
+                "text": "errdisable recovery configured for the cause and governed by errdisable recovery interval"
+              },
+              {
+                "id": "c",
+                "text": "Rebooting the switch"
+              },
+              {
+                "id": "d",
+                "text": "Waiting for the STP topology change"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Error-disabled ports recover automatically only when errdisable recovery is enabled for that cause (such as psecure-violation) and the timer set by errdisable recovery interval expires (300 seconds by default), or manually with shutdown and no shutdown on the interface.",
+            "difficulty": 5,
+            "tags": [
+              "port-security",
+              "switch",
+              "d5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-vlan-hopping",
+      "topicId": "d5-acls",
+      "domainId": "5.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-vlan-hopping",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "A trunk has native VLAN 10 on one switch and native VLAN 20 on the other while running PVST+. What does PVST+ do when it detects the mismatch?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It disables the entire trunk link permanently"
+              },
+              {
+                "id": "b",
+                "text": "It automatically rewrites both switches to use VLAN 10 as native"
+              },
+              {
+                "id": "c",
+                "text": "It falls back to VLAN 1 for untagged traffic without logging anything"
+              },
+              {
+                "id": "d",
+                "text": "It detects a PVID inconsistency and blocks the mismatched VLANs on the trunk until both ends match"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "PVST+ sends per-VLAN BPDUs carrying the VLAN ID; when a native VLAN mismatch is detected, it places the affected VLANs into a PVID-inconsistent (blocked) state to prevent cross-VLAN loops.",
+            "difficulty": 1,
+            "tags": [
+              "acl",
+              "vlan",
+              "security",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-vlan-hopping",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "A frame arrives on a trunk port with two 802.1Q tags. What does this indicate?",
+            "options": [
+              {
+                "id": "a",
+                "text": "An STP topology change notification"
+              },
+              {
+                "id": "b",
+                "text": "A malformed ARP request that should be ignored"
+              },
+              {
+                "id": "c",
+                "text": "A double-tagging attempt, since a normal trunk carries at most one tag"
+              },
+              {
+                "id": "d",
+                "text": "A QinQ service carrying two customer VLANs"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "A standard 802.1Q trunk adds one tag. Two stacked tags are the double-tagging technique used to hop between VLANs.",
+            "difficulty": 3,
+            "tags": [
+              "acl",
+              "vlan",
+              "security",
+              "d5"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-vlan-hopping",
+            "topicId": "d5-acls",
+            "type": "single",
+            "stem": "Which configuration change best reduces the risk of VLAN hopping on a trunk?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Use an unused native VLAN, shut unused ports and enable the VLAN tagging protection"
+              },
+              {
+                "id": "b",
+                "text": "Enable port security with a maximum of 1 on the trunk"
+              },
+              {
+                "id": "c",
+                "text": "Change the native VLAN to VLAN 1 and allow it on all access ports"
+              },
+              {
+                "id": "d",
+                "text": "Disable STP on the trunk so no port is ever blocked"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "Native VLAN, unused port shutdown and tagging protection (where the platform supports it, such as MAC hardening) are the standard VLAN hopping mitigations.",
+            "difficulty": 5,
+            "tags": [
+              "acl",
+              "vlan",
+              "security",
+              "d5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-json-parse",
+      "topicId": "d6-sdn-automation",
+      "domainId": "6.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-json-parse",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Given this JSON document, what is the first port in the list?\n{\"vlan\":400,\"ports\":[\"Gi0/1\",\"Gi0/2\"],\"voice\":true,\"untagged\":40}",
+            "options": [
+              {
+                "id": "a",
+                "text": "40"
+              },
+              {
+                "id": "b",
+                "text": "400"
+              },
+              {
+                "id": "c",
+                "text": "Gi0/1"
+              },
+              {
+                "id": "d",
+                "text": "\"Gi0/1\""
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The array \"ports\" lists its entries in order, and the first is Gi0/1.",
+            "difficulty": 1,
+            "tags": [
+              "json",
+              "automation",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-json-parse",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Given this JSON document, what is the number of interfaces?\n{\"name\":\"R1\",\"interfaces\":2,\"osi\":{\"model\":[\"physical\",\"data-link\",\"network\",\"transport\",\"session\",\"presentation\",\"application\"]}}",
+            "options": [
+              {
+                "id": "a",
+                "text": "\"2\""
+              },
+              {
+                "id": "b",
+                "text": "2"
+              },
+              {
+                "id": "c",
+                "text": "3"
+              },
+              {
+                "id": "d",
+                "text": "true"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "The field \"interfaces\" has value 2 in the root object.",
+            "difficulty": 3,
+            "tags": [
+              "json",
+              "automation",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-json-parse",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Given this JSON document, what is the number of interfaces?\n{\"name\":\"R1\",\"interfaces\":2,\"osi\":{\"model\":[\"physical\",\"data-link\",\"network\",\"transport\",\"session\",\"presentation\",\"application\"]}}",
+            "options": [
+              {
+                "id": "a",
+                "text": "\"2\""
+              },
+              {
+                "id": "b",
+                "text": "3"
+              },
+              {
+                "id": "c",
+                "text": "2"
+              },
+              {
+                "id": "d",
+                "text": "R1"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "The field \"interfaces\" has value 2 in the root object.",
+            "difficulty": 5,
+            "tags": [
+              "json",
+              "automation",
+              "d6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-rest-method",
+      "topicId": "d6-sdn-automation",
+      "domainId": "6.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-rest-method",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Which HTTP method should a REST client use to fetch a list of all interfaces from a RESTCONF endpoint?",
+            "options": [
+              {
+                "id": "a",
+                "text": "PATCH"
+              },
+              {
+                "id": "b",
+                "text": "HEAD"
+              },
+              {
+                "id": "c",
+                "text": "GET"
+              },
+              {
+                "id": "d",
+                "text": "PUT"
+              }
+            ],
+            "correct": [
+              "c"
+            ],
+            "explanation": "Reading operational or configuration state in RESTCONF uses the idempotent GET method.",
+            "difficulty": 1,
+            "tags": [
+              "rest",
+              "http",
+              "automation",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-rest-method",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Which HTTP method should a REST client use to delete an ACL entry exposed at its own RESTCONF URI?",
+            "options": [
+              {
+                "id": "a",
+                "text": "PUT"
+              },
+              {
+                "id": "b",
+                "text": "GET"
+              },
+              {
+                "id": "c",
+                "text": "POST"
+              },
+              {
+                "id": "d",
+                "text": "DELETE"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "Removing a specific resource by URI in RESTCONF maps to HTTP DELETE.",
+            "difficulty": 3,
+            "tags": [
+              "rest",
+              "http",
+              "automation",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-rest-method",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Which HTTP method should a REST client use to fetch a list of all interfaces from a RESTCONF endpoint?",
+            "options": [
+              {
+                "id": "a",
+                "text": "POST"
+              },
+              {
+                "id": "b",
+                "text": "GET"
+              },
+              {
+                "id": "c",
+                "text": "HEAD"
+              },
+              {
+                "id": "d",
+                "text": "PATCH"
+              }
+            ],
+            "correct": [
+              "b"
+            ],
+            "explanation": "Reading operational or configuration state in RESTCONF uses the idempotent GET method.",
+            "difficulty": 5,
+            "tags": [
+              "rest",
+              "http",
+              "automation",
+              "d6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-automation-roles",
+      "topicId": "d6-sdn-automation",
+      "domainId": "6.0",
+      "draws": [
+        {
+          "difficulty": 1,
+          "question": {
+            "generatorId": "gen-automation-roles",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "Which configuration management tool organises procedural Ruby configuration files into \"cookbooks\" and \"recipes\"?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chef"
+              },
+              {
+                "id": "b",
+                "text": "Ansible"
+              },
+              {
+                "id": "c",
+                "text": "RESTCONF"
+              },
+              {
+                "id": "d",
+                "text": "Puppet"
+              }
+            ],
+            "correct": [
+              "a"
+            ],
+            "explanation": "Chef uses a pull-based client/server architecture where desired configuration is written in Ruby recipes grouped into cookbooks.",
+            "difficulty": 1,
+            "tags": [
+              "automation",
+              "config-management",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 3,
+          "question": {
+            "generatorId": "gen-automation-roles",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "How do Puppet and Chef typically apply configuration updates to managed nodes by default?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Multicast model - the controller broadcasts JSON over UDP"
+              },
+              {
+                "id": "b",
+                "text": "Push model - the server opens an SSH session without any agent installed"
+              },
+              {
+                "id": "c",
+                "text": "SNMP trap model - nodes only update when an SNMPv1 trap arrives"
+              },
+              {
+                "id": "d",
+                "text": "Pull model - an agent on the node periodically polls the central server"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "Both Puppet and Chef default to a pull model with an installed agent, whereas Ansible defaults to an agentless push model.",
+            "difficulty": 3,
+            "tags": [
+              "automation",
+              "config-management",
+              "d6"
+            ]
+          }
+        },
+        {
+          "difficulty": 5,
+          "question": {
+            "generatorId": "gen-automation-roles",
+            "topicId": "d6-sdn-automation",
+            "type": "single",
+            "stem": "In a controller-based SDN architecture (such as Cisco DNA Center), which interface sits between the controller and the network devices?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Northbound interface (NBI), using REST APIs"
+              },
+              {
+                "id": "b",
+                "text": "East-west interface, using BGP EVPN only"
+              },
+              {
+                "id": "c",
+                "text": "Console serial interface, using RS-232"
+              },
+              {
+                "id": "d",
+                "text": "Southbound interface (SBI), using protocols such as NETCONF, OpenFlow or OpFlex"
+              }
+            ],
+            "correct": [
+              "d"
+            ],
+            "explanation": "The southbound interface connects the SDN controller down to the data-plane switches and routers; the northbound interface exposes REST APIs upward to applications.",
+            "difficulty": 5,
+            "tags": [
+              "automation",
+              "config-management",
+              "d6"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "poolSize": 353,
+    "itemIds": [
+      {
+        "id": "gen-protocol-transport#0",
+        "domainId": "1.0",
+        "type": "multi",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-osi-layer#5",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-switch-mac-learning#5",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-routing-lp-match#0",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "authored:q-dora-order",
+        "domainId": "4.0",
+        "type": "ordered",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-nat-pat#5",
+        "domainId": "4.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-port-security#0",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "authored:q-put-vs-patch",
+        "domainId": "6.0",
+        "type": "multi",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-json-parse#0",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-protocol-transport#5",
+        "domainId": "1.0",
+        "type": "multi",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-protocol-port#0",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-stp-cost#10",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-routing-summarize#0",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-dhcp-dora#6",
+        "domainId": "4.0",
+        "type": "ordered",
+        "difficulty": 2
+      },
+      {
+        "id": "authored:q-apipa-failure",
+        "domainId": "4.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-vlan-hopping#10",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-json-parse#1",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-protocol-transport#1",
+        "domainId": "1.0",
+        "type": "multi",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-osi-layer#6",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-switch-mac-learning#10",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-subnet-mask-from-prefix#10",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-dhcp-dora#7",
+        "domainId": "4.0",
+        "type": "ordered",
+        "difficulty": 3
+      },
+      {
+        "id": "authored:q-pat-practical",
+        "domainId": "4.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "authored:q-acl-order",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-rest-method#6",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "authored:q-udp-protocols",
+        "domainId": "1.0",
+        "type": "multi",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-binary-decimal#6",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-etherchannel-protocol#11",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-subnet-host-count#11",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-dhcp-dora#8",
+        "domainId": "4.0",
+        "type": "ordered",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-nat-pat#3",
+        "domainId": "4.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-port-security#11",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-json-parse#7",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-protocol-port#6",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-etherchannel-hash#1",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-subnet-mask-from-prefix#6",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-dhcp-dora#0",
+        "domainId": "4.0",
+        "type": "ordered",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-nat-pat#9",
+        "domainId": "4.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-port-security#1",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-automation-roles#7",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-protocol-port#1",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-switch-mac-learning#1",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-routing-lp-match#1",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-vlan-hopping#11",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-json-parse#8",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-osi-layer#2",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-etherchannel-hash#11",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-subnet-broadcast#11",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-acl-evaluation#2",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-automation-roles#8",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-osi-layer#7",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-etherchannel-protocol#1",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-ospf-cost#6",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-port-security#2",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-rest-method#4",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-private-range#7",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-vlan-length#2",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-ospf-cost#1",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 2
+      },
+      {
+        "id": "gen-acl-evaluation#7",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-rest-method#9",
+        "domainId": "6.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-private-range#2",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "authored:q-native-vlan",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-ospf-cost#7",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-vlan-hopping#8",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-private-range#8",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-etherchannel-protocol#2",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-subnet-mask-from-prefix#2",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-port-security#8",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-binary-decimal#3",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-etherchannel-protocol#7",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-subnet-network#2",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-port-security#3",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-private-range-size#3",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-etherchannel-protocol#3",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-ospf-cost#2",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-acl-evaluation#3",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-protocol-port#3",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-switch-mac-learning#8",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-broadcast#7",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-vlan-hopping#4",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-protocol-port#4",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-etherchannel-hash#8",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-wildcard#7",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 3
+      },
+      {
+        "id": "gen-acl-evaluation#5",
+        "domainId": "5.0",
+        "type": "single",
+        "difficulty": 1
+      },
+      {
+        "id": "gen-binary-decimal#4",
+        "domainId": "1.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-vlan-length#3",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-flsm#3",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-stp-cost#8",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-host-count#3",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-stp-cost#4",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-subnet-host-count#8",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-etherchannel-protocol#4",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-subnet-mask-from-prefix#8",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-etherchannel-hash#4",
+        "domainId": "2.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-subnet-wildcard#8",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-network#8",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 4
+      },
+      {
+        "id": "gen-subnet-host-count#4",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-subnet-mask-from-prefix#9",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-subnet-flsm#9",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 5
+      },
+      {
+        "id": "gen-routing-lp-match#4",
+        "domainId": "3.0",
+        "type": "single",
+        "difficulty": 5
+      }
+    ],
+    "scored": {
+      "count": 100,
+      "correct": 86,
+      "withDomain": [
+        {
+          "domainId": "1.0",
+          "total": 20,
+          "correct": 18,
+          "accuracy": 0.9
+        },
+        {
+          "domainId": "2.0",
+          "total": 20,
+          "correct": 16,
+          "accuracy": 0.8
+        },
+        {
+          "domainId": "3.0",
+          "total": 25,
+          "correct": 18,
+          "accuracy": 0.72
+        },
+        {
+          "domainId": "4.0",
+          "total": 10,
+          "correct": 10,
+          "accuracy": 1
+        },
+        {
+          "domainId": "5.0",
+          "total": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333
+        },
+        {
+          "domainId": "6.0",
+          "total": 10,
+          "correct": 10,
+          "accuracy": 1
+        }
+      ],
+      "rawScore": 0.86,
+      "scaledScore": 902,
+      "passed": true,
+      "cutoff": 825
+    }
+  },
+  "plan": {
+    "days": [],
+    "allocation": [
+      {
+        "minutes": 0
+      },
+      {
+        "minutes": 0
+      },
+      {
+        "minutes": 0
+      },
+      {
+        "minutes": 0
+      },
+      {
+        "minutes": 0
+      },
+      {
+        "minutes": 0
+      }
+    ],
+    "learningMinutes": 0,
+    "studyDays": 0,
+    "examDays": 0,
+    "dailyMinutes": 60
+  },
+  "readiness": {
+    "score": null,
+    "weightedAccuracy": 0.6759999999999999,
+    "coverage": null,
+    "recencyFactor": 0.9672161004820059,
+    "mockFactor": 0.7214285714285714
+  },
+  "fsrsSteps": [
+    {
+      "grade": 2,
+      "at": "2026-01-01T00:00:00.000Z",
+      "scheduledDays": 0,
+      "persisted": "{\"due\":1767226200000,\"stability\":2.3065,\"difficulty\":2.11810397,\"elapsed_days\":0,\"scheduled_days\":0,\"learning_steps\":1,\"reps\":1,\"lapses\":0,\"state\":1,\"last_review\":1767225600000}"
+    },
+    {
+      "grade": 2,
+      "at": "2026-01-01T00:15:00.000Z",
+      "scheduledDays": 2,
+      "persisted": "{\"due\":1767399300000,\"stability\":2.3065,\"difficulty\":2.11121424,\"elapsed_days\":0,\"scheduled_days\":2,\"learning_steps\":0,\"reps\":2,\"lapses\":0,\"state\":2,\"last_review\":1767226500000}"
+    },
+    {
+      "grade": 3,
+      "at": "2026-01-04T00:00:00.000Z",
+      "scheduledDays": 24,
+      "persisted": "{\"due\":1769558400000,\"stability\":23.89980032,\"difficulty\":1,\"elapsed_days\":3,\"scheduled_days\":24,\"learning_steps\":0,\"reps\":3,\"lapses\":0,\"state\":2,\"last_review\":1767484800000}"
+    },
+    {
+      "grade": 0,
+      "at": "2026-01-20T00:00:00.000Z",
+      "scheduledDays": 0,
+      "persisted": "{\"due\":1768867800000,\"stability\":2.22949796,\"difficulty\":7.02698957,\"elapsed_days\":16,\"scheduled_days\":0,\"learning_steps\":0,\"reps\":4,\"lapses\":1,\"state\":3,\"last_review\":1768867200000}"
+    },
+    {
+      "grade": 1,
+      "at": "2026-01-20T00:20:00.000Z",
+      "scheduledDays": 0,
+      "persisted": "{\"due\":1768869300000,\"stability\":2.22949796,\"difficulty\":8.01160551,\"elapsed_days\":0,\"scheduled_days\":0,\"learning_steps\":0,\"reps\":5,\"lapses\":1,\"state\":3,\"last_review\":1768868400000}"
+    },
+    {
+      "grade": 2,
+      "at": "2026-01-22T00:00:00.000Z",
+      "scheduledDays": 5,
+      "persisted": "{\"due\":1769472000000,\"stability\":5.1328087,\"difficulty\":7.99882227,\"elapsed_days\":2,\"scheduled_days\":5,\"learning_steps\":0,\"reps\":6,\"lapses\":1,\"state\":2,\"last_review\":1769040000000}"
+    }
+  ]
+}

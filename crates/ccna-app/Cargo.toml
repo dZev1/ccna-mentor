@@ -1,0 +1,16 @@
+[package]
+name = "ccna-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["driver"]
+driver = ["gpui-kit/driver"]
+driver-in-release = ["gpui-kit/driver-in-release"]
+
+[dependencies]
+gpui-kit = { workspace = true }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
