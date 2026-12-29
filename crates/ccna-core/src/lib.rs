@@ -1,6 +1,13 @@
 pub mod backup;
+pub(crate) mod civil_time;
 pub mod content;
+pub mod exam;
 pub mod import_tabular;
 pub mod ipv4;
 pub mod ipv6;
+pub mod plan;
+pub mod quizgen;
 pub mod rng;
+pub mod show;
+pub mod srs;
+pub mod subnet;
