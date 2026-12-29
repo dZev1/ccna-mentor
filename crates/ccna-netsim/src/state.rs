@@ -8,15 +8,7 @@ use crate::types::{
     VlanConfig,
 };
 
-pub fn format_acl_addr(addr: &str, wildcard: &str) -> String {
-    if addr == "0.0.0.0" && wildcard == "255.255.255.255" {
-        return "any".to_string();
-    }
-    if wildcard == "0.0.0.0" {
-        return format!("host {addr}");
-    }
-    format!("{addr} {wildcard}")
-}
+pub use crate::acl_format::format_acl_addr;
 
 pub fn device_hash_byte(device_id: &str) -> String {
     let val = device_id
